@@ -1,0 +1,18 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "FinSage/src",
+        "FinSage/src/ingestion",
+        "FinSage/src/graph",
+        "FinSage/src/embeddings",
+        "FinSage/src/retrieval",
+        "FinSage/src/vectorstore",
+        "FinSage/src/processing",
+        "FinSage/src/reranking",
+        "FinSage/src/reasoning",
+        "FinSage/src/generation",
+        "FinSage/src/evaluation",
+        "FinSage/src/agents",
+        "FinSage/tests"
+    ]
+}
