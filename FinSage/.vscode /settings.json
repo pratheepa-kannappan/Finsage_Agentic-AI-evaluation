@@ -1,0 +1,18 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/../venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "src",
+        "src/ingestion",
+        "src/graph",
+        "src/embeddings",
+        "src/retrieval",
+        "src/vectorstore",
+        "src/processing",
+        "src/reranking",
+        "src/reasoning",
+        "src/generation",
+        "src/evaluation",
+        "src/agents",
+        "tests"
+    ]
+}
