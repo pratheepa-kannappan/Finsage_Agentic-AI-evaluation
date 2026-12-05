@@ -1,0 +1,1609 @@
+{
+  "created_at": "2026-10-03T23:23:22.766255",
+  "summary": {
+    "total": 45,
+    "by_split": {
+      "tuning": 20,
+      "heldout": 25
+    },
+    "by_subset": {
+      "tuning": 20,
+      "heldout_v1": 15,
+      "heldout_v2": 10
+    },
+    "by_category": {
+      "single_numeric": 21,
+      "table_specific": 4,
+      "qualitative": 5,
+      "cross_company": 7,
+      "year_comparison": 5,
+      "graph_entity": 3
+    },
+    "heldout_by_company": {
+      "microsoft": 11,
+      "apple": 9,
+      "amazon": 9
+    },
+    "heldout_by_category": {
+      "single_numeric": 10,
+      "table_specific": 3,
+      "graph_entity": 2,
+      "qualitative": 3,
+      "cross_company": 4,
+      "year_comparison": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "T01",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "What was Apple's net income in fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "112,010"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 23,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 112010000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What was Microsoft's total revenue in fiscal year 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "281,724"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total revenue",
+              "parent": "Revenue",
+              "table_id": 24,
+              "row": 3,
+              "column": 0,
+              "value_scaled": 281724000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "table_specific",
+      "companies": [
+        "amazon"
+      ],
+      "question": "How much did Amazon spend on property and equipment in 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2024,
+            "answers": [
+              "(82,999)"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "cash_flow",
+              "label": "Purchases of property and equipment",
+              "parent": "INVESTING ACTIVITIES",
+              "table_id": 25,
+              "row": 17,
+              "column": 2,
+              "value_scaled": -82999000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "What were Apple's total net sales in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "416,161"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total net sales",
+              "parent": null,
+              "table_id": 23,
+              "row": 2,
+              "column": 0,
+              "value_scaled": 416161000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "What was Apple's diluted earnings per share for fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "7.46"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Diluted",
+              "parent": "Earnings per share",
+              "table_id": 23,
+              "row": 19,
+              "column": 0,
+              "value_scaled": 7.46
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What was Microsoft's net income for fiscal year 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "101,832"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 24,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 101832000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What were Microsoft's total assets at the end of fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "619,003"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "balance_sheet",
+              "label": "Total assets",
+              "parent": null,
+              "table_id": 26,
+              "row": 15,
+              "column": 0,
+              "value_scaled": 619003000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What was Amazon's operating income in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "79,975"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Operating income",
+              "parent": null,
+              "table_id": 24,
+              "row": 11,
+              "column": 2,
+              "value_scaled": 79975000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What were Amazon's total net sales in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "716,924"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total net sales",
+              "parent": null,
+              "table_id": 24,
+              "row": 2,
+              "column": 2,
+              "value_scaled": 716924000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "How much did Apple spend on research and development in 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2024,
+            "answers": [
+              "31,370"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Research and development",
+              "parent": "Operating expenses",
+              "table_id": 23,
+              "row": 9,
+              "column": 0,
+              "value_scaled": 31370000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What was Microsoft's revenue in fiscal 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2024,
+            "answers": [
+              "245,122"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Total revenue",
+              "parent": "Revenue",
+              "table_id": 25,
+              "row": 3,
+              "column": 0,
+              "value_scaled": 245122000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What was Amazon's net income in 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2024,
+            "answers": [
+              "59,248"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Net income (loss)",
+              "parent": null,
+              "table_id": 26,
+              "row": 19,
+              "column": 2,
+              "value_scaled": 59248000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T13",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "qualitative",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What cybersecurity risks does Microsoft describe?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "microsoft",
+          "items": [
+            "Item 1A",
+            "Item 1C"
+          ],
+          "keywords": [
+            "cyber"
+          ]
+        }
+      }
+    },
+    {
+      "id": "T14",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "qualitative",
+      "companies": [
+        "amazon"
+      ],
+      "question": "How does Amazon describe its competition?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "amazon",
+          "items": [
+            "Item 1",
+            "Item 1A"
+          ],
+          "keywords": [
+            "compet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "T15",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "cross_company",
+      "companies": [
+        "apple",
+        "microsoft"
+      ],
+      "question": "Compare Apple and Microsoft net income in 2025.",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "112,010"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 23,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 112010000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "101,832"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 24,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 101832000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T16",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "cross_company",
+      "companies": [
+        "amazon",
+        "microsoft"
+      ],
+      "question": "Compare Amazon and Microsoft revenue in 2025.",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "716,924"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total net sales",
+              "parent": null,
+              "table_id": 24,
+              "row": 2,
+              "column": 2,
+              "value_scaled": 716924000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "281,724"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total revenue",
+              "parent": "Revenue",
+              "table_id": 24,
+              "row": 3,
+              "column": 0,
+              "value_scaled": 281724000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T17",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "cross_company",
+      "companies": [
+        "apple",
+        "microsoft"
+      ],
+      "question": "Which had higher operating income in 2025, Apple or Microsoft?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "133,050"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Operating income",
+              "parent": null,
+              "table_id": 23,
+              "row": 12,
+              "column": 0,
+              "value_scaled": 133050000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "128,528"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Operating income",
+              "parent": null,
+              "table_id": 24,
+              "row": 12,
+              "column": 0,
+              "value_scaled": 128528000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T18",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "year_comparison",
+      "companies": [
+        "apple"
+      ],
+      "question": "How did Apple's net income change from 2024 to 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "112,010"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 23,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 112010000000.0
+            }
+          },
+          {
+            "company": "apple",
+            "period_year": 2024,
+            "answers": [
+              "93,736"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 23,
+              "row": 16,
+              "column": 1,
+              "value_scaled": 93736000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T19",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "year_comparison",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "How did Microsoft's revenue change from 2024 to 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "281,724"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total revenue",
+              "parent": "Revenue",
+              "table_id": 24,
+              "row": 3,
+              "column": 0,
+              "value_scaled": 281724000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2024,
+            "answers": [
+              "245,122"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total revenue",
+              "parent": "Revenue",
+              "table_id": 24,
+              "row": 3,
+              "column": 1,
+              "value_scaled": 245122000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T20",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "graph_entity",
+      "companies": [
+        "amazon"
+      ],
+      "question": "Which companies did Amazon acquire?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "amazon",
+          "items": null,
+          "keywords": [
+            "1life healthcare",
+            "mgm holdings"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H01",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What diluted EPS did Microsoft report for fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "13.64"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Diluted",
+              "parent": "Earnings per share",
+              "table_id": 24,
+              "row": 19,
+              "column": 0,
+              "value_scaled": 13.64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H02",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "How large were Apple's total assets at the end of fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "359,241"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "balance_sheet",
+              "label": "Total assets",
+              "parent": null,
+              "table_id": 25,
+              "row": 12,
+              "column": 0,
+              "value_scaled": 359241000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H03",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What was Amazon's operating cash flow in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "139,514"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "cash_flow",
+              "label": "Net cash provided by (used in) operating activities",
+              "parent": "Changes in operating assets and liabilities",
+              "table_id": 23,
+              "row": 15,
+              "column": 2,
+              "value_scaled": 139514000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H04",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What operating income did Microsoft earn in fiscal 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2024,
+            "answers": [
+              "109,433"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Operating income",
+              "parent": null,
+              "table_id": 25,
+              "row": 12,
+              "column": 0,
+              "value_scaled": 109433000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H05",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "table_specific",
+      "companies": [
+        "apple"
+      ],
+      "question": "How much revenue did Apple's services business generate in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "109,158"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Services",
+              "parent": null,
+              "table_id": 23,
+              "row": 1,
+              "column": 0,
+              "value_scaled": 109158000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H06",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "How much cash and cash equivalents did Microsoft hold at June 30, 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "30,242"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "balance_sheet",
+              "label": "Cash and cash equivalents",
+              "parent": "Current assets",
+              "table_id": 26,
+              "row": 2,
+              "column": 0,
+              "value_scaled": 30242000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H07",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "What was Apple's gross margin in fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "195,201"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Gross margin",
+              "parent": null,
+              "table_id": 23,
+              "row": 7,
+              "column": 0,
+              "value_scaled": 195201000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H08",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What were Amazon's total assets at December 31, 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "818,042"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "balance_sheet",
+              "label": "Total assets",
+              "parent": null,
+              "table_id": 26,
+              "row": 11,
+              "column": 1,
+              "value_scaled": 818042000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H09",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What did Microsoft spend on R&D in fiscal 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "32,488"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Research and development",
+              "parent": null,
+              "table_id": 24,
+              "row": 9,
+              "column": 0,
+              "value_scaled": 32488000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H10",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What were Amazon's net sales in 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2024,
+            "answers": [
+              "637,959"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Total net sales",
+              "parent": null,
+              "table_id": 26,
+              "row": 2,
+              "column": 2,
+              "value_scaled": 637959000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H11",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "companies": [
+        "apple"
+      ],
+      "question": "What was Apple's net income for fiscal 2024?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2024,
+            "answers": [
+              "93,736"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 23,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 93736000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H12",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "table_specific",
+      "companies": [
+        "amazon"
+      ],
+      "question": "How much did Amazon spend on technology and infrastructure in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "108,521"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Technology and infrastructure",
+              "parent": "Operating expenses",
+              "table_id": 24,
+              "row": 6,
+              "column": 2,
+              "value_scaled": 108521000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H13",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "graph_entity",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "Which companies did Microsoft acquire?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "microsoft",
+          "items": null,
+          "keywords": [
+            "activision blizzard",
+            "nuance communications"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H14",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "qualitative",
+      "companies": [
+        "apple"
+      ],
+      "question": "What supply chain risks does Apple describe?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "apple",
+          "items": [
+            "Item 1A"
+          ],
+          "keywords": [
+            "supply"
+          ]
+        }
+      }
+    },
+    {
+      "id": "H15",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "qualitative",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "What does Microsoft say about risks from artificial intelligence?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "microsoft",
+          "items": [
+            "Item 1A"
+          ],
+          "keywords": [
+            " ai "
+          ]
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "companies": [
+        "amazon",
+        "apple"
+      ],
+      "question": "Compare Apple's and Amazon's total assets in 2025.",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "359,241"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "balance_sheet",
+              "label": "Total assets",
+              "parent": null,
+              "table_id": 25,
+              "row": 12,
+              "column": 0,
+              "value_scaled": 359241000000.0
+            }
+          },
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "818,042"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "balance_sheet",
+              "label": "Total assets",
+              "parent": null,
+              "table_id": 26,
+              "row": 11,
+              "column": 1,
+              "value_scaled": 818042000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N02",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "companies": [
+        "apple",
+        "microsoft"
+      ],
+      "question": "Which company reported higher diluted EPS in fiscal 2025, Apple or Microsoft?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "7.46"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Diluted",
+              "parent": "Earnings per share",
+              "table_id": 23,
+              "row": 19,
+              "column": 0,
+              "value_scaled": 7.46
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "13.64"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Diluted",
+              "parent": "Earnings per share",
+              "table_id": 24,
+              "row": 19,
+              "column": 0,
+              "value_scaled": 13.64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N03",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "companies": [
+        "apple",
+        "microsoft"
+      ],
+      "question": "Compare research and development spending of Apple and Microsoft in 2024.",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2024,
+            "answers": [
+              "31,370"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Research and development",
+              "parent": "Operating expenses",
+              "table_id": 23,
+              "row": 9,
+              "column": 0,
+              "value_scaled": 31370000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2024,
+            "answers": [
+              "29,510"
+            ],
+            "source": {
+              "filing": 2024,
+              "statement": "income_statement",
+              "label": "Research and development",
+              "parent": null,
+              "table_id": 25,
+              "row": 9,
+              "column": 0,
+              "value_scaled": 29510000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N04",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "companies": [
+        "amazon",
+        "microsoft"
+      ],
+      "question": "How did Amazon's and Microsoft's operating cash flow compare in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "139,514"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "cash_flow",
+              "label": "Net cash provided by (used in) operating activities",
+              "parent": "Changes in operating assets and liabilities",
+              "table_id": 23,
+              "row": 15,
+              "column": 2,
+              "value_scaled": 139514000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "136,162"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "cash_flow",
+              "label": "Net cash from operations",
+              "parent": "Changes in operating assets and liabilities",
+              "table_id": 27,
+              "row": 17,
+              "column": 0,
+              "value_scaled": 136162000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N05",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "year_comparison",
+      "companies": [
+        "amazon"
+      ],
+      "question": "How did Amazon's operating income change from 2024 to 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "79,975"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Operating income",
+              "parent": null,
+              "table_id": 24,
+              "row": 11,
+              "column": 2,
+              "value_scaled": 79975000000.0
+            }
+          },
+          {
+            "company": "amazon",
+            "period_year": 2024,
+            "answers": [
+              "68,593"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Operating income",
+              "parent": null,
+              "table_id": 24,
+              "row": 11,
+              "column": 1,
+              "value_scaled": 68593000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N06",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "year_comparison",
+      "companies": [
+        "apple"
+      ],
+      "question": "How did Apple's total net sales change between fiscal 2024 and 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "apple",
+            "period_year": 2025,
+            "answers": [
+              "416,161"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total net sales",
+              "parent": null,
+              "table_id": 23,
+              "row": 2,
+              "column": 0,
+              "value_scaled": 416161000000.0
+            }
+          },
+          {
+            "company": "apple",
+            "period_year": 2024,
+            "answers": [
+              "391,035"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Total net sales",
+              "parent": null,
+              "table_id": 23,
+              "row": 2,
+              "column": 1,
+              "value_scaled": 391035000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N07",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "year_comparison",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "How did Microsoft's net income change from fiscal 2024 to 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "microsoft",
+            "period_year": 2025,
+            "answers": [
+              "101,832"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 24,
+              "row": 16,
+              "column": 0,
+              "value_scaled": 101832000000.0
+            }
+          },
+          {
+            "company": "microsoft",
+            "period_year": 2024,
+            "answers": [
+              "88,136"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "income_statement",
+              "label": "Net income",
+              "parent": null,
+              "table_id": 24,
+              "row": 16,
+              "column": 1,
+              "value_scaled": 88136000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N08",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "table_specific",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What was Amazon's AWS segment operating income in 2025?",
+      "gold": {
+        "type": "numeric",
+        "requirements": [
+          {
+            "company": "amazon",
+            "period_year": 2025,
+            "answers": [
+              "45,606"
+            ],
+            "source": {
+              "filing": 2025,
+              "statement": "segment",
+              "label": "Operating income",
+              "parent": "AWS",
+              "table_id": 58,
+              "row": 11,
+              "column": 2,
+              "value_scaled": 45606000000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N09",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "qualitative",
+      "companies": [
+        "amazon"
+      ],
+      "question": "What competition risks does Amazon describe?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "amazon",
+          "items": [
+            "Item 1A"
+          ],
+          "keywords": [
+            "compet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "N10",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "graph_entity",
+      "companies": [
+        "microsoft"
+      ],
+      "question": "Which companies does Microsoft identify as competitors?",
+      "gold": {
+        "type": "text",
+        "text": {
+          "company": "microsoft",
+          "items": null,
+          "keywords": [
+            "oracle",
+            "salesforce",
+            "google"
+          ]
+        }
+      }
+    }
+  ]
+}
