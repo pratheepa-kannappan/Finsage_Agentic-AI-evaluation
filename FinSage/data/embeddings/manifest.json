@@ -1,0 +1,76 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "dimension": 384,
+  "normalized": true,
+  "query_instruction": "Represent this sentence for searching relevant passages: ",
+  "total_vectors": 1604,
+  "filings": [
+    {
+      "company": "amazon",
+      "fiscal_year": 2024,
+      "vectors": "data\\embeddings\\amazon\\2024\\embeddings.npy",
+      "metadata": "data\\embeddings\\amazon\\2024\\metadata.json",
+      "count": 279,
+      "dimension": 384,
+      "truncated_chunks": 0,
+      "seconds": 119.4,
+      "status": "embedded"
+    },
+    {
+      "company": "amazon",
+      "fiscal_year": 2025,
+      "vectors": "data\\embeddings\\amazon\\2025\\embeddings.npy",
+      "metadata": "data\\embeddings\\amazon\\2025\\metadata.json",
+      "count": 290,
+      "dimension": 384,
+      "truncated_chunks": 0,
+      "seconds": 114.3,
+      "status": "embedded"
+    },
+    {
+      "company": "apple",
+      "fiscal_year": 2024,
+      "vectors": "data\\embeddings\\apple\\2024\\embeddings.npy",
+      "metadata": "data\\embeddings\\apple\\2024\\metadata.json",
+      "count": 224,
+      "dimension": 384,
+      "truncated_chunks": 0,
+      "seconds": 83.3,
+      "status": "embedded"
+    },
+    {
+      "company": "apple",
+      "fiscal_year": 2025,
+      "vectors": "data\\embeddings\\apple\\2025\\embeddings.npy",
+      "metadata": "data\\embeddings\\apple\\2025\\metadata.json",
+      "count": 223,
+      "dimension": 384,
+      "truncated_chunks": 0,
+      "seconds": 85.4,
+      "status": "embedded"
+    },
+    {
+      "company": "microsoft",
+      "fiscal_year": 2024,
+      "vectors": "data\\embeddings\\microsoft\\2024\\embeddings.npy",
+      "metadata": "data\\embeddings\\microsoft\\2024\\metadata.json",
+      "count": 310,
+      "dimension": 384,
+      "truncated_chunks": 0,
+      "seconds": 94.3,
+      "status": "embedded"
+    },
+    {
+      "company": "microsoft",
+      "fiscal_year": 2025,
+      "vectors": "data\\embeddings\\microsoft\\2025\\embeddings.npy",
+      "metadata": "data\\embeddings\\microsoft\\2025\\metadata.json",
+      "count": 278,
+      "dimension": 384,
+      "truncated_chunks": 0,
+      "seconds": 67.3,
+      "status": "embedded"
+    }
+  ],
+  "updated_at": "2026-10-03T17:14:45.060514"
+}
