@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinSage Metrics</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neutral: #c3c2b7;
+  --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b; --good-text: #006300;
+  --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #86b6ef; --seq-3: #2a78d6; --seq-4: #184f95; --seq-5: #0d366b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neutral: #4a4a46; --good-text: #0ca30c;
+    --seq-0: #262624; --seq-1: #104281; --seq-2: #1c5cab; --seq-3: #3987e5; --seq-4: #86b6ef; --seq-5: #cde2fb;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neutral: #4a4a46; --good-text: #0ca30c;
+  --seq-0: #262624; --seq-1: #104281; --seq-2: #1c5cab; --seq-3: #3987e5; --seq-4: #86b6ef; --seq-5: #cde2fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+       font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; padding-bottom: 8px; display: flex; gap: 16px; align-items: flex-end;
+         justify-content: space-between; flex-wrap: wrap; }
+h1 { font-size: 22px; margin: 0; font-weight: 650; }
+h2 { font-size: 16px; margin: 0; font-weight: 650; }
+h3 { font-size: 13px; margin: 0 0 6px; font-weight: 600; color: var(--ink-2); }
+.sub { color: var(--ink-2); margin: 2px 0 0; }
+.muted { color: var(--muted); font-size: 12px; }
+button.theme, .seg button, select {
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ring);
+  border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px;
+        padding: 18px; margin: 16px 0; }
+.card-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start;
+             margin-bottom: 10px; }
+.card-head p { margin: 4px 0 0; color: var(--ink-2); max-width: 760px; }
+.card-head > div { min-width: 0; }
+select { max-width: 100%; text-overflow: ellipsis; }
+#p2-q { width: min(560px, 100%); }
+main, .card, .dag, .col { min-width: 0; }
+.seg { display: inline-flex; gap: 0; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+.tiles { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.tile { flex: 1 1 150px; border: 1px solid var(--ring); border-radius: 10px; padding: 10px 12px; }
+.tile .v { font-size: 26px; font-weight: 650; line-height: 1.2; }
+.tile .l { color: var(--ink-2); font-size: 12px; }
+.chart { width: 100%; min-height: 300px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+.hidden { display: none; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.health { list-style: none; padding: 0; margin: 0; }
+.health li { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--grid); align-items: baseline; }
+.health .n { min-width: 150px; font-weight: 600; }
+/* ---- audit DAG ---- */
+.dag { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+       gap: 40px; padding: 8px 0; }
+@media (max-width: 860px) { .dag { grid-template-columns: minmax(0, 1fr); gap: 18px; } .dag svg { display: none; } }
+.dag svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.col { display: flex; flex-direction: column; gap: 12px; justify-content: center; position: relative; z-index: 1; }
+.step { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.node { border: 1px solid var(--ring); border-left: 4px solid var(--s1); border-radius: 8px; padding: 9px 11px;
+        background: var(--surface); cursor: pointer; }
+.node:focus-visible, .node.sel { outline: 2px solid var(--s1); outline-offset: 2px; }
+.node.calc { border-left-color: var(--s2); }
+.node.ver { border-left-color: var(--good); }
+.node.ver.bad { border-left-color: var(--critical); }
+.node .t { font-weight: 600; }
+.node .d { color: var(--ink-2); font-size: 12px; word-break: break-word; }
+.node code, .detail code { font-size: 12px; }
+.detail { margin-top: 12px; border-top: 1px solid var(--grid); padding-top: 10px; font-size: 13px; }
+.detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; word-break: break-word; }
+.answer { background: var(--page); border-radius: 8px; padding: 8px 10px; color: var(--ink-2); margin: 8px 0 0; }
+footer { max-width: 1180px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>FinSage metrics</h1>
+    <p class="sub">Verifier error breakdown, calculation audit trail, retrieval ablation and decision guardrails, all
+      read from the project's evaluation outputs.</p>
+    <p class="muted" id="stamp"></p>
+  </div>
+  <button class="theme" id="theme" type="button" aria-label="Toggle light / dark theme">Theme</button>
+</header>
+
+<main>
+<!-- 1 -->
+<section class="card" id="p1">
+  <div class="card-head">
+    <div>
+      <h2>1 · Financial discrepancy and scale-error matrix</h2>
+      <p>Answers with one injected error (rows) and the Numeric Verifier's diagnosis (columns). A full diagonal means each
+        error is caught <em>and named correctly</em>; the first two rows are correct answers that must pass.</p>
+    </div>
+    <div class="seg" role="group" aria-label="View"><button aria-pressed="true" data-view="chart">Chart</button><button aria-pressed="false" data-view="table">Table</button></div>
+  </div>
+  <div class="tiles" id="p1-tiles"></div>
+  <div data-pane="chart" class="grid2">
+    <div id="p1-heat" class="chart" style="min-height:400px"></div>
+    <div id="p1-rate" class="chart" style="min-height:400px"></div>
+  </div>
+  <div data-pane="table" class="tablewrap hidden" id="p1-table"></div>
+  <p class="muted" id="p1-note"></p>
+</section>
+
+<!-- 2 -->
+<section class="card" id="p2">
+  <div class="card-head">
+    <div>
+      <h2>2 · Deterministic calculation audit trail</h2>
+      <p>Every input of a derived metric links to an exact SEC filing table cell and chunk; the value is computed by the
+        Python <code>Decimal</code> engine, never by the LLM, and the written answer is re-verified. Select a node for its details.</p>
+    </div>
+    <select id="p2-q" aria-label="Calculation question"></select>
+  </div>
+  <div class="tiles" id="p2-tiles"></div>
+  <div class="dag" id="p2-dag"></div>
+  <div class="answer" id="p2-answer"></div>
+  <div class="detail" id="p2-detail"></div>
+</section>
+
+<!-- 3 -->
+<section class="card" id="p3">
+  <div class="card-head">
+    <div>
+      <h2>3 · Retrieval ablation and RRF fusion gain</h2>
+      <p>Same questions, same metrics, nine retrieval configurations. Whiskers are 95% bootstrap CIs on MRR@10.
+        Held-out questions were never used for tuning.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <select id="p3-split" aria-label="Question split"></select>
+      <div class="seg" role="group" aria-label="View"><button aria-pressed="true" data-view="chart">Chart</button><button aria-pressed="false" data-view="table">Table</button></div>
+    </div>
+  </div>
+  <div class="tiles" id="p3-tiles"></div>
+  <div data-pane="chart"><div id="p3-bars" class="chart" style="min-height:430px"></div></div>
+  <div data-pane="table" class="tablewrap hidden" id="p3-table"></div>
+</section>
+
+<!-- 4 -->
+<section class="card" id="p4">
+  <div class="card-head">
+    <div>
+      <h2>4 · Decision guardrails and token budget</h2>
+      <p>How answers leave the pipeline (ACCEPT, INSUFFICIENT = correct refusal, FLAG = shown with a warning), what the
+        LLM calls cost, and whether the system's dependencies are healthy.</p>
+    </div>
+    <div class="seg" role="group" aria-label="View"><button aria-pressed="true" data-view="chart">Chart</button><button aria-pressed="false" data-view="table">Table</button></div>
+  </div>
+  <div class="tiles" id="p4-tiles"></div>
+  <div data-pane="chart">
+    <div id="p4-decisions" class="chart" style="min-height:220px"></div>
+    <div class="grid2">
+      <div id="p4-days" class="chart"></div>
+      <div id="p4-gauge" class="chart"></div>
+    </div>
+  </div>
+  <div data-pane="table" class="tablewrap hidden" id="p4-table"></div>
+  <h3 style="margin-top:14px">System health (at collection time)</h3>
+  <ul class="health" id="p4-health"></ul>
+</section>
+</main>
+<footer id="foot"></footer>
+
+<script>/*PLOTLY_JS*/</script>
+<script>
+const M = /*METRICS_JSON*/;
+
+// ---------------- helpers ----------------
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = (x, d = 0) => x == null ? "–" : (100 * x).toFixed(d) + "%";
+const fmt = x => x == null ? "–" : Number(x).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const el = id => document.getElementById(id);
+const STATUS_LABEL = {good: "OK", warning: "Check", serious: "Attention", critical: "Down"};
+const STATUS_ICON = {good: "✓", warning: "!", serious: "!", critical: "✕"};
+
+function layout(extra = {}) {
+  // axis overrides merge into the shared axis style (automargin keeps tick labels inside the card)
+  for (const axis of ["xaxis", "yaxis"]) if (extra[axis]) extra[axis] = Object.assign(
+    {gridcolor: css("--grid"), linecolor: css("--axis"), zerolinecolor: css("--axis"), automargin: true,
+     tickfont: {color: css("--muted")}}, extra[axis]);
+  return Object.assign({
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: {family: 'system-ui, -apple-system, "Segoe UI", sans-serif', size: 12, color: css("--ink-2")},
+    margin: {l: 10, r: 10, t: 30, b: 10},
+    hoverlabel: {bgcolor: css("--surface"), bordercolor: css("--axis"), font: {color: css("--ink"), size: 12}},
+    xaxis: {gridcolor: css("--grid"), linecolor: css("--axis"), zerolinecolor: css("--axis"), automargin: true,
+            tickfont: {color: css("--muted")}},
+    yaxis: {gridcolor: css("--grid"), linecolor: css("--axis"), zerolinecolor: css("--axis"), automargin: true,
+            tickfont: {color: css("--muted")}},
+  }, extra);
+}
+const CONFIG = {displaylogo: false, responsive: true, modeBarButtonsToRemove: ["lasso2d", "select2d"]};
+const tile = (v, l, color) => `<div class="tile"><div class="v"${color ? ` style="color:${color}"` : ""}>${v}</div><div class="l">${l}</div></div>`;
+const table = (head, rows, numCols = []) =>
+  `<table><thead><tr>${head.map((h, i) => `<th${numCols.includes(i) ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>` +
+  `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${numCols.includes(i) ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e => {
+  const b = e.target.closest("button[data-view]"); if (!b) return;
+  seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const card = seg.closest(".card");
+  card.querySelectorAll("[data-pane]").forEach(p => p.classList.toggle("hidden", p.dataset.pane !== b.dataset.view));
+  if (b.dataset.view === "chart") card.querySelectorAll(".js-plotly-plot").forEach(p => Plotly.Plots.resize(p));
+}));
+
+// ---------------- 1. error matrix ----------------
+function panel1() {
+  const E = M.error_matrix, rows = E.rows, cols = E.columns;
+  const errors = E.detection.filter(d => !d.clean), clean = E.detection.filter(d => d.clean);
+  const caught = errors.reduce((a, d) => a + Math.round(d.rate * d.answers), 0);
+  const nErr = errors.reduce((a, d) => a + d.answers, 0);
+  const passed = clean.reduce((a, d) => a + Math.round(d.rate * d.answers), 0);
+  const nClean = clean.reduce((a, d) => a + d.answers, 0);
+  const named = rows.reduce((a, r, i) => a + (E.detection[i].clean ? 0 : Math.max(...E.matrix[i].slice(1))), 0);
+  el("p1-tiles").innerHTML =
+    tile(`${caught}/${nErr}`, "injected errors caught") +
+    tile(`${named}/${nErr}`, "caught with the right diagnosis") +
+    tile(`${nClean - passed}`, `false alarms on ${nClean} correct answers`);
+
+  // share of each row, so rows with n=1 and n=37 read on one scale; counts in hover + table
+  const share = E.matrix.map(r => { const t = r.reduce((a, b) => a + b, 0); return r.map(v => t ? v / t : 0); });
+  const text = E.matrix.map(r => r.map(v => v ? String(v) : ""));
+  const custom = E.matrix.map((r, i) => r.map(v => [v, E.detection[i].answers]));
+  Plotly.react("p1-heat", [{
+    type: "heatmap", z: share, x: cols, y: rows, text, texttemplate: "%{text}", customdata: custom,
+    colorscale: [[0, css("--seq-0")], [0.01, css("--seq-1")], [0.35, css("--seq-2")], [0.7, css("--seq-3")], [1, css("--seq-4")]],
+    zmin: 0, zmax: 1, xgap: 2, ygap: 2, showscale: true,
+    colorbar: {title: {text: "share of row", side: "right", font: {size: 11}}, tickformat: ".0%", thickness: 10, len: 0.8,
+               outlinewidth: 0, tickfont: {color: css("--muted")}},
+    textfont: {color: css("--surface"), size: 12},
+    hovertemplate: "Injected: <b>%{y}</b><br>Verifier: <b>%{x}</b><br>%{customdata[0]} of %{customdata[1]} answers<extra></extra>",
+  }], layout({
+    title: {text: "Injected error → verifier diagnosis (answers)", font: {size: 13, color: css("--ink")}, x: 0},
+    xaxis: {side: "bottom", tickangle: -30, tickfont: {color: css("--muted")}, automargin: true},
+    yaxis: {autorange: "reversed", tickfont: {color: css("--ink-2")}, automargin: true},
+    margin: {l: 10, r: 10, t: 34, b: 10},
+  }), CONFIG);
+
+  const d = E.detection;
+  Plotly.react("p1-rate", [{
+    type: "bar", orientation: "h", y: d.map(x => x.row), x: d.map(x => x.rate),
+    marker: {color: d.map(x => x.rate >= 1 ? css("--s1") : css("--s2")), cornerradius: 4},
+    text: d.map(x => `${pct(x.rate)}  n=${x.answers}`), textposition: "outside", cliponaxis: false,
+    textfont: {color: css("--ink-2")},
+    hovertemplate: "%{y}: %{x:.0%}<extra></extra>",
+  }], layout({
+    title: {text: "Caught (errors) / accepted (correct)", font: {size: 13, color: css("--ink")}, x: 0},
+    xaxis: {range: [0, 1.35], tickformat: ".0%", tickvals: [0, .5, 1], gridcolor: css("--grid"), tickfont: {color: css("--muted")}},
+    yaxis: {autorange: "reversed", showticklabels: false},
+    bargap: 0.35,
+  }), CONFIG);
+
+  el("p1-table").innerHTML = table(["Injected error", ...cols, "Answers", "Rate", "Source"],
+    rows.map((r, i) => [esc(r), ...E.matrix[i].map(fmt), fmt(d[i].answers), pct(d[i].rate), esc(d[i].sources.join(", "))]),
+    [...cols.map((_, i) => i + 1), cols.length + 1, cols.length + 2]);
+  el("p1-note").textContent = `${E.controlled_answers} controlled template answers (data/evaluation/verification_results.json) + ` +
+    `${E.self_test_answers} verifier self-test answers. Rows with n=1 come from the self-test only; read them as "covered", not as a rate.`;
+}
+
+// ---------------- 2. audit DAG ----------------
+let selTrail = 0;
+function panel2() {
+  const A = M.audit;
+  if (!A) { el("p2").querySelector(".dag").innerHTML = '<p class="muted">Collected without Neo4j (--no-live): no audit trails.</p>'; return; }
+  el("p2-tiles").innerHTML =
+    tile(pct(A.traced_inputs / A.inputs), `inputs traced to filing cell + chunk (${A.traced_inputs}/${A.inputs})`) +
+    tile(`${A.with_concept}/${A.inputs}`, "inputs carrying an XBRL concept") +
+    tile(`${A.verified_answers}/${A.trails.length}`, "answers VERIFIED after generation");
+  const sel = el("p2-q");
+  sel.innerHTML = A.trails.map((t, i) => `<option value="${i}">${esc(t.id)} · ${esc(t.question)}</option>`).join("");
+  sel.onchange = () => { selTrail = +sel.value; drawDag(); };
+  drawDag();
+}
+
+function drawDag() {
+  const t = M.audit.trails[selTrail];
+  const facts = [], seen = new Set();
+  t.calculations.forEach(c => c.inputs.forEach(i => { if (!seen.has(i.fact_id)) { seen.add(i.fact_id); facts.push(i); } }));
+  const scaleWord = s => ({1: "", 1000: "thousands", 1000000: "millions", 1000000000: "billions"}[s] ?? `×${s}`);
+  const factNode = (f, k) => `<div class="node" tabindex="0" data-kind="fact" data-i="${k}" id="f${k}">
+      <div class="t">${esc(f.company)} · ${esc(f.label)} · FY${esc(f.period)}</div>
+      <div class="d">${esc(f.printed || f.value)} · <code>${esc(f.cell)}</code></div></div>`;
+  const calcNode = (c, k) => `<div class="node calc" tabindex="0" data-kind="calc" data-i="${k}" id="c${k}">
+      <div class="t">${esc(c.operation.replace(/_/g, " "))} = ${esc(c.display)}</div>
+      <div class="d"><code>${esc(c.formula)}</code></div></div>`;
+  const ok = t.status === "VERIFIED";
+  const verNode = `<div class="node ver${ok ? "" : " bad"}" tabindex="0" data-kind="ver" id="v0">
+      <div class="t"><span class="status" style="color:${ok ? css("--good-text") : css("--critical")}">${ok ? "✓" : "✕"} ${esc(t.status)}</span></div>
+      <div class="d">${t.counts.VERIFIED} verified · ${t.counts.MISMATCH} mismatch · ${t.counts.UNVERIFIED} unverified</div></div>`;
+  el("p2-dag").innerHTML = `<svg aria-hidden="true"></svg>
+    <div class="col"><div class="step">Step 1 · Extracted fact (filing cell, XBRL, scale)</div>${facts.map(factNode).join("")}</div>
+    <div class="col"><div class="step">Step 2 · Decimal calculation engine</div>${t.calculations.map(calcNode).join("")}</div>
+    <div class="col"><div class="step">Step 3 · Post-generation verification</div>${verNode}</div>`;
+  el("p2-answer").innerHTML = `<span class="muted">Answer checked (${esc(M.audit.answer_source)}):</span><br>${esc(t.answer)}`;
+
+  // edges: fact -> calc -> verification
+  requestAnimationFrame(() => {
+    const dag = el("p2-dag"), svg = dag.querySelector("svg"), box = dag.getBoundingClientRect();
+    const anchor = (n, side) => { const r = n.getBoundingClientRect();
+      return [(side === "r" ? r.right : r.left) - box.left, r.top + r.height / 2 - box.top]; };
+    const path = (a, b) => { const mx = (a[0] + b[0]) / 2;
+      return `<path d="M${a[0]},${a[1]} C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}" fill="none" stroke="${css("--axis")}" stroke-width="2"/>`; };
+    let s = "";
+    t.calculations.forEach((c, k) => {
+      c.inputs.forEach(i => s += path(anchor(el("f" + facts.findIndex(f => f.fact_id === i.fact_id)), "r"), anchor(el("c" + k), "l")));
+      s += path(anchor(el("c" + k), "r"), anchor(el("v0"), "l"));
+    });
+    svg.innerHTML = s;
+  });
+
+  const show = node => {
+    el("p2-dag").querySelectorAll(".node").forEach(n => n.classList.toggle("sel", n === node));
+    const k = +node.dataset.i, kind = node.dataset.kind; let rows = [];
+    if (kind === "fact") { const f = facts[k];
+      rows = [["Company", f.company], ["Metric", f.label], ["Filing row", f.row_label], ["Fiscal year", "FY" + f.period],
+              ["Printed value", f.printed], ["Engine value", `${f.value} ${f.unit} ${scaleWord(f.scale)}`],
+              ["XBRL concept", f.concept || "– (table-label metric)"], ["Statement", f.statement],
+              ["Filing", f.filing], ["Table cell", f.cell], ["Chunk", f.chunk], ["Validation", f.checks_passed ? "✓ all fact checks passed" : "✕ failed"]];
+    } else if (kind === "calc") { const c = t.calculations[k];
+      rows = [["Calculation", c.label], ["Operation", c.operation], ["Formula", c.formula], ["Exact value", `${c.value} ${c.unit}`],
+              ["Displayed", c.display], ["Engine", "Python Decimal (calculation_engine.py), no LLM arithmetic"],
+              ...c.checks.map(x => [x.name.replace(/_/g, " "), `${x.passed ? "✓" : "✕"} ${x.detail}`])];
+    } else {
+      rows = [["Overall", t.status], ...t.calculations.flatMap(c => c.claims.map(x =>
+              [x.text, `${x.status === "VERIFIED" ? "✓" : "✕"} ${x.status} · ${x.verification_type} · ${x.reason}`]))];
+    }
+    el("p2-detail").innerHTML = `<dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${b && String(b).startsWith("us-gaap") ? `<code>${esc(b)}</code>` : esc(b)}</dd>`).join("")}</dl>`;
+  };
+  el("p2-dag").querySelectorAll(".node").forEach(n => {
+    n.addEventListener("click", () => show(n));
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(n); } });
+  });
+  show(el("c0") || el("f0"));
+}
+
+// ---------------- 3. retrieval ----------------
+const SPLIT_LABEL = {heldout: "Held-out (25, never tuned)", heldout_v2: "Held-out v2 (10, blind)", tuning: "Tuning (20, optimistic)"};
+let split = "heldout";
+function panel3() {
+  const R = M.retrieval, sel = el("p3-split");
+  const order = ["heldout", "heldout_v2", "tuning"].filter(s => R.splits[s]);
+  sel.innerHTML = order.map(s => `<option value="${s}">${esc(SPLIT_LABEL[s] || s)}</option>`).join("");
+  sel.value = split; sel.onchange = () => { split = sel.value; drawP3(); };
+  drawP3();
+}
+function drawP3() {
+  const R = M.retrieval, S = R.splits[split], c = S.configs;
+  const get = n => c.find(x => x.name === n) || {};
+  const faiss = get("FAISS"), bm25 = get("BM25"), best = get(R.selected);
+  el("p3-tiles").innerHTML =
+    tile(faiss["mrr@10"]?.toFixed(3), "FAISS dense only · MRR@10") +
+    tile(bm25["mrr@10"]?.toFixed(3), "BM25 keyword · MRR@10") +
+    tile(best["mrr@10"]?.toFixed(3), `${esc(R.selected)} · MRR@10`) +
+    tile((best["mrr@10"] - faiss["mrr@10"] >= 0 ? "+" : "") + (best["mrr@10"] - faiss["mrr@10"]).toFixed(3), "fusion gain over dense only", css("--good-text"));
+  const names = c.map(x => x.name.replace("Full + ", "Full+").replace(" (MiniLM)", ""));
+  const series = [["mrr@10", "MRR@10", "--s1"], ["hit@1", "Hit@1", "--s2"], ["hit@5", "Hit@5", "--s3"]];
+  Plotly.react("p3-bars", series.map(([k, label, color]) => ({
+    type: "bar", name: label, x: names, y: c.map(x => x[k]),
+    marker: {color: css(color), cornerradius: 4, line: {color: css("--surface"), width: 2}},
+    error_y: k === "mrr@10" ? {type: "data", symmetric: false, color: css("--ink-2"), thickness: 1.2, width: 4,
+             array: c.map(x => x["mrr@10_ci95"] ? x["mrr@10_ci95"][1] - x["mrr@10"] : 0),
+             arrayminus: c.map(x => x["mrr@10_ci95"] ? x["mrr@10"] - x["mrr@10_ci95"][0] : 0)} : undefined,
+    customdata: c.map(x => [x.name, x["mrr@10_ci95"] ? x["mrr@10_ci95"].map(v => v.toFixed(3)).join("–") : "–"]),
+    hovertemplate: `<b>%{customdata[0]}</b><br>${label}: %{y:.3f}` + (k === "mrr@10" ? "<br>95% CI %{customdata[1]}" : "") + "<extra></extra>",
+  })), layout({
+    barmode: "group", bargap: 0.28, bargroupgap: 0.08,
+    legend: {orientation: "h", x: 0, y: 1.1, font: {color: css("--ink-2")}},
+    yaxis: {range: [0, 1.08], tickformat: ".1f", gridcolor: css("--grid"), tickfont: {color: css("--muted")}, title: {text: "score (0–1)", font: {size: 11}}},
+    xaxis: {tickangle: -25, tickfont: {color: css("--ink-2")}, automargin: true},
+    margin: {l: 10, r: 10, t: 40, b: 10},
+    annotations: [{x: names[c.indexOf(best)], y: best["mrr@10"], yshift: 26, text: "selected", showarrow: false,
+                   font: {size: 11, color: css("--ink")}}],
+  }), CONFIG);
+  el("p3-table").innerHTML = table(["Configuration", "MRR@10", "95% CI", "Hit@1", "Hit@5", "Hit@10", "Recall@20"],
+    c.map(x => [esc(x.name) + (x.name === R.selected ? " (selected)" : ""), x["mrr@10"]?.toFixed(3),
+                x["mrr@10_ci95"] ? x["mrr@10_ci95"].map(v => v.toFixed(3)).join("–") : "–",
+                pct(x["hit@1"]), pct(x["hit@5"]), pct(x["hit@10"]), pct(x["recall@20"])]), [1, 3, 4, 5, 6]);
+}
+
+// ---------------- 4. guardrails ----------------
+function panel4() {
+  const D = M.decisions, T = M.tokens;
+  const llm = D.find(r => r.tokens) || D[0];
+  el("p4-tiles").innerHTML =
+    tile(llm ? fmt(llm.tokens_per_accepted) : "–", `tokens per accepted answer (${esc(llm?.provider)} ${esc(llm?.split)})`) +
+    tile(llm ? fmt(llm.tokens_per_correct) : "–", "tokens per correct answer") +
+    tile(fmt(T.total_tokens), `LLM tokens in total (${T.total_calls} calls)`) +
+    tile(pct(T.today_tokens / T.limit), `of today's ${fmt(T.limit)}-token limit used`,
+         T.today_tokens > T.limit ? css("--critical") : null);
+
+  // decision distribution: one 100% stacked bar per run, status colours + labels
+  const order = [["ACCEPT", "--good"], ["INSUFFICIENT", "--s1"], ["FLAG", "--warning"]];
+  const runs = D.map(r => `${r.provider} · ${r.split} (n=${r.questions})`);
+  Plotly.react("p4-decisions", order.map(([k, color]) => ({
+    type: "bar", orientation: "h", name: k, y: runs, x: D.map(r => (r.decisions[k] || 0) / r.questions),
+    marker: {color: css(color), line: {color: css("--surface"), width: 2}},
+    text: D.map(r => r.decisions[k] ? `${k} ${r.decisions[k]}` : ""), textposition: "inside", insidetextanchor: "middle",
+    textfont: {color: k === "FLAG" ? "#0b0b0b" : "#ffffff", size: 12},
+    customdata: D.map(r => [r.decisions[k] || 0, r.correct_by_decision[k] || 0]),
+    hovertemplate: `%{y}<br><b>${k}</b>: %{customdata[0]} answers (%{x:.0%}), %{customdata[1]} correct<extra></extra>`,
+  })), layout({
+    barmode: "stack", bargap: 0.45,
+    legend: {orientation: "h", x: 0, y: 1.25, traceorder: "normal", font: {color: css("--ink-2")}},
+    title: {text: "Decision distribution", font: {size: 13, color: css("--ink")}, x: 0, y: 0.97},
+    xaxis: {tickformat: ".0%", range: [0, 1], gridcolor: css("--grid"), tickfont: {color: css("--muted")}},
+    yaxis: {tickfont: {color: css("--ink-2")}, automargin: true}, margin: {l: 10, r: 10, t: 54, b: 10},
+  }), CONFIG);
+
+  Plotly.react("p4-days", [{
+    type: "bar", x: T.days.map(d => d.day), y: T.days.map(d => d.tokens), name: "tokens",
+    marker: {color: T.days.map(d => d.tokens > T.limit ? css("--s2") : css("--s1")), cornerradius: 4},
+    customdata: T.days.map(d => d.calls),
+    hovertemplate: "%{x}<br>%{y:,} tokens in %{customdata} new calls<extra></extra>",
+  }], layout({
+    title: {text: "LLM tokens per day (new calls)", font: {size: 13, color: css("--ink")}, x: 0},
+    xaxis: {type: "category", tickfont: {color: css("--muted")}},
+    yaxis: {tickformat: "~s", gridcolor: css("--grid"), tickfont: {color: css("--muted")}},
+    shapes: [{type: "line", xref: "paper", x0: 0, x1: 1, y0: T.limit, y1: T.limit, line: {color: css("--ink-2"), width: 1.5}}],
+    margin: {l: 10, r: 10, t: 40, b: 10},
+    annotations: [{xref: "paper", x: 0, y: T.limit, yshift: 9, xanchor: "left", showarrow: false,
+                   text: `daily limit ${fmt(T.limit)}`, font: {size: 11, color: css("--ink-2")}}],
+  }), CONFIG);
+
+  const used = T.today_tokens / T.limit;
+  Plotly.react("p4-gauge", [{
+    type: "indicator", mode: "gauge+number", value: T.today_tokens,
+    number: {valueformat: ",", font: {size: 26, color: css("--ink")}, suffix: ""},
+    title: {text: `Today (${T.today}) vs limit`, font: {size: 13, color: css("--ink")}},
+    gauge: {axis: {range: [0, Math.max(T.limit, T.today_tokens) * 1.05], tickformat: "~s", tickcolor: css("--axis"),
+                   tickfont: {color: css("--muted")}},
+            bar: {color: used > 1 ? css("--critical") : used > 0.8 ? css("--warning") : css("--good"), thickness: 0.35},
+            bgcolor: css("--seq-0"), borderwidth: 0,
+            threshold: {line: {color: css("--ink"), width: 2}, thickness: 0.8, value: T.limit}},
+  }], layout({margin: {l: 24, r: 24, t: 50, b: 10}}), CONFIG);
+
+  el("p4-table").innerHTML =
+    table(["Run", "ACCEPT", "INSUFFICIENT", "FLAG", "Accuracy", "Tokens", "Tokens / accepted", "Finished"],
+      D.map(r => [esc(`${r.provider} / ${r.model} · ${r.split}`), fmt(r.decisions.ACCEPT || 0), fmt(r.decisions.INSUFFICIENT || 0),
+                  fmt(r.decisions.FLAG || 0), pct(r.accuracy, 1), fmt(r.tokens), fmt(r.tokens_per_accepted), esc(r.finished_at)]), [1, 2, 3, 4, 5, 6]) +
+    "<br>" + table(["Day", "New LLM calls", "Tokens", "Share of limit"],
+      T.days.map(d => [esc(d.day), fmt(d.calls), fmt(d.tokens), pct(d.tokens / T.limit)]), [1, 2, 3]);
+
+  el("p4-health").innerHTML = M.health.map(h => `<li><span class="n">${esc(h.name)}</span>
+     <span class="status" style="color:${h.status === "good" ? css("--good-text") : css("--" + h.status)}">
+     <span class="dot" style="background:${css("--" + h.status)}"></span>${STATUS_ICON[h.status]} ${STATUS_LABEL[h.status]}</span>
+     <span class="muted">${esc(h.detail)}</span></li>`).join("");
+}
+
+// ---------------- boot + theme ----------------
+function renderAll() { panel1(); if (M.audit) drawDag(); drawP3(); panel4(); }
+el("stamp").textContent = `Collected ${M.created_at} · retrieval results ${M.retrieval.created_at?.slice(0, 16) || "–"}`;
+el("foot").textContent = "Sources: data/evaluation/*.json, data/evaluation/end_to_end_cache, live calculation engine + numeric verifier. " +
+  "Regenerate: python src/visualization/collect_metrics.py && python src/visualization/build_dashboard.py";
+panel1(); panel2(); panel3(); panel4();
+el("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  renderAll();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+addEventListener("resize", () => M.audit && drawDag());
+</script>
+</body>
+</html>
