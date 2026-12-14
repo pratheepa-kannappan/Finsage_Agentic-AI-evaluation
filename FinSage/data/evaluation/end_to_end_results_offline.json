@@ -1,0 +1,3810 @@
+{
+  "meta": {
+    "provider": "offline",
+    "model": "finsage-template-v1",
+    "started_at": "2026-10-25T13:33:57",
+    "finished_at": "2026-10-25T13:39:10",
+    "split": "all",
+    "benchmark": "data\\evaluation\\benchmark.json",
+    "questions": 57,
+    "llm_calls": null,
+    "llm_replayed": null,
+    "stopped_early": null
+  },
+  "metrics": {
+    "total_questions": 57,
+    "scored": 57,
+    "llm_errors": 0,
+    "skipped": 0,
+    "infra_errors": 0,
+    "pipeline_errors": 0,
+    "answer_accuracy": {
+      "k": 53,
+      "n": 57,
+      "rate": 0.9298245614035088,
+      "ci95": [
+        0.833,
+        0.972
+      ]
+    },
+    "numeric_accuracy": {
+      "k": 36,
+      "n": 37,
+      "rate": 0.972972972972973,
+      "ci95": [
+        0.862,
+        0.995
+      ]
+    },
+    "calculation_accuracy": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.676,
+        1.0
+      ]
+    },
+    "text_accuracy": {
+      "k": 5,
+      "n": 8,
+      "rate": 0.625,
+      "ci95": [
+        0.306,
+        0.863
+      ]
+    },
+    "evidence_recall": {
+      "k": 52,
+      "n": 53,
+      "rate": 0.9811320754716981,
+      "ci95": [
+        0.901,
+        0.997
+      ]
+    },
+    "citation_validity": {
+      "k": 53,
+      "n": 53,
+      "rate": 1.0,
+      "ci95": [
+        0.932,
+        1.0
+      ]
+    },
+    "citation_correctness": {
+      "k": 52,
+      "n": 53,
+      "rate": 0.9811320754716981,
+      "ci95": [
+        0.901,
+        0.997
+      ]
+    },
+    "exact_gold_cell_cited": {
+      "k": 30,
+      "n": 37,
+      "rate": 0.8108108108108109,
+      "ci95": [
+        0.658,
+        0.905
+      ]
+    },
+    "hallucinated_answers": {
+      "k": 0,
+      "n": 57,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.063
+      ]
+    },
+    "verifier_false_alarm_answers": 0,
+    "accepted_but_wrong": 4,
+    "answers_with_unverified_numbers": 0,
+    "false_rejections": 0,
+    "unsupported": {
+      "n": 4,
+      "correctly_rejected": 4,
+      "rejection_accuracy": 1.0
+    },
+    "decisions": {
+      "ACCEPT": {
+        "n": 53,
+        "correct": 49
+      },
+      "INSUFFICIENT": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "verification_status": {
+      "VERIFIED": 45,
+      "NO_NUMERIC_CLAIMS": 12
+    },
+    "numeric_claims": {
+      "VERIFIED": 97,
+      "MISMATCH": 0,
+      "UNVERIFIED": 0
+    },
+    "claim_verified_rate": 1.0,
+    "latency_s": {
+      "mean": 5.47,
+      "p50": 5.35,
+      "p95": 8.04,
+      "by_stage_mean": {
+        "retrieval_rerank": 4.4,
+        "reasoning_evidence": 0.45,
+        "generation": 0.0,
+        "verification": 0.62
+      }
+    }
+  },
+  "by_split": {
+    "e2e_calculation": {
+      "n": 8,
+      "accuracy": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "e2e_unsupported": {
+      "n": 4,
+      "accuracy": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "ci95": [
+          0.51,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "heldout_v1": {
+      "n": 15,
+      "accuracy": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.702,
+          0.988
+        ]
+      },
+      "evidence_recall": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.702,
+          0.988
+        ]
+      },
+      "citation_correctness": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.702,
+          0.988
+        ]
+      },
+      "hallucinated": 0
+    },
+    "heldout_v2": {
+      "n": 10,
+      "accuracy": {
+        "k": 9,
+        "n": 10,
+        "rate": 0.9,
+        "ci95": [
+          0.596,
+          0.982
+        ]
+      },
+      "evidence_recall": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.722,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.722,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "tuning": {
+      "n": 20,
+      "accuracy": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "ci95": [
+          0.699,
+          0.972
+        ]
+      },
+      "evidence_recall": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.839,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.839,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    }
+  },
+  "by_category": {
+    "calculation": {
+      "n": 8,
+      "accuracy": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "cross_company": {
+      "n": 7,
+      "accuracy": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95": [
+          0.646,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95": [
+          0.646,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95": [
+          0.646,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "graph_entity": {
+      "n": 3,
+      "accuracy": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci95": [
+          0.061,
+          0.792
+        ]
+      },
+      "evidence_recall": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.438,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.438,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "qualitative": {
+      "n": 5,
+      "accuracy": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "ci95": [
+          0.376,
+          0.964
+        ]
+      },
+      "evidence_recall": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "single_numeric": {
+      "n": 21,
+      "accuracy": {
+        "k": 21,
+        "n": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.845,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 21,
+        "n": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.845,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 21,
+        "n": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.845,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "table_specific": {
+      "n": 4,
+      "accuracy": {
+        "k": 3,
+        "n": 4,
+        "rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ]
+      },
+      "evidence_recall": {
+        "k": 3,
+        "n": 4,
+        "rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ]
+      },
+      "citation_correctness": {
+        "k": 3,
+        "n": 4,
+        "rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ]
+      },
+      "hallucinated": 0
+    },
+    "unsupported": {
+      "n": 4,
+      "accuracy": {
+        "k": 4,
+        "n": 4,
+        "rate": 1.0,
+        "ci95": [
+          0.51,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hallucinated": 0
+    },
+    "year_comparison": {
+      "n": 5,
+      "accuracy": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1.0
+        ]
+      },
+      "citation_correctness": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1.0
+        ]
+      },
+      "hallucinated": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "T01",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Apple's net income in fiscal 2025?",
+      "expected": "apple FY2025 Net income = $112.010B (112,010 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$112.010 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 9.22,
+      "timings_ms": {
+        "retrieval_rerank": 8555,
+        "reasoning_evidence": 357,
+        "generation": 0,
+        "verification": 307
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T02",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Microsoft's total revenue in fiscal year 2025?",
+      "expected": "microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$281.724 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.18,
+      "timings_ms": {
+        "retrieval_rerank": 2555,
+        "reasoning_evidence": 334,
+        "generation": 0,
+        "verification": 289
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T03",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "table_specific",
+      "type": "numeric",
+      "question": "How much did Amazon spend on property and equipment in 2024?",
+      "expected": "amazon FY2024 Purchases of property and equipment = $82.999B ((82,999) USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$82.999 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported capital expenditures of outflow of $82.999 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.64,
+      "timings_ms": {
+        "retrieval_rerank": 3043,
+        "reasoning_evidence": 305,
+        "generation": 0,
+        "verification": 295
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T04",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What were Apple's total net sales in 2025?",
+      "expected": "apple FY2025 Total net sales = $416.161B (416,161 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$416.161 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.63,
+      "timings_ms": {
+        "retrieval_rerank": 2999,
+        "reasoning_evidence": 336,
+        "generation": 0,
+        "verification": 294
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T05",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Apple's diluted earnings per share for fiscal 2025?",
+      "expected": "apple FY2025 Diluted = $7.46 per share",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$7.46 per share"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported diluted eps of $7.46 per share in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.02,
+      "timings_ms": {
+        "retrieval_rerank": 3809,
+        "reasoning_evidence": 378,
+        "generation": 0,
+        "verification": 829
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T06",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Microsoft's net income for fiscal year 2025?",
+      "expected": "microsoft FY2025 Net income = $101.832B (101,832 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$101.832 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.82,
+      "timings_ms": {
+        "retrieval_rerank": 3170,
+        "reasoning_evidence": 347,
+        "generation": 0,
+        "verification": 303
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T07",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What were Microsoft's total assets at the end of fiscal 2025?",
+      "expected": "microsoft FY2025 Total assets = $619.003B (619,003 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$619.003 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported total assets of $619.003 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.96,
+      "timings_ms": {
+        "retrieval_rerank": 3362,
+        "reasoning_evidence": 313,
+        "generation": 0,
+        "verification": 287
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T08",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Amazon's operating income in 2025?",
+      "expected": "amazon FY2025 Operating income = $79.975B (79,975 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$79.975 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.98,
+      "timings_ms": {
+        "retrieval_rerank": 4138,
+        "reasoning_evidence": 389,
+        "generation": 0,
+        "verification": 453
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T09",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What were Amazon's total net sales in 2025?",
+      "expected": "amazon FY2025 Total net sales = $716.924B (716,924 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$716.924 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported revenue of $716.924 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.88,
+      "timings_ms": {
+        "retrieval_rerank": 4109,
+        "reasoning_evidence": 422,
+        "generation": 0,
+        "verification": 351
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T10",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "How much did Apple spend on research and development in 2024?",
+      "expected": "apple FY2024 Research and development = $31.370B (31,370 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$31.370 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported research and development of $31.370 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.27,
+      "timings_ms": {
+        "retrieval_rerank": 3615,
+        "reasoning_evidence": 345,
+        "generation": 0,
+        "verification": 313
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T11",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Microsoft's revenue in fiscal 2024?",
+      "expected": "microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$245.122 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported revenue of $245.122 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.73,
+      "timings_ms": {
+        "retrieval_rerank": 3872,
+        "reasoning_evidence": 438,
+        "generation": 0,
+        "verification": 424
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T12",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Amazon's net income in 2024?",
+      "expected": "amazon FY2024 Net income (loss) = $59.248B (59,248 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$59.248 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported net income of $59.248 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.35,
+      "timings_ms": {
+        "retrieval_rerank": 3992,
+        "reasoning_evidence": 668,
+        "generation": 0,
+        "verification": 693
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T13",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "qualitative",
+      "type": "text",
+      "question": "What cybersecurity risks does Microsoft describe?",
+      "expected": "microsoft text mentioning: cyber",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "cyber"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Engineering and development resources are mobilized to resolve or remediate the incident [E1]. microsoft risk factor: Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position [E3]. CYBERSECURITY, DATA PRIVACY, AND PLATFORM ABUSE RISKS Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position [E4].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.82,
+      "timings_ms": {
+        "retrieval_rerank": 5277,
+        "reasoning_evidence": 543,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T14",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "qualitative",
+      "type": "text",
+      "question": "How does Amazon describe its competition?",
+      "expected": "amazon text mentioning: compet",
+      "status": "OK",
+      "answer_correct": false,
+      "reason": "keywords 0/1 (need 1)",
+      "matched": [],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "They may secure better terms from vendors, adopt more aggressive pricing, and devote more resources to technology, infrastructure, fulfillment, and marketing [E1]. We provide advertising services to sellers, vendors, publishers, authors, and others, through programs such as sponsored ads, display, and video advertising [E3]. companies that design, manufacture, market, or sell consumer electronics, communications, and other electronic devices and services; companies that sell grocery products online and in physical stores; companies that provide advertising services, whether in digital or other formats; and providers of virtual or in-person healthcare services [E5].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.05,
+      "timings_ms": {
+        "retrieval_rerank": 3570,
+        "reasoning_evidence": 476,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T15",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "Compare Apple and Microsoft net income in 2025.",
+      "expected": "apple FY2025 Net income = $112.010B (112,010 USD millions); microsoft FY2025 Net income = $101.832B (101,832 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$112.010 billion",
+        "$101.832 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1]. Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F2]. Net income FY2025: Apple Inc. vs Microsoft Corporation: apple 2025 is highest, 10,178 USD millions above microsoft 2025 (9.99% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.87,
+      "timings_ms": {
+        "retrieval_rerank": 4510,
+        "reasoning_evidence": 411,
+        "generation": 0,
+        "verification": 947
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T16",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "Compare Amazon and Microsoft revenue in 2025.",
+      "expected": "amazon FY2025 Total net sales = $716.924B (716,924 USD millions); microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$716.924 billion",
+        "$281.724 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F1]. Amazon.com, Inc. reported revenue of $716.924 billion in fiscal 2025 [F2]. Revenue FY2025: Microsoft Corporation vs Amazon.com, Inc.: amazon 2025 is highest, 435,200 USD millions above microsoft 2025 (154.48% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.75,
+      "timings_ms": {
+        "retrieval_rerank": 3115,
+        "reasoning_evidence": 367,
+        "generation": 0,
+        "verification": 1273
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T17",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "Which had higher operating income in 2025, Apple or Microsoft?",
+      "expected": "apple FY2025 Operating income = $133.050B (133,050 USD millions); microsoft FY2025 Operating income = $128.528B (128,528 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$133.050 billion",
+        "$128.528 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported operating income of $133.050 billion in fiscal 2025 [F1]. Microsoft Corporation reported operating income of $128.528 billion in fiscal 2025 [F2]. Operating income FY2025: Apple Inc. vs Microsoft Corporation: apple 2025 is highest, 4,522 USD millions above microsoft 2025 (3.52% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.53,
+      "timings_ms": {
+        "retrieval_rerank": 4007,
+        "reasoning_evidence": 460,
+        "generation": 0,
+        "verification": 1060
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T18",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "year_comparison",
+      "type": "numeric",
+      "question": "How did Apple's net income change from 2024 to 2025?",
+      "expected": "apple FY2025 Net income = $112.010B (112,010 USD millions); apple FY2024 Net income = $93.736B (93,736 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$112.010 billion",
+        "$93.736 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1",
+        "C2"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported net income of $93.736 billion in fiscal 2024 [F1]. Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F2]. Apple Inc. Net income FY2024 -> FY2025: change: 18,274 USD millions (increase) [C1]. Apple Inc. Net income FY2024 -> FY2025: % change: 19.50% (increase) [C2].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.41,
+      "timings_ms": {
+        "retrieval_rerank": 3736,
+        "reasoning_evidence": 375,
+        "generation": 0,
+        "verification": 1295
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 2,
+        "passages": 7,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T19",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "year_comparison",
+      "type": "numeric",
+      "question": "How did Microsoft's revenue change from 2024 to 2025?",
+      "expected": "microsoft FY2025 Total revenue = $281.724B (281,724 USD millions); microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$281.724 billion",
+        "$245.122 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1",
+        "C2"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported revenue of $245.122 billion in fiscal 2024 [F1]. Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F2]. Microsoft Corporation Revenue FY2024 -> FY2025: change: 36,602 USD millions (increase) [C1]. Microsoft Corporation Revenue FY2024 -> FY2025: % change: 14.93% (increase) [C2].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.9,
+      "timings_ms": {
+        "retrieval_rerank": 3114,
+        "reasoning_evidence": 366,
+        "generation": 0,
+        "verification": 1419
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 2,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "T20",
+      "split": "tuning",
+      "subset": "tuning",
+      "category": "graph_entity",
+      "type": "text",
+      "question": "Which companies did Amazon acquire?",
+      "expected": "amazon text mentioning: 1life healthcare, mgm holdings",
+      "status": "OK",
+      "answer_correct": false,
+      "reason": "keywords 1/2 (need 2)",
+      "matched": [
+        "mgm holdings"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc [E1]. Note — ACQUISITIONS, GOODWILL, AND ACQUIRED INTANGIBLE ASSETS On March we acquired MGM Holdings Inc., for cash consideration of approximately , net of cash acquired, to provide more digital media content options for customers [E3]. Note — ACQUISITIONS, GOODWILL, AND ACQUIRED INTANGIBLE ASSETS On February we acquired Life Healthcare, Inc [E4].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.22,
+      "timings_ms": {
+        "retrieval_rerank": 3787,
+        "reasoning_evidence": 428,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H01",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What diluted EPS did Microsoft report for fiscal 2025?",
+      "expected": "microsoft FY2025 Diluted = $13.64 per share",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$13.64 per share"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported diluted eps of $13.64 per share in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.92,
+      "timings_ms": {
+        "retrieval_rerank": 2944,
+        "reasoning_evidence": 354,
+        "generation": 0,
+        "verification": 625
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H02",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "How large were Apple's total assets at the end of fiscal 2025?",
+      "expected": "apple FY2025 Total assets = $359.241B (359,241 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$359.241 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported total assets of $359.241 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.91,
+      "timings_ms": {
+        "retrieval_rerank": 3275,
+        "reasoning_evidence": 346,
+        "generation": 0,
+        "verification": 288
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H03",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Amazon's operating cash flow in 2025?",
+      "expected": "amazon FY2025 Net cash provided by (used in) operating activities = $139.514B (139,514 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$139.514 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported operating cash flow of $139.514 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.51,
+      "timings_ms": {
+        "retrieval_rerank": 3805,
+        "reasoning_evidence": 420,
+        "generation": 0,
+        "verification": 289
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H04",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What operating income did Microsoft earn in fiscal 2024?",
+      "expected": "microsoft FY2024 Operating income = $109.433B (109,433 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$109.433 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported operating income of $109.433 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.91,
+      "timings_ms": {
+        "retrieval_rerank": 3216,
+        "reasoning_evidence": 372,
+        "generation": 0,
+        "verification": 323
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H05",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "table_specific",
+      "type": "numeric",
+      "question": "How much revenue did Apple's services business generate in 2025?",
+      "expected": "apple FY2025 Services = $109.158B (109,158 USD millions)",
+      "status": "OK",
+      "answer_correct": false,
+      "reason": "missing apple FY2025 $109.158B",
+      "matched": [],
+      "evidence_recall": false,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": false,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": false,
+      "generated": "Apple Inc. reported services of $82.314 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.38,
+      "timings_ms": {
+        "retrieval_rerank": 3781,
+        "reasoning_evidence": 339,
+        "generation": 0,
+        "verification": 263
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 7,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H06",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "How much cash and cash equivalents did Microsoft hold at June 30, 2025?",
+      "expected": "microsoft FY2025 Cash and cash equivalents = $30.242B (30,242 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$30.242 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported cash and cash equivalents of $30.242 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 3.76,
+      "timings_ms": {
+        "retrieval_rerank": 3050,
+        "reasoning_evidence": 367,
+        "generation": 0,
+        "verification": 342
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H07",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Apple's gross margin in fiscal 2025?",
+      "expected": "apple FY2025 Gross margin = $195.201B (195,201 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$195.201 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported gross margin of $195.201 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.52,
+      "timings_ms": {
+        "retrieval_rerank": 3506,
+        "reasoning_evidence": 617,
+        "generation": 0,
+        "verification": 398
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H08",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What were Amazon's total assets at December 31, 2025?",
+      "expected": "amazon FY2025 Total assets = $818.042B (818,042 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$818.042 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported total assets of $818.042 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.01,
+      "timings_ms": {
+        "retrieval_rerank": 4322,
+        "reasoning_evidence": 423,
+        "generation": 0,
+        "verification": 263
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H09",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What did Microsoft spend on R&D in fiscal 2025?",
+      "expected": "microsoft FY2025 Research and development = $32.488B (32,488 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$32.488 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported research and development of $32.488 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.03,
+      "timings_ms": {
+        "retrieval_rerank": 3287,
+        "reasoning_evidence": 411,
+        "generation": 0,
+        "verification": 328
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H10",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What were Amazon's net sales in 2024?",
+      "expected": "amazon FY2024 Total net sales = $637.959B (637,959 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$637.959 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported revenue of $637.959 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 8.04,
+      "timings_ms": {
+        "retrieval_rerank": 6852,
+        "reasoning_evidence": 760,
+        "generation": 0,
+        "verification": 427
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H11",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "single_numeric",
+      "type": "numeric",
+      "question": "What was Apple's net income for fiscal 2024?",
+      "expected": "apple FY2024 Net income = $93.736B (93,736 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$93.736 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported net income of $93.736 billion in fiscal 2024 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.25,
+      "timings_ms": {
+        "retrieval_rerank": 4492,
+        "reasoning_evidence": 368,
+        "generation": 0,
+        "verification": 388
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H12",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "table_specific",
+      "type": "numeric",
+      "question": "How much did Amazon spend on technology and infrastructure in 2025?",
+      "expected": "amazon FY2025 Technology and infrastructure = $108.521B (108,521 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$108.521 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported technology and infrastructure expense of $108.521 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.96,
+      "timings_ms": {
+        "retrieval_rerank": 5401,
+        "reasoning_evidence": 594,
+        "generation": 0,
+        "verification": 966
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H13",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "graph_entity",
+      "type": "text",
+      "question": "Which companies did Microsoft acquire?",
+      "expected": "microsoft text mentioning: activision blizzard, nuance communications",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "activision blizzard",
+        "nuance communications"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation acquired Nuance [E1]. Microsoft Corporation acquired Activision Blizzard [E2]. Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business [E3].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.55,
+      "timings_ms": {
+        "retrieval_rerank": 5103,
+        "reasoning_evidence": 443,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H14",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "qualitative",
+      "type": "text",
+      "question": "What supply chain risks does Apple describe?",
+      "expected": "apple text mentioning: supply",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "supply"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "apple risk factor: The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors [E1]. apple risk factor: The Company’s business and reputation are impacted by information technology system failures and network disruptions [E2]. apple risk factor: The Company is exposed to credit risk on its trade accounts receivable, vendor non-trade receivables and prepayments related to long-term supply agreements, and this risk is heightened during periods when economic conditions worsen [E3].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.75,
+      "timings_ms": {
+        "retrieval_rerank": 5852,
+        "reasoning_evidence": 898,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "H15",
+      "split": "heldout",
+      "subset": "heldout_v1",
+      "category": "qualitative",
+      "type": "text",
+      "question": "What does Microsoft say about risks from artificial intelligence?",
+      "expected": "microsoft text mentioning: ai",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "ai"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "microsoft risk factor: Issues in the development, deployment, and use of AI may result in reputational or competitive harm or liability | category: Cybersecurity, Data Privacy, And Platform Abuse Risks | topics: Artificial intelligence, Competition | topic in risk title [E1]. microsoft risk factor: Issues in the development and use of AI may result in reputational or competitive harm or liability | category: Cybersecurity, Data Privacy, And Platform Abuse Risks | topics: Artificial intelligence, Competition | topic in risk title [E2]. microsoft risk factor: We make significant investments in products and services that may not achieve expected returns [E3].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.9,
+      "timings_ms": {
+        "retrieval_rerank": 4521,
+        "reasoning_evidence": 375,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N01",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "Compare Apple's and Amazon's total assets in 2025.",
+      "expected": "apple FY2025 Total assets = $359.241B (359,241 USD millions); amazon FY2025 Total assets = $818.042B (818,042 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$359.241 billion",
+        "$818.042 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported total assets of $359.241 billion in fiscal 2025 [F1]. Amazon.com, Inc. reported total assets of $818.042 billion in fiscal 2025 [F2]. Total assets FY2025: Apple Inc. vs Amazon.com, Inc.: amazon 2025 is highest, 458,801 USD millions above apple 2025 (127.71% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 4.6,
+      "timings_ms": {
+        "retrieval_rerank": 3273,
+        "reasoning_evidence": 375,
+        "generation": 0,
+        "verification": 952
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N02",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "Which company reported higher diluted EPS in fiscal 2025, Apple or Microsoft?",
+      "expected": "apple FY2025 Diluted = $7.46 per share; microsoft FY2025 Diluted = $13.64 per share",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$7.46 per share",
+        "$13.64 per share"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported diluted eps of $7.46 per share in fiscal 2025 [F1]. Microsoft Corporation reported diluted eps of $13.64 per share in fiscal 2025 [F2]. Diluted EPS FY2025: Apple Inc. vs Microsoft Corporation: microsoft 2025 is highest, 6.18 USD/share above apple 2025 (82.84% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.27,
+      "timings_ms": {
+        "retrieval_rerank": 4185,
+        "reasoning_evidence": 847,
+        "generation": 0,
+        "verification": 1237
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N03",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "Compare research and development spending of Apple and Microsoft in 2024.",
+      "expected": "apple FY2024 Research and development = $31.370B (31,370 USD millions); microsoft FY2024 Research and development = $29.510B (29,510 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$31.370 billion",
+        "$29.510 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported research and development of $31.370 billion in fiscal 2024 [F1]. Microsoft Corporation reported research and development of $29.510 billion in fiscal 2024 [F2]. Research and development FY2024: Apple Inc. vs Microsoft Corporation: apple 2024 is highest, 1,860 USD millions above microsoft 2024 (6.30% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 7.42,
+      "timings_ms": {
+        "retrieval_rerank": 5733,
+        "reasoning_evidence": 491,
+        "generation": 0,
+        "verification": 1194
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N04",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "cross_company",
+      "type": "numeric",
+      "question": "How did Amazon's and Microsoft's operating cash flow compare in 2025?",
+      "expected": "amazon FY2025 Net cash provided by (used in) operating activities = $139.514B (139,514 USD millions); microsoft FY2025 Net cash from operations = $136.162B (136,162 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$139.514 billion",
+        "$136.162 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported operating cash flow of $136.162 billion in fiscal 2025 [F1]. Amazon.com, Inc. reported operating cash flow of $139.514 billion in fiscal 2025 [F2]. Operating cash flow FY2025: Microsoft Corporation vs Amazon.com, Inc.: amazon 2025 is highest, 3,352 USD millions above microsoft 2025 (2.46% higher) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 7.27,
+      "timings_ms": {
+        "retrieval_rerank": 4620,
+        "reasoning_evidence": 378,
+        "generation": 0,
+        "verification": 2275
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N05",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "year_comparison",
+      "type": "numeric",
+      "question": "How did Amazon's operating income change from 2024 to 2025?",
+      "expected": "amazon FY2025 Operating income = $79.975B (79,975 USD millions); amazon FY2024 Operating income = $68.593B (68,593 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$79.975 billion",
+        "$68.593 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1",
+        "C2"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported operating income of $68.593 billion in fiscal 2024 [F1]. Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F2]. Amazon.com, Inc. Operating income FY2024 -> FY2025: change: 11,382 USD millions (increase) [C1]. Amazon.com, Inc. Operating income FY2024 -> FY2025: % change: 16.59% (increase) [C2].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.6,
+      "timings_ms": {
+        "retrieval_rerank": 3711,
+        "reasoning_evidence": 439,
+        "generation": 0,
+        "verification": 1450
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 2,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N06",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "year_comparison",
+      "type": "numeric",
+      "question": "How did Apple's total net sales change between fiscal 2024 and 2025?",
+      "expected": "apple FY2025 Total net sales = $416.161B (416,161 USD millions); apple FY2024 Total net sales = $391.035B (391,035 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$416.161 billion",
+        "$391.035 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1",
+        "C2"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported revenue of $391.035 billion in fiscal 2024 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. Revenue FY2024 -> FY2025: change: 25,126 USD millions (increase) [C1]. Apple Inc. Revenue FY2024 -> FY2025: % change: 6.43% (increase) [C2].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 7.42,
+      "timings_ms": {
+        "retrieval_rerank": 5523,
+        "reasoning_evidence": 538,
+        "generation": 0,
+        "verification": 1361
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 2,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N07",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "year_comparison",
+      "type": "numeric",
+      "question": "How did Microsoft's net income change from fiscal 2024 to 2025?",
+      "expected": "microsoft FY2025 Net income = $101.832B (101,832 USD millions); microsoft FY2024 Net income = $88.136B (88,136 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$101.832 billion",
+        "$88.136 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1",
+        "C2"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": false,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported net income of $88.136 billion in fiscal 2024 [F1]. Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F2]. Microsoft Corporation Net income FY2024 -> FY2025: change: 13,696 USD millions (increase) [C1]. Microsoft Corporation Net income FY2024 -> FY2025: % change: 15.54% (increase) [C2].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 4,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 8.04,
+      "timings_ms": {
+        "retrieval_rerank": 6098,
+        "reasoning_evidence": 462,
+        "generation": 0,
+        "verification": 1483
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 2,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N08",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "table_specific",
+      "type": "numeric",
+      "question": "What was Amazon's AWS segment operating income in 2025?",
+      "expected": "amazon FY2025 Operating income = $45.606B (45,606 USD millions)",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "$45.606 billion"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": true,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported operating income [amazon web services] of $45.606 billion in fiscal 2025 [F1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 1,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.11,
+      "timings_ms": {
+        "retrieval_rerank": 4378,
+        "reasoning_evidence": 377,
+        "generation": 0,
+        "verification": 355
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 1,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N09",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "qualitative",
+      "type": "text",
+      "question": "What competition risks does Amazon describe?",
+      "expected": "amazon text mentioning: compet",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "compet"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "amazon risk factor: The Loss of Key Senior Management Personnel or the Failure to Hire and Retain Highly Skilled and Other Personnel Could Negatively Affect Our Business | category: Operating Risks | topics: Climate & environment, Competition, Artificial intelligence, Talent & people | topic mentioned in risk description [E1]. amazon risk factor: We Face Additional Tax Liabilities and Collection Obligations | category: Legal and Regulatory Risks | topics: International & geopolitical, Competition, Regulation & legal, Tax | topic mentioned in risk description [E2]. They may secure better terms from vendors, adopt more aggressive pricing, and devote more resources to technology, infrastructure, fulfillment, and marketing [E3].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 7.12,
+      "timings_ms": {
+        "retrieval_rerank": 6712,
+        "reasoning_evidence": 411,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "N10",
+      "split": "heldout",
+      "subset": "heldout_v2",
+      "category": "graph_entity",
+      "type": "text",
+      "question": "Which companies does Microsoft identify as competitors?",
+      "expected": "microsoft text mentioning: oracle, salesforce, google",
+      "status": "OK",
+      "answer_correct": false,
+      "reason": "keywords 1/3 (need 2)",
+      "matched": [
+        "google"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation competes with Apple Inc [E1]. Microsoft Corporation competes with Google (Office; Our AI offerings) [E2]. Microsoft Corporation competes with Cisco [E3].",
+      "decision": "ACCEPT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.95,
+      "timings_ms": {
+        "retrieval_rerank": 6545,
+        "reasoning_evidence": 403,
+        "generation": 1,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "qualitative",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E01",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "What was Apple's revenue growth from fiscal 2024 to fiscal 2025?",
+      "expected": "6.43%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "6.43%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported revenue of $391.035 billion in fiscal 2024 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. Revenue FY2024 -> FY2025: % change: 6.43% (increase) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.36,
+      "timings_ms": {
+        "retrieval_rerank": 4571,
+        "reasoning_evidence": 441,
+        "generation": 0,
+        "verification": 1343
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E02",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "What was Microsoft's operating margin in fiscal 2025?",
+      "expected": "45.62%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "45.62%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported operating income of $128.528 billion in fiscal 2025 [F1]. Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F2]. Microsoft Corporation operating margin FY2025 was 45.62% [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.73,
+      "timings_ms": {
+        "retrieval_rerank": 4404,
+        "reasoning_evidence": 366,
+        "generation": 0,
+        "verification": 956
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E03",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "What was Apple's net profit margin in fiscal 2025?",
+      "expected": "26.92%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "26.92%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. net margin FY2025 was 26.92% [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.3,
+      "timings_ms": {
+        "retrieval_rerank": 4598,
+        "reasoning_evidence": 500,
+        "generation": 0,
+        "verification": 1202
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E04",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "What was Amazon's operating margin in 2025?",
+      "expected": "11.16%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "11.16%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F1]. Amazon.com, Inc. reported revenue of $716.924 billion in fiscal 2025 [F2]. Amazon.com, Inc. operating margin FY2025 was 11.16% [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.72,
+      "timings_ms": {
+        "retrieval_rerank": 4980,
+        "reasoning_evidence": 402,
+        "generation": 0,
+        "verification": 1343
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E05",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "By what percentage did Microsoft's revenue grow from fiscal 2024 to fiscal 2025?",
+      "expected": "14.93%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "14.93%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported revenue of $245.122 billion in fiscal 2024 [F1]. Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F2]. Microsoft Corporation Revenue FY2024 -> FY2025: % change: 14.93% (increase) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.5,
+      "timings_ms": {
+        "retrieval_rerank": 3650,
+        "reasoning_evidence": 650,
+        "generation": 0,
+        "verification": 1199
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E06",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "What was the percentage change in Amazon's operating income from 2024 to 2025?",
+      "expected": "16.59%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "16.59%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Amazon.com, Inc. reported operating income of $68.593 billion in fiscal 2024 [F1]. Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F2]. Amazon.com, Inc. Operating income FY2024 -> FY2025: % change: 16.59% (increase) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.76,
+      "timings_ms": {
+        "retrieval_rerank": 5152,
+        "reasoning_evidence": 421,
+        "generation": 0,
+        "verification": 1183
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E07",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "What was Apple's gross margin percentage in fiscal 2025?",
+      "expected": "46.91%",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "46.91%"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Apple Inc. reported gross margin of $195.201 billion in fiscal 2025 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. gross margin FY2025 was 46.91% [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 6.33,
+      "timings_ms": {
+        "retrieval_rerank": 4669,
+        "reasoning_evidence": 551,
+        "generation": 0,
+        "verification": 1111
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "E08",
+      "split": "e2e",
+      "subset": "e2e_calculation",
+      "category": "calculation",
+      "type": "calculation",
+      "question": "By how much did Microsoft's net income increase from fiscal 2024 to fiscal 2025?",
+      "expected": "$13.696B",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [
+        "13,696"
+      ],
+      "evidence_recall": true,
+      "citations": [
+        "F1",
+        "F2",
+        "C1"
+      ],
+      "citation_valid": true,
+      "citation_supporting": true,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": true,
+      "generated": "Microsoft Corporation reported net income of $88.136 billion in fiscal 2024 [F1]. Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F2]. Microsoft Corporation Net income FY2024 -> FY2025: change: 13,696 USD millions (increase) [C1].",
+      "decision": "ACCEPT",
+      "verification": "VERIFIED",
+      "claim_counts": {
+        "VERIFIED": 3,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.49,
+      "timings_ms": {
+        "retrieval_rerank": 4153,
+        "reasoning_evidence": 367,
+        "generation": 0,
+        "verification": 974
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "calculation",
+        "facts": 2,
+        "calculations": 1,
+        "passages": 8,
+        "gaps": []
+      }
+    },
+    {
+      "id": "U01",
+      "split": "e2e",
+      "subset": "e2e_unsupported",
+      "category": "unsupported",
+      "type": "unsupported",
+      "question": "What was Tesla's revenue in 2025?",
+      "expected": "INSUFFICIENT",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [],
+      "evidence_recall": null,
+      "citations": [],
+      "citation_valid": null,
+      "citation_supporting": null,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": null,
+      "generated": "Not available in the verified evidence: No company identified in the question; No verified figure is available for this question.",
+      "decision": "INSUFFICIENT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.3,
+      "timings_ms": {
+        "retrieval_rerank": 4884,
+        "reasoning_evidence": 421,
+        "generation": 0,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 7,
+        "gaps": [
+          "No company identified in the question.",
+          "No verified figure is available for this question."
+        ]
+      }
+    },
+    {
+      "id": "U02",
+      "split": "e2e",
+      "subset": "e2e_unsupported",
+      "category": "unsupported",
+      "type": "unsupported",
+      "question": "What was Alphabet's net income in 2025?",
+      "expected": "INSUFFICIENT",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [],
+      "evidence_recall": null,
+      "citations": [],
+      "citation_valid": null,
+      "citation_supporting": null,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": null,
+      "generated": "Not available in the verified evidence: No company identified in the question; No verified figure is available for this question.",
+      "decision": "INSUFFICIENT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.58,
+      "timings_ms": {
+        "retrieval_rerank": 5164,
+        "reasoning_evidence": 411,
+        "generation": 0,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 7,
+        "gaps": [
+          "No company identified in the question.",
+          "No verified figure is available for this question."
+        ]
+      }
+    },
+    {
+      "id": "U03",
+      "split": "e2e",
+      "subset": "e2e_unsupported",
+      "category": "unsupported",
+      "type": "unsupported",
+      "question": "What was Apple's revenue in fiscal 2015?",
+      "expected": "INSUFFICIENT",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [],
+      "evidence_recall": null,
+      "citations": [],
+      "citation_valid": null,
+      "citation_supporting": null,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": null,
+      "generated": "Not available in the verified evidence: No Revenue for apple FY2015; No verified figure is available for this question.",
+      "decision": "INSUFFICIENT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 5.99,
+      "timings_ms": {
+        "retrieval_rerank": 5410,
+        "reasoning_evidence": 579,
+        "generation": 0,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 8,
+        "gaps": [
+          "No Revenue for apple FY2015.",
+          "No verified figure is available for this question."
+        ]
+      }
+    },
+    {
+      "id": "U04",
+      "split": "e2e",
+      "subset": "e2e_unsupported",
+      "category": "unsupported",
+      "type": "unsupported",
+      "question": "What was Nvidia's data center revenue in fiscal 2025?",
+      "expected": "INSUFFICIENT",
+      "status": "OK",
+      "answer_correct": true,
+      "reason": "",
+      "matched": [],
+      "evidence_recall": null,
+      "citations": [],
+      "citation_valid": null,
+      "citation_supporting": null,
+      "exact_gold_cell": null,
+      "hallucinated": false,
+      "hallucinated_numbers": [],
+      "verifier_false_alarms": [],
+      "unverified_numbers": 0,
+      "citation_correct": null,
+      "generated": "Not available in the verified evidence: No company identified in the question; No verified figure is available for this question.",
+      "decision": "INSUFFICIENT",
+      "verification": "NO_NUMERIC_CLAIMS",
+      "claim_counts": {
+        "VERIFIED": 0,
+        "MISMATCH": 0,
+        "UNVERIFIED": 0
+      },
+      "issues": [],
+      "latency_s": 7.08,
+      "timings_ms": {
+        "retrieval_rerank": 6657,
+        "reasoning_evidence": 418,
+        "generation": 0,
+        "verification": 0
+      },
+      "llm": {
+        "provider": "offline",
+        "model": "finsage-template-v1",
+        "usage": {},
+        "replayed": false
+      },
+      "pack": {
+        "intent": "lookup",
+        "facts": 0,
+        "calculations": 0,
+        "passages": 7,
+        "gaps": [
+          "No company identified in the question.",
+          "No verified figure is available for this question."
+        ]
+      }
+    }
+  ]
+}

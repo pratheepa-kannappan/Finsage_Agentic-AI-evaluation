@@ -1,0 +1,1452 @@
+{
+  "created_at": "2026-10-25T19:40:41",
+  "error_matrix": {
+    "rows": [
+      "Correct answer",
+      "Correct, rounded",
+      "Wrong value",
+      "Scale error",
+      "Sign error",
+      "Wrong year",
+      "Wrong company",
+      "Metric confusion",
+      "Wrong direction"
+    ],
+    "columns": [
+      "Verified",
+      "Value differs",
+      "Scale error",
+      "Sign error",
+      "Period mismatch",
+      "Company mismatch",
+      "Metric mismatch",
+      "Direction"
+    ],
+    "matrix": [
+      [
+        37,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        37,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        37,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        38,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "detection": [
+      {
+        "row": "Correct answer",
+        "answers": 37,
+        "clean": true,
+        "rate": 1.0,
+        "sources": [
+          "controlled answers"
+        ]
+      },
+      {
+        "row": "Correct, rounded",
+        "answers": 37,
+        "clean": true,
+        "rate": 1.0,
+        "sources": [
+          "controlled answers"
+        ]
+      },
+      {
+        "row": "Wrong value",
+        "answers": 39,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "controlled answers",
+          "verifier self-test"
+        ]
+      },
+      {
+        "row": "Scale error",
+        "answers": 37,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "controlled answers",
+          "verifier self-test"
+        ]
+      },
+      {
+        "row": "Sign error",
+        "answers": 1,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "verifier self-test"
+        ]
+      },
+      {
+        "row": "Wrong year",
+        "answers": 38,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "controlled answers",
+          "verifier self-test"
+        ]
+      },
+      {
+        "row": "Wrong company",
+        "answers": 1,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "verifier self-test"
+        ]
+      },
+      {
+        "row": "Metric confusion",
+        "answers": 1,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "verifier self-test"
+        ]
+      },
+      {
+        "row": "Wrong direction",
+        "answers": 6,
+        "clean": false,
+        "rate": 1.0,
+        "sources": [
+          "controlled answers",
+          "verifier self-test"
+        ]
+      }
+    ],
+    "controlled_answers": 187,
+    "self_test_answers": 10,
+    "controlled_note": "controlled template answers built from verified facts; not LLM output"
+  },
+  "audit": {
+    "trails": [
+      {
+        "id": "E01",
+        "question": "What was Apple's revenue growth from fiscal 2024 to fiscal 2025?",
+        "answer": "Apple Inc. reported revenue of $391.035 billion in fiscal 2024 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. Revenue FY2024 -> FY2025: % change: 6.43% (increase) [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "apple Revenue FY2024 -> FY2025: % change",
+            "operation": "percentage_change",
+            "formula": "(416,161 - 391,035) / 391,035 x 100 = 6.43%",
+            "display": "+6.43%",
+            "value": "6.425511782832738757400232715741558",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "metric_consistent",
+                "passed": true,
+                "detail": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "apple",
+                "label": "Revenue",
+                "period": 2024,
+                "value": "391035",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "391,035 USD millions",
+                "row_label": "Total net sales",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "apple-2024-10k",
+                "cell": "T23:R2C0",
+                "chunk": "apple-2024-table-0014",
+                "fact_id": "apple-2024-F964e237041315454",
+                "checks_passed": true
+              },
+              {
+                "company": "apple",
+                "label": "Revenue",
+                "period": 2025,
+                "value": "416161",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "416,161 USD millions",
+                "row_label": "Total net sales",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "apple-2025-10k",
+                "cell": "T23:R2C0",
+                "chunk": "apple-2025-table-0014",
+                "fact_id": "apple-2025-F1b6967c475425640",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "6.43%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "+6.43%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E02",
+        "question": "What was Microsoft's operating margin in fiscal 2025?",
+        "answer": "Microsoft Corporation reported operating income of $128.528 billion in fiscal 2025 [F1]. Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F2]. Microsoft Corporation operating margin FY2025 was 45.62% [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "microsoft operating_margin FY2025",
+            "operation": "margin",
+            "formula": "128,528 / 281,724 x 100 = 45.62%",
+            "display": "45.62%",
+            "value": "45.62195624085984864619272763413838",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "microsoft",
+                "label": "Operating income",
+                "period": 2025,
+                "value": "128528",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "128,528 USD millions",
+                "row_label": "Operating income",
+                "concept": "us-gaap:OperatingIncomeLoss",
+                "statement": "income_statement",
+                "filing": "microsoft-2025-10k",
+                "cell": "T24:R12C0",
+                "chunk": "microsoft-2025-table-0023",
+                "fact_id": "microsoft-2025-F017982586014898f",
+                "checks_passed": true
+              },
+              {
+                "company": "microsoft",
+                "label": "Revenue",
+                "period": 2025,
+                "value": "281724",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "281,724 USD millions",
+                "row_label": "Total revenue",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "microsoft-2025-10k",
+                "cell": "T24:R3C0",
+                "chunk": "microsoft-2025-table-0023",
+                "fact_id": "microsoft-2025-Fd1278a29b622c263",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "45.62%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "45.62%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E03",
+        "question": "What was Apple's net profit margin in fiscal 2025?",
+        "answer": "Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. net margin FY2025 was 26.92% [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "apple net_margin FY2025",
+            "operation": "margin",
+            "formula": "112,010 / 416,161 x 100 = 26.92%",
+            "display": "26.92%",
+            "value": "26.91506412181823861438241449823506",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "apple",
+                "label": "Net income",
+                "period": 2025,
+                "value": "112010",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "112,010 USD millions",
+                "row_label": "Net income",
+                "concept": "us-gaap:NetIncomeLoss",
+                "statement": "income_statement",
+                "filing": "apple-2025-10k",
+                "cell": "T23:R16C0",
+                "chunk": "apple-2025-table-0015",
+                "fact_id": "apple-2025-Fd7caaad5e948263b",
+                "checks_passed": true
+              },
+              {
+                "company": "apple",
+                "label": "Revenue",
+                "period": 2025,
+                "value": "416161",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "416,161 USD millions",
+                "row_label": "Total net sales",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "apple-2025-10k",
+                "cell": "T23:R2C0",
+                "chunk": "apple-2025-table-0014",
+                "fact_id": "apple-2025-F1b6967c475425640",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "26.92%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "26.92%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E04",
+        "question": "What was Amazon's operating margin in 2025?",
+        "answer": "Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F1]. Amazon.com, Inc. reported revenue of $716.924 billion in fiscal 2025 [F2]. Amazon.com, Inc. operating margin FY2025 was 11.16% [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "amazon operating_margin FY2025",
+            "operation": "margin",
+            "formula": "79,975 / 716,924 x 100 = 11.16%",
+            "display": "11.16%",
+            "value": "11.15529679575519859845674018445470",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "amazon",
+                "label": "Operating income",
+                "period": 2025,
+                "value": "79975",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "79,975 USD millions",
+                "row_label": "Operating income",
+                "concept": "us-gaap:OperatingIncomeLoss",
+                "statement": "income_statement",
+                "filing": "amazon-2025-10k",
+                "cell": "T24:R11C2",
+                "chunk": "amazon-2025-table-0028",
+                "fact_id": "amazon-2025-F1dd89499dc225ec6",
+                "checks_passed": true
+              },
+              {
+                "company": "amazon",
+                "label": "Revenue",
+                "period": 2025,
+                "value": "716924",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "716,924 USD millions",
+                "row_label": "Total net sales",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "amazon-2025-10k",
+                "cell": "T24:R2C2",
+                "chunk": "amazon-2025-table-0028",
+                "fact_id": "amazon-2025-F9baf2a2ddf1cb3b8",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "11.16%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "11.16%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E05",
+        "question": "By what percentage did Microsoft's revenue grow from fiscal 2024 to fiscal 2025?",
+        "answer": "Microsoft Corporation reported revenue of $245.122 billion in fiscal 2024 [F1]. Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F2]. Microsoft Corporation Revenue FY2024 -> FY2025: % change: 14.93% (increase) [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "microsoft Revenue FY2024 -> FY2025: % change",
+            "operation": "percentage_change",
+            "formula": "(281,724 - 245,122) / 245,122 x 100 = 14.93%",
+            "display": "+14.93%",
+            "value": "14.93215623240671991906071262473381",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "metric_consistent",
+                "passed": true,
+                "detail": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "microsoft",
+                "label": "Revenue",
+                "period": 2024,
+                "value": "245122",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "245,122 USD millions",
+                "row_label": "Total revenue",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "microsoft-2024-10k",
+                "cell": "T25:R3C0",
+                "chunk": "microsoft-2024-table-0023",
+                "fact_id": "microsoft-2024-F67c31fd301eb08e9",
+                "checks_passed": true
+              },
+              {
+                "company": "microsoft",
+                "label": "Revenue",
+                "period": 2025,
+                "value": "281724",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "281,724 USD millions",
+                "row_label": "Total revenue",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "microsoft-2025-10k",
+                "cell": "T24:R3C0",
+                "chunk": "microsoft-2025-table-0023",
+                "fact_id": "microsoft-2025-Fd1278a29b622c263",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "14.93%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "+14.93%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E06",
+        "question": "What was the percentage change in Amazon's operating income from 2024 to 2025?",
+        "answer": "Amazon.com, Inc. reported operating income of $68.593 billion in fiscal 2024 [F1]. Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F2]. Amazon.com, Inc. Operating income FY2024 -> FY2025: % change: 16.59% (increase) [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "amazon Operating income FY2024 -> FY2025: % change",
+            "operation": "percentage_change",
+            "formula": "(79,975 - 68,593) / 68,593 x 100 = 16.59%",
+            "display": "+16.59%",
+            "value": "16.59352995203592203286049596897643",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "metric_consistent",
+                "passed": true,
+                "detail": "us-gaap:OperatingIncomeLoss"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "amazon",
+                "label": "Operating income",
+                "period": 2024,
+                "value": "68593",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "68,593 USD millions",
+                "row_label": "Operating income",
+                "concept": "us-gaap:OperatingIncomeLoss",
+                "statement": "income_statement",
+                "filing": "amazon-2024-10k",
+                "cell": "T26:R11C2",
+                "chunk": "amazon-2024-table-0030",
+                "fact_id": "amazon-2024-Fa1743088d28e9dab",
+                "checks_passed": true
+              },
+              {
+                "company": "amazon",
+                "label": "Operating income",
+                "period": 2025,
+                "value": "79975",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "79,975 USD millions",
+                "row_label": "Operating income",
+                "concept": "us-gaap:OperatingIncomeLoss",
+                "statement": "income_statement",
+                "filing": "amazon-2025-10k",
+                "cell": "T24:R11C2",
+                "chunk": "amazon-2025-table-0028",
+                "fact_id": "amazon-2025-F1dd89499dc225ec6",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "16.59%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "+16.59%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E07",
+        "question": "What was Apple's gross margin percentage in fiscal 2025?",
+        "answer": "Apple Inc. reported gross margin of $195.201 billion in fiscal 2025 [F1]. Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F2]. Apple Inc. gross margin FY2025 was 46.91% [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "apple gross_margin_percent FY2025",
+            "operation": "margin",
+            "formula": "195,201 / 416,161 x 100 = 46.91%",
+            "display": "46.91%",
+            "value": "46.90516410716044992202536998901867",
+            "unit": "percent",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "apple",
+                "label": "Gross margin",
+                "period": 2025,
+                "value": "195201",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "195,201 USD millions",
+                "row_label": "Gross margin",
+                "concept": "us-gaap:GrossProfit",
+                "statement": "income_statement",
+                "filing": "apple-2025-10k",
+                "cell": "T23:R7C0",
+                "chunk": "apple-2025-table-0014",
+                "fact_id": "apple-2025-Fa55fffe25ad9c661",
+                "checks_passed": true
+              },
+              {
+                "company": "apple",
+                "label": "Revenue",
+                "period": 2025,
+                "value": "416161",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "416,161 USD millions",
+                "row_label": "Total net sales",
+                "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "statement": "income_statement",
+                "filing": "apple-2025-10k",
+                "cell": "T23:R2C0",
+                "chunk": "apple-2025-table-0014",
+                "fact_id": "apple-2025-F1b6967c475425640",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "46.91%",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts, within stated precision",
+                "authoritative_value": "46.91%"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "E08",
+        "question": "By how much did Microsoft's net income increase from fiscal 2024 to fiscal 2025?",
+        "answer": "Microsoft Corporation reported net income of $88.136 billion in fiscal 2024 [F1]. Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F2]. Microsoft Corporation Net income FY2024 -> FY2025: change: 13,696 USD millions (increase) [C1].",
+        "status": "VERIFIED",
+        "counts": {
+          "VERIFIED": 3,
+          "MISMATCH": 0,
+          "UNVERIFIED": 0
+        },
+        "calculations": [
+          {
+            "label": "microsoft Net income FY2024 -> FY2025: change",
+            "operation": "difference",
+            "formula": "101,832 - 88,136 = 13,696",
+            "display": "+13,696 USD millions",
+            "value": "13696",
+            "unit": "USD",
+            "verified": true,
+            "checks": [
+              {
+                "name": "fact_found",
+                "passed": true,
+                "detail": "all facts found"
+              },
+              {
+                "name": "company_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "period_match",
+                "passed": true,
+                "detail": "ok"
+              },
+              {
+                "name": "metric_consistent",
+                "passed": true,
+                "detail": "us-gaap:NetIncomeLoss"
+              },
+              {
+                "name": "consolidated",
+                "passed": true,
+                "detail": "consolidated figures"
+              },
+              {
+                "name": "value_in_source",
+                "passed": true,
+                "detail": "every value appears in its cited chunk"
+              }
+            ],
+            "inputs": [
+              {
+                "company": "microsoft",
+                "label": "Net income",
+                "period": 2024,
+                "value": "88136",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "88,136 USD millions",
+                "row_label": "Net income",
+                "concept": "us-gaap:NetIncomeLoss",
+                "statement": "income_statement",
+                "filing": "microsoft-2024-10k",
+                "cell": "T25:R16C0",
+                "chunk": "microsoft-2024-table-0024",
+                "fact_id": "microsoft-2024-F49131d47d1bd7b4e",
+                "checks_passed": true
+              },
+              {
+                "company": "microsoft",
+                "label": "Net income",
+                "period": 2025,
+                "value": "101832",
+                "unit": "USD",
+                "scale": 1000000,
+                "printed": "101,832 USD millions",
+                "row_label": "Net income",
+                "concept": "us-gaap:NetIncomeLoss",
+                "statement": "income_statement",
+                "filing": "microsoft-2025-10k",
+                "cell": "T24:R16C0",
+                "chunk": "microsoft-2025-table-0024",
+                "fact_id": "microsoft-2025-F839b9061f927abfb",
+                "checks_passed": true
+              }
+            ],
+            "claims": [
+              {
+                "text": "13,696 USD millions",
+                "status": "VERIFIED",
+                "verification_type": "derived",
+                "reason": "recomputed from source facts",
+                "authoritative_value": "13,696 USD millions"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "inputs": 16,
+    "traced_inputs": 16,
+    "with_concept": 16,
+    "verified_answers": 8,
+    "answer_source": "offline template answer (no LLM tokens), verified like any LLM answer"
+  },
+  "retrieval": {
+    "created_at": "2026-10-25T14:18:06.711938",
+    "k": 10,
+    "splits": {
+      "tuning": {
+        "n": 20,
+        "configs": [
+          {
+            "name": "FAISS",
+            "mrr@10": 0.6563888888888889,
+            "mrr@10_ci95": [
+              0.4697222222222222,
+              0.825
+            ],
+            "hit@1": 0.55,
+            "hit@5": 0.8,
+            "hit@10": 0.9,
+            "recall@20": 0.95
+          },
+          {
+            "name": "BM25",
+            "mrr@10": 0.5226984126984127,
+            "mrr@10_ci95": [
+              0.326984126984127,
+              0.7182539682539683
+            ],
+            "hit@1": 0.45,
+            "hit@5": 0.65,
+            "hit@10": 0.75,
+            "recall@20": 0.9
+          },
+          {
+            "name": "Neo4j",
+            "mrr@10": 0.95,
+            "mrr@10_ci95": [
+              0.85,
+              1.0
+            ],
+            "hit@1": 0.95,
+            "hit@5": 0.95,
+            "hit@10": 0.95,
+            "recall@20": 0.95
+          },
+          {
+            "name": "FAISS + BM25",
+            "mrr@10": 0.8258928571428571,
+            "mrr@10_ci95": [
+              0.6517857142857143,
+              0.9571428571428571
+            ],
+            "hit@1": 0.8,
+            "hit@5": 0.85,
+            "hit@10": 0.95,
+            "recall@20": 0.95
+          },
+          {
+            "name": "FAISS + BM25 + QP",
+            "mrr@10": 0.8566666666666667,
+            "mrr@10_ci95": [
+              0.7099999999999999,
+              0.9666666666666668
+            ],
+            "hit@1": 0.8,
+            "hit@5": 0.95,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25 + Neo4j",
+            "mrr@10": 0.975,
+            "mrr@10_ci95": [
+              0.925,
+              1.0
+            ],
+            "hit@1": 0.95,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE (MiniLM)",
+            "mrr@10": 0.7308333333333333,
+            "mrr@10_ci95": [
+              0.5658333333333333,
+              0.8833333333333332
+            ],
+            "hit@1": 0.6,
+            "hit@5": 0.95,
+            "hit@10": 0.95,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE-fusion (MiniLM)",
+            "mrr@10": 0.9305555555555556,
+            "mrr@10_ci95": [
+              0.8166666666666667,
+              1.0
+            ],
+            "hit@1": 0.9,
+            "hit@5": 0.95,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE-evidence (MiniLM)",
+            "mrr@10": 0.975,
+            "mrr@10_ci95": [
+              0.925,
+              1.0
+            ],
+            "hit@1": 0.95,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          }
+        ]
+      },
+      "heldout": {
+        "n": 25,
+        "configs": [
+          {
+            "name": "FAISS",
+            "mrr@10": 0.6259365079365079,
+            "mrr@10_ci95": [
+              0.48736507936507933,
+              0.7622222222222221
+            ],
+            "hit@1": 0.44,
+            "hit@5": 0.88,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "BM25",
+            "mrr@10": 0.5377142857142857,
+            "mrr@10_ci95": [
+              0.37733333333333335,
+              0.695047619047619
+            ],
+            "hit@1": 0.4,
+            "hit@5": 0.72,
+            "hit@10": 0.84,
+            "recall@20": 0.92
+          },
+          {
+            "name": "Neo4j",
+            "mrr@10": 1.0,
+            "mrr@10_ci95": [
+              1.0,
+              1.0
+            ],
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25",
+            "mrr@10": 0.68,
+            "mrr@10_ci95": [
+              0.5333333333333333,
+              0.8133333333333332
+            ],
+            "hit@1": 0.52,
+            "hit@5": 0.92,
+            "hit@10": 0.92,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25 + QP",
+            "mrr@10": 0.7739999999999999,
+            "mrr@10_ci95": [
+              0.6473333333333333,
+              0.8906666666666666
+            ],
+            "hit@1": 0.64,
+            "hit@5": 0.96,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25 + Neo4j",
+            "mrr@10": 0.9233333333333335,
+            "mrr@10_ci95": [
+              0.8266666666666667,
+              1.0
+            ],
+            "hit@1": 0.88,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE (MiniLM)",
+            "mrr@10": 0.7257142857142856,
+            "mrr@10_ci95": [
+              0.5847619047619048,
+              0.8633333333333333
+            ],
+            "hit@1": 0.6,
+            "hit@5": 0.92,
+            "hit@10": 0.96,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE-fusion (MiniLM)",
+            "mrr@10": 0.8977777777777777,
+            "mrr@10_ci95": [
+              0.7933333333333333,
+              0.98
+            ],
+            "hit@1": 0.84,
+            "hit@5": 0.96,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE-evidence (MiniLM)",
+            "mrr@10": 0.96,
+            "mrr@10_ci95": [
+              0.9,
+              1.0
+            ],
+            "hit@1": 0.92,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          }
+        ]
+      },
+      "heldout_v2": {
+        "n": 10,
+        "configs": [
+          {
+            "name": "FAISS",
+            "mrr@10": 0.6726190476190477,
+            "mrr@10_ci95": [
+              0.45714285714285713,
+              0.8833333333333332
+            ],
+            "hit@1": 0.5,
+            "hit@5": 0.9,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "BM25",
+            "mrr@10": 0.5576190476190476,
+            "mrr@10_ci95": [
+              0.30523809523809525,
+              0.8099999999999999
+            ],
+            "hit@1": 0.4,
+            "hit@5": 0.7,
+            "hit@10": 0.9,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Neo4j",
+            "mrr@10": 1.0,
+            "mrr@10_ci95": [
+              1.0,
+              1.0
+            ],
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25",
+            "mrr@10": 0.7416666666666666,
+            "mrr@10_ci95": [
+              0.5416666666666666,
+              0.9333333333333332
+            ],
+            "hit@1": 0.6,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25 + QP",
+            "mrr@10": 0.8166666666666668,
+            "mrr@10_ci95": [
+              0.6166666666666667,
+              1.0
+            ],
+            "hit@1": 0.7,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "FAISS + BM25 + Neo4j",
+            "mrr@10": 0.95,
+            "mrr@10_ci95": [
+              0.85,
+              1.0
+            ],
+            "hit@1": 0.9,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE (MiniLM)",
+            "mrr@10": 0.8392857142857142,
+            "mrr@10_ci95": [
+              0.6035714285714285,
+              1.0
+            ],
+            "hit@1": 0.8,
+            "hit@5": 0.9,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE-fusion (MiniLM)",
+            "mrr@10": 1.0,
+            "mrr@10_ci95": [
+              1.0,
+              1.0
+            ],
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          },
+          {
+            "name": "Full + CE-evidence (MiniLM)",
+            "mrr@10": 0.95,
+            "mrr@10_ci95": [
+              0.85,
+              1.0
+            ],
+            "hit@1": 0.9,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "recall@20": 1.0
+          }
+        ]
+      }
+    },
+    "selected": "Full + CE-evidence (MiniLM)",
+    "notes": {
+      "tuning": "used during development; optimistic",
+      "heldout": "never used for tuning; heldout_v1 informed two general bug fixes after its first blind run",
+      "heldout_v2": "first run is blind (this evaluation)",
+      "graph_numeric_fact": "numeric questions only; each required figure checked against the top Neo4j fact"
+    }
+  },
+  "decisions": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "split": "heldout",
+      "finished_at": "2026-10-25T18:43:32",
+      "questions": 25,
+      "decisions": {
+        "ACCEPT": 24,
+        "FLAG": 1
+      },
+      "correct_by_decision": {
+        "ACCEPT": 23
+      },
+      "tokens": 133763,
+      "tokens_per_accepted": 5573,
+      "tokens_per_correct": 5816,
+      "accuracy": 0.92
+    },
+    {
+      "provider": "offline",
+      "model": "finsage-template-v1",
+      "split": "all",
+      "finished_at": "2026-10-25T13:39:10",
+      "questions": 57,
+      "decisions": {
+        "ACCEPT": 53,
+        "INSUFFICIENT": 4
+      },
+      "correct_by_decision": {
+        "ACCEPT": 49,
+        "INSUFFICIENT": 4
+      },
+      "tokens": 0,
+      "tokens_per_accepted": null,
+      "tokens_per_correct": null,
+      "accuracy": 0.9298245614035088
+    }
+  ],
+  "tokens": {
+    "limit": 200000,
+    "days": [
+      {
+        "day": "2026-10-04",
+        "tokens": 87651,
+        "calls": 16
+      },
+      {
+        "day": "2026-10-05",
+        "tokens": 53837,
+        "calls": 10
+      },
+      {
+        "day": "2026-10-06",
+        "tokens": 52945,
+        "calls": 10
+      },
+      {
+        "day": "2026-10-14",
+        "tokens": 50687,
+        "calls": 9
+      },
+      {
+        "day": "2026-10-25",
+        "tokens": 211052,
+        "calls": 67
+      }
+    ],
+    "today": "2026-10-25",
+    "today_tokens": 211052,
+    "total_tokens": 456172,
+    "total_calls": 112,
+    "note": "tokens recorded in the LLM replay cache (new calls only; replays cost nothing)"
+  },
+  "health": [
+    {
+      "name": "Neo4j graph",
+      "status": "good",
+      "detail": "bolt://127.0.0.1:7687 reachable"
+    },
+    {
+      "name": "LLM provider",
+      "status": "good",
+      "detail": "groq / openai/gpt-oss-120b"
+    },
+    {
+      "name": "Daily evaluation cap",
+      "status": "good",
+      "detail": "10 new LLM calls per run"
+    },
+    {
+      "name": "LLM replay cache",
+      "status": "good",
+      "detail": "1 cache file(s)"
+    },
+    {
+      "name": "Verifier (controlled)",
+      "status": "good",
+      "detail": "acceptance 100%, false alarms 0%, detection 100%"
+    },
+    {
+      "name": "Latest evaluation",
+      "status": "good",
+      "detail": "end_to_end_results_groq.json, 0 day(s) old"
+    },
+    {
+      "name": "Live audit / self-test",
+      "status": "good",
+      "detail": "collected from the running pipeline"
+    }
+  ]
+}

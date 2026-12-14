@@ -1,0 +1,687 @@
+{
+  "created_at": "2026-10-03T23:14:12.093755",
+  "k": 10,
+  "pool": 20,
+  "notes": {
+    "retrieval": "rank of the first answer-bearing chunk; all questions of the set",
+    "graph_numeric_fact": "top Neo4j fact vs gold figure; numeric questions only",
+    "tuning_set": "used during development (aliases tuned on failures): optimistic",
+    "heldout_set": "written for this ablation; acronym bug fixed after a blind run (see retrieval_ablation_blind.json)"
+  },
+  "sets": {
+    "tuning": {
+      "sizes": {
+        "n": 14,
+        "numeric": 12,
+        "qualitative": 2
+      },
+      "questions": [
+        {
+          "q": "What was Apple's net income in fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Microsoft's total revenue in fiscal year 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "How much did Amazon spend on property and equipment in 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "What were Apple's total net sales in 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Apple's diluted earnings per share for fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Microsoft's net income for fiscal year 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What were Microsoft's total assets at the end of fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Amazon's operating income in 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What were Amazon's total net sales in 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "How much did Apple spend on research and development in 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Microsoft's revenue in fiscal 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Amazon's net income in 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "What cybersecurity risks does Microsoft describe?",
+          "type": "qualitative"
+        },
+        {
+          "q": "How does Amazon describe its competition?",
+          "type": "qualitative"
+        }
+      ],
+      "configs": {
+        "FAISS": {
+          "metrics": {
+            "hit@1": 0.7142857142857143,
+            "hit@5": 0.9285714285714286,
+            "hit@10": 0.9285714285714286,
+            "mrr@10": 0.8095238095238095,
+            "recall@20": 0.9285714285714286,
+            "mrr@10_numeric": 0.7777777777777778,
+            "mrr@10_qualitative": 1.0,
+            "hit@1_ci95": [
+              0.4535045882751561,
+              0.882788120898909
+            ],
+            "mrr@10_ci95": [
+              0.619047619047619,
+              0.9642857142857143
+            ]
+          },
+          "ranks": [
+            2,
+            1,
+            null,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "BM25": {
+          "metrics": {
+            "hit@1": 0.5714285714285714,
+            "hit@5": 0.7857142857142857,
+            "hit@10": 0.7857142857142857,
+            "mrr@10": 0.6428571428571429,
+            "recall@20": 0.9285714285714286,
+            "mrr@10_numeric": 0.6388888888888888,
+            "mrr@10_qualitative": 0.6666666666666666,
+            "hit@1_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ],
+            "mrr@10_ci95": [
+              0.4285714285714285,
+              0.8571428571428573
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            null,
+            1,
+            1,
+            1,
+            3,
+            1,
+            18,
+            13,
+            3,
+            1,
+            1,
+            3
+          ]
+        },
+        "Neo4j": {
+          "metrics": {
+            "hit@1": 0.9285714285714286,
+            "hit@5": 0.9285714285714286,
+            "hit@10": 0.9285714285714286,
+            "mrr@10": 0.9285714285714286,
+            "recall@20": 0.9285714285714286,
+            "mrr@10_numeric": 1.0,
+            "mrr@10_qualitative": 0.5,
+            "hit@1_ci95": [
+              0.6853073044604219,
+              0.9872781138877085
+            ],
+            "mrr@10_ci95": [
+              0.7857142857142857,
+              1.0
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            null
+          ]
+        },
+        "FAISS + BM25": {
+          "metrics": {
+            "hit@1": 0.9285714285714286,
+            "hit@5": 0.9285714285714286,
+            "hit@10": 0.9285714285714286,
+            "mrr@10": 0.9285714285714286,
+            "recall@20": 0.9285714285714286,
+            "mrr@10_numeric": 0.9166666666666666,
+            "mrr@10_qualitative": 1.0,
+            "hit@1_ci95": [
+              0.6853073044604219,
+              0.9872781138877085
+            ],
+            "mrr@10_ci95": [
+              0.7857142857142857,
+              1.0
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "FAISS + BM25 (+QP)": {
+          "metrics": {
+            "hit@1": 0.9285714285714286,
+            "hit@5": 0.9285714285714286,
+            "hit@10": 1.0,
+            "mrr@10": 0.9357142857142857,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 0.9249999999999999,
+            "mrr@10_qualitative": 1.0,
+            "hit@1_ci95": [
+              0.6853073044604219,
+              0.9872781138877085
+            ],
+            "mrr@10_ci95": [
+              0.807142857142857,
+              1.0
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            10,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "FAISS + BM25 + Neo4j": {
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "mrr@10": 1.0,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 1.0,
+            "mrr@10_qualitative": 1.0,
+            "hit@1_ci95": [
+              0.7846829880728186,
+              1.0
+            ],
+            "mrr@10_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "paired_vs_full": {
+        "FAISS": {
+          "wins": 4,
+          "ties": 10,
+          "losses": 0
+        },
+        "BM25": {
+          "wins": 6,
+          "ties": 8,
+          "losses": 0
+        },
+        "Neo4j": {
+          "wins": 1,
+          "ties": 13,
+          "losses": 0
+        },
+        "FAISS + BM25": {
+          "wins": 1,
+          "ties": 13,
+          "losses": 0
+        },
+        "FAISS + BM25 (+QP)": {
+          "wins": 1,
+          "ties": 13,
+          "losses": 0
+        }
+      },
+      "graph_numeric_fact": {
+        "numeric_questions": 12,
+        "facts_returned": 12,
+        "correct": 12,
+        "wrong": 0,
+        "no_fact": 0,
+        "coverage": 1.0,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.7574992425007574,
+          1.0
+        ],
+        "precision": 1.0,
+        "per_question": {
+          "What was Apple's net income in fiscal 2025?": "correct",
+          "What was Microsoft's total revenue in fiscal year 2025?": "correct",
+          "How much did Amazon spend on property and equipment in 2024?": "correct",
+          "What were Apple's total net sales in 2025?": "correct",
+          "What was Apple's diluted earnings per share for fiscal 2025?": "correct",
+          "What was Microsoft's net income for fiscal year 2025?": "correct",
+          "What were Microsoft's total assets at the end of fiscal 2025?": "correct",
+          "What was Amazon's operating income in 2025?": "correct",
+          "What were Amazon's total net sales in 2025?": "correct",
+          "How much did Apple spend on research and development in 2024?": "correct",
+          "What was Microsoft's revenue in fiscal 2024?": "correct",
+          "What was Amazon's net income in 2024?": "correct"
+        }
+      }
+    },
+    "heldout": {
+      "sizes": {
+        "n": 15,
+        "numeric": 12,
+        "qualitative": 3
+      },
+      "questions": [
+        {
+          "q": "What diluted EPS did Microsoft report for fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "How large were Apple's total assets at the end of fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Amazon's operating cash flow in 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What operating income did Microsoft earn in fiscal 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "How much revenue did Apple's services business generate in 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "How much cash and cash equivalents did Microsoft hold at June 30, 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Apple's gross margin in fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What were Amazon's total assets at December 31, 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What did Microsoft spend on R&D in fiscal 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "What were Amazon's net sales in 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "What was Apple's net income for fiscal 2024?",
+          "type": "numeric"
+        },
+        {
+          "q": "How much did Amazon spend on technology and infrastructure in 2025?",
+          "type": "numeric"
+        },
+        {
+          "q": "Which companies did Microsoft acquire?",
+          "type": "qualitative"
+        },
+        {
+          "q": "What supply chain risks does Apple describe?",
+          "type": "qualitative"
+        },
+        {
+          "q": "What does Microsoft say about risks from artificial intelligence?",
+          "type": "qualitative"
+        }
+      ],
+      "configs": {
+        "FAISS": {
+          "metrics": {
+            "hit@1": 0.4,
+            "hit@5": 0.8666666666666667,
+            "hit@10": 1.0,
+            "mrr@10": 0.5948148148148147,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 0.5675925925925925,
+            "mrr@10_qualitative": 0.7037037037037037,
+            "hit@1_ci95": [
+              0.19824228082594664,
+              0.642535572434923
+            ],
+            "mrr@10_ci95": [
+              0.4077777777777778,
+              0.774074074074074
+            ]
+          },
+          "ranks": [
+            1,
+            4,
+            2,
+            2,
+            2,
+            4,
+            1,
+            1,
+            5,
+            1,
+            2,
+            9,
+            9,
+            1,
+            1
+          ]
+        },
+        "BM25": {
+          "metrics": {
+            "hit@1": 0.4,
+            "hit@5": 0.7333333333333333,
+            "hit@10": 0.8,
+            "mrr@10": 0.5244444444444444,
+            "recall@20": 0.8666666666666667,
+            "mrr@10_numeric": 0.5722222222222222,
+            "mrr@10_qualitative": 0.3333333333333333,
+            "hit@1_ci95": [
+              0.19824228082594664,
+              0.642535572434923
+            ],
+            "mrr@10_ci95": [
+              0.3222222222222222,
+              0.7333333333333333
+            ]
+          },
+          "ranks": [
+            1,
+            3,
+            1,
+            1,
+            6,
+            3,
+            1,
+            5,
+            null,
+            3,
+            1,
+            2,
+            15,
+            1,
+            null
+          ]
+        },
+        "Neo4j": {
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "mrr@10": 1.0,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 1.0,
+            "mrr@10_qualitative": 1.0,
+            "hit@1_ci95": [
+              0.7961107336956521,
+              1.0
+            ],
+            "mrr@10_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "FAISS + BM25": {
+          "metrics": {
+            "hit@1": 0.4666666666666667,
+            "hit@5": 0.8666666666666667,
+            "hit@10": 0.8666666666666667,
+            "mrr@10": 0.638888888888889,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 0.6875,
+            "mrr@10_qualitative": 0.4444444444444444,
+            "hit@1_ci95": [
+              0.24809225259746442,
+              0.6988336984894921
+            ],
+            "mrr@10_ci95": [
+              0.45,
+              0.8222222222222222
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            2,
+            17,
+            2,
+            1,
+            4,
+            15,
+            1,
+            3
+          ]
+        },
+        "FAISS + BM25 (+QP)": {
+          "metrics": {
+            "hit@1": 0.6,
+            "hit@5": 0.9333333333333333,
+            "hit@10": 1.0,
+            "mrr@10": 0.7455555555555554,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 0.798611111111111,
+            "mrr@10_qualitative": 0.5333333333333333,
+            "hit@1_ci95": [
+              0.357464427565077,
+              0.8017577191740534
+            ],
+            "mrr@10_ci95": [
+              0.58,
+              0.9
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3,
+            1,
+            1,
+            4,
+            10,
+            1,
+            2
+          ]
+        },
+        "FAISS + BM25 + Neo4j": {
+          "metrics": {
+            "hit@1": 0.8666666666666667,
+            "hit@5": 1.0,
+            "hit@10": 1.0,
+            "mrr@10": 0.9055555555555556,
+            "recall@20": 1.0,
+            "mrr@10_numeric": 0.9375,
+            "mrr@10_qualitative": 0.7777777777777777,
+            "hit@1_ci95": [
+              0.6211750079348376,
+              0.9626395301086407
+            ],
+            "mrr@10_ci95": [
+              0.7611111111111111,
+              1.0
+            ]
+          },
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            3,
+            1,
+            1
+          ]
+        }
+      },
+      "paired_vs_full": {
+        "FAISS": {
+          "wins": 9,
+          "ties": 6,
+          "losses": 0
+        },
+        "BM25": {
+          "wins": 8,
+          "ties": 6,
+          "losses": 1
+        },
+        "Neo4j": {
+          "wins": 0,
+          "ties": 13,
+          "losses": 2
+        },
+        "FAISS + BM25": {
+          "wins": 7,
+          "ties": 8,
+          "losses": 0
+        },
+        "FAISS + BM25 (+QP)": {
+          "wins": 5,
+          "ties": 10,
+          "losses": 0
+        }
+      },
+      "graph_numeric_fact": {
+        "numeric_questions": 12,
+        "facts_returned": 12,
+        "correct": 11,
+        "wrong": 1,
+        "no_fact": 0,
+        "coverage": 1.0,
+        "accuracy": 0.9166666666666666,
+        "accuracy_ci95": [
+          0.6461140782014047,
+          0.9851352905492264
+        ],
+        "precision": 0.9166666666666666,
+        "per_question": {
+          "What diluted EPS did Microsoft report for fiscal 2025?": "correct",
+          "How large were Apple's total assets at the end of fiscal 2025?": "correct",
+          "What was Amazon's operating cash flow in 2025?": "correct",
+          "What operating income did Microsoft earn in fiscal 2024?": "correct",
+          "How much revenue did Apple's services business generate in 2025?": "wrong",
+          "How much cash and cash equivalents did Microsoft hold at June 30, 2025?": "correct",
+          "What was Apple's gross margin in fiscal 2025?": "correct",
+          "What were Amazon's total assets at December 31, 2025?": "correct",
+          "What did Microsoft spend on R&D in fiscal 2025?": "correct",
+          "What were Amazon's net sales in 2024?": "correct",
+          "What was Apple's net income for fiscal 2024?": "correct",
+          "How much did Amazon spend on technology and infrastructure in 2025?": "correct"
+        }
+      }
+    }
+  }
+}
