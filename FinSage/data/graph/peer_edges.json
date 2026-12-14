@@ -1,0 +1,101 @@
+{
+  "nodes": [],
+  "relationships": [
+    {
+      "type": "PEER_OF",
+      "start": {
+        "label": "Company",
+        "key": "amazon"
+      },
+      "end": {
+        "label": "Company",
+        "key": "apple"
+      },
+      "properties": {
+        "basis": "FinSage peer group: U.S. large-cap technology (curated)",
+        "method": "curated"
+      },
+      "disc": ""
+    },
+    {
+      "type": "PEER_OF",
+      "start": {
+        "label": "Company",
+        "key": "amazon"
+      },
+      "end": {
+        "label": "Company",
+        "key": "microsoft"
+      },
+      "properties": {
+        "basis": "FinSage peer group: U.S. large-cap technology (curated)",
+        "method": "curated"
+      },
+      "disc": ""
+    },
+    {
+      "type": "PEER_OF",
+      "start": {
+        "label": "Company",
+        "key": "apple"
+      },
+      "end": {
+        "label": "Company",
+        "key": "amazon"
+      },
+      "properties": {
+        "basis": "FinSage peer group: U.S. large-cap technology (curated)",
+        "method": "curated"
+      },
+      "disc": ""
+    },
+    {
+      "type": "PEER_OF",
+      "start": {
+        "label": "Company",
+        "key": "apple"
+      },
+      "end": {
+        "label": "Company",
+        "key": "microsoft"
+      },
+      "properties": {
+        "basis": "FinSage peer group: U.S. large-cap technology (curated)",
+        "method": "curated"
+      },
+      "disc": ""
+    },
+    {
+      "type": "PEER_OF",
+      "start": {
+        "label": "Company",
+        "key": "microsoft"
+      },
+      "end": {
+        "label": "Company",
+        "key": "amazon"
+      },
+      "properties": {
+        "basis": "FinSage peer group: U.S. large-cap technology (curated)",
+        "method": "curated"
+      },
+      "disc": ""
+    },
+    {
+      "type": "PEER_OF",
+      "start": {
+        "label": "Company",
+        "key": "microsoft"
+      },
+      "end": {
+        "label": "Company",
+        "key": "apple"
+      },
+      "properties": {
+        "basis": "FinSage peer group: U.S. large-cap technology (curated)",
+        "method": "curated"
+      },
+      "disc": ""
+    }
+  ]
+}

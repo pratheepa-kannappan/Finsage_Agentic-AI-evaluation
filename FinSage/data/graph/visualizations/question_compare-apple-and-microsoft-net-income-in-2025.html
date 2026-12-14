@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph evidence for a question</title>
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<style>
+  :root { --bg:#ffffff; --fg:#1d1d1f; --muted:#6e6e73; --panel:#f5f5f7; --border:#d2d2d7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181d; --fg:#e8e8ed; --muted:#a1a1a6; --panel:#20232a; --border:#3a3d45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:12px 16px; border-bottom:1px solid var(--border); }
+  h1 { font-size:18px; margin:0 0 4px; }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  main { display:flex; height: calc(100vh - 64px); }
+  #graph { flex:1; min-width:0; }
+  aside { width:340px; max-width:40vw; border-left:1px solid var(--border); background:var(--panel); padding:12px; overflow:auto; font-size:13px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; margin:0 10px 6px 0; }
+  .legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  #details pre { white-space:pre-wrap; word-break:break-word; font-size:12px; background:var(--bg); padding:8px; border-radius:6px; border:1px solid var(--border); }
+  input { width:100%; padding:6px 8px; margin:8px 0; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--fg); }
+  @media (max-width: 700px) { main { flex-direction:column; height:auto; } #graph { height:70vh; } aside { width:auto; max-width:none; border-left:none; } }
+</style>
+</head>
+<body>
+<header><h1>Graph evidence for a question</h1><p>Q: Compare Apple and Microsoft net income in 2025 — companies [&#x27;apple&#x27;, &#x27;microsoft&#x27;], years [2025], metrics [&#x27;net income&#x27;], intents []</p></header>
+<main>
+  <div id="graph"></div>
+  <aside>
+    <div class="legend"><span><i style="background:#bdbdbd"></i>Chunk</span><span><i style="background:#1f4e9c"></i>Company</span><span><i style="background:#fd8d3c"></i>Fact</span><span><i style="background:#9ecae1"></i>FiscalYear</span><span><i style="background:#e6550d"></i>Metric</span><span><i style="background:#6baed6"></i>Table</span></div>
+    <input id="search" placeholder="Find a node (press Enter)">
+    <div id="details"><p>Click a node or edge to see its properties. Drag to move, scroll to zoom.</p></div>
+    <p style="color:var(--muted)">14 nodes, 14 edges</p>
+  </aside>
+</main>
+<script>
+const nodes = new vis.DataSet([{"id": "Company:apple", "label": "Apple Inc.", "group": "Company", "shape": "dot", "size": 34, "color": "#1f4e9c", "title": "Company: Apple Inc.", "details": {"label": "Company", "key": "apple"}}, {"id": "Fact:apple-2025-Fd7caaad5e948263b", "label": "112,010 USD millions", "group": "Fact", "shape": "dot", "size": 14, "color": "#fd8d3c", "title": "Fact: 112,010 USD millions", "details": {"label": "Net income", "key": "apple-2025-Fd7caaad5e948263b", "period_year": 2025, "period_end": "2025-09-27", "value_scaled": 112010000000.0, "statement_type": "income_statement", "filing_id": "apple-2025-10k", "cells": ["T23:R16C0", "T24:R0C0", "T27:R2C0", "T29:R1C0"], "xbrl_concept": "us-gaap:NetIncomeLoss"}}, {"id": "Metric:us-gaap:NetIncomeLoss", "label": "Net income", "group": "Metric", "shape": "diamond", "size": 18, "color": "#e6550d", "title": "Metric: Net income", "details": {"label": "Metric", "key": "us-gaap:NetIncomeLoss"}}, {"id": "FiscalYear:2025", "label": "FY2025", "group": "FiscalYear", "shape": "ellipse", "size": 14, "color": "#9ecae1", "title": "FiscalYear: FY2025", "details": {"label": "FiscalYear", "key": "2025"}}, {"id": "Table:apple-2025-T24", "label": "CONSOLIDATED STATEMENTS OF COMPREHEN…", "group": "Table", "shape": "box", "size": 12, "color": "#6baed6", "title": "Table: CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME", "details": {"label": "Table", "key": "apple-2025-T24", "statement_type": "comprehensive_income", "unit_line": "(In millions)"}}, {"id": "Table:apple-2025-T23", "label": "CONSOLIDATED STATEMENTS OF OPERATIONS", "group": "Table", "shape": "box", "size": 12, "color": "#6baed6", "title": "Table: CONSOLIDATED STATEMENTS OF OPERATIONS", "details": {"label": "Table", "key": "apple-2025-T23", "statement_type": "income_statement", "unit_line": "(In millions, except number of shares, which are reflected in thousands, and per-share amounts)"}}, {"id": "Chunk:apple-2025-table-0017", "label": "apple-2025-table-0017", "group": "Chunk", "shape": "box", "size": 10, "color": "#bdbdbd", "title": "Chunk: apple-2025-table-0017", "details": {"label": "Chunk", "key": "apple-2025-table-0017", "content": "Table: CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (part 1 of 2)\nUnits: (In millions)\nColumns: Years ended | September 27, 2025 || Years ended | September 28, 2024 || Years ended | September 30, 2023\nNet income | September 27, 2025: 112,010 | September 28, 2024: 93,736 | September 30, 2023: 96,995\nOther comprehensive income/(loss):\nOther comprehensive income/(loss) - Change in foreign currency translation, net of tax | September 27, 2025: (267) | September 28, 2024: 395 | September 30, 2023: (765)\nChange in unrealized gains/losses on derivative instruments, net of tax:\nChange in unrealized"}}, {"id": "Chunk:apple-2025-table-0030", "label": "apple-2025-table-0030", "group": "Chunk", "shape": "box", "size": 10, "color": "#bdbdbd", "title": "Chunk: apple-2025-table-0030", "details": {"label": "Chunk", "key": "apple-2025-table-0030", "content": "Table: Note 3 – Earnings Per Share\nUnits: The following table shows the computation of basic and diluted earnings per share for 2025, 2024 and 2023 (net income in millions and shares in thousands):\nColumns: 2025 || 2024 || 2023\nNumerator:\nNumerator - Net income | 2025: 112,010 | 2024: 93,736 | 2023: 96,995\nDenominator:\nDenominator - Weighted-average basic shares outstanding | 2025: 14,948,500 | 2024: 15,343,783 | 2023: 15,744,231\nDenominator - Effect of dilutive share-based awards | 2025: 56,197 | 2024: 64,312 | 2023: 68,316\nDenominator - Weighted-average diluted shares | 2025: 15,004,697 | 20"}}, {"id": "Company:microsoft", "label": "Microsoft Corporation", "group": "Company", "shape": "dot", "size": 34, "color": "#1f4e9c", "title": "Company: Microsoft Corporation", "details": {"label": "Company", "key": "microsoft"}}, {"id": "Fact:microsoft-2025-F839b9061f927abfb", "label": "101,832 USD millions", "group": "Fact", "shape": "dot", "size": 14, "color": "#fd8d3c", "title": "Fact: 101,832 USD millions", "details": {"label": "Net income", "key": "microsoft-2025-F839b9061f927abfb", "period_year": 2025, "period_end": "2025-06-30", "value_scaled": 101832000000.0, "statement_type": "income_statement", "filing_id": "microsoft-2025-10k", "cells": ["T24:R16C0", "T25:R0C0", "T27:R1C0", "T29:R0C0"], "xbrl_concept": "us-gaap:NetIncomeLoss"}}, {"id": "Table:microsoft-2025-T24", "label": "INCOME STATEMENTS", "group": "Table", "shape": "box", "size": 12, "color": "#6baed6", "title": "Table: INCOME STATEMENTS", "details": {"label": "Table", "key": "microsoft-2025-T24", "statement_type": "income_statement"}}, {"id": "Table:microsoft-2025-T27", "label": "CASH FLOWS STATEMENTS", "group": "Table", "shape": "box", "size": 12, "color": "#6baed6", "title": "Table: CASH FLOWS STATEMENTS", "details": {"label": "Table", "key": "microsoft-2025-T27", "statement_type": "cash_flow"}}, {"id": "Chunk:microsoft-2025-table-0035", "label": "microsoft-2025-table-0035", "group": "Chunk", "shape": "box", "size": 10, "color": "#bdbdbd", "title": "Chunk: microsoft-2025-table-0035", "details": {"label": "Chunk", "key": "microsoft-2025-table-0035", "content": "Table: The components of basic and diluted EPS were as follows:\nUnits: in millions\nColumns: 2025 || 2024 || 2023\nNet income available for common shareholders (A) | 2025: 101,832 | 2024: 88,136 | 2023: 72,361\nWeighted average outstanding shares of common stock (B) | 2025: 7,433 | 2024: 7,431 | 2023: 7,446\nDilutive effect of stock-based awards | 2025: 32 | 2024: 38 | 2023: 26\nCommon stock and common stock equivalents (C) | 2025: 7,465 | 2024: 7,469 | 2023: 7,472\nEarnings Per Share:\nEarnings Per Share - Basic (A/B) | 2025: 13.70 | 2024: 11.86 | 2023: 9.72\nEarnings Per Share - Diluted (A/C) | 2025"}}, {"id": "Chunk:microsoft-2025-table-0029", "label": "microsoft-2025-table-0029", "group": "Chunk", "shape": "box", "size": 10, "color": "#bdbdbd", "title": "Chunk: microsoft-2025-table-0029", "details": {"label": "Chunk", "key": "microsoft-2025-table-0029", "content": "Table: CASH FLOWS STATEMENTS (part 1 of 4)\nUnits: in millions\nColumns: 2025 || 2024 || 2023\nOperations:\nOperations - Net income | 2025: 101,832 | 2024: 88,136 | 2023: 72,361\nAdjustments to reconcile net income to net cash from operations:\nAdjustments to reconcile net income to net cash from operations - Depreciation, amortization, and other | 2025: 34,153 | 2024: 22,287 | 2023: 13,861\nAdjustments to reconcile net income to net cash from operations - Stock-based compensation expense | 2025: 11,974 | 2024: 10,734 | 2023: 9,611\nAdjustments to reconcile net income to net cash from operations - Net"}}]);
+const edges = new vis.DataSet([{"from": "Company:apple", "to": "Fact:apple-2025-Fd7caaad5e948263b", "label": "reported", "arrows": "to", "color": "#fd8d3c", "width": 1.0, "dashes": false, "title": "REPORTED"}, {"from": "Fact:apple-2025-Fd7caaad5e948263b", "to": "Metric:us-gaap:NetIncomeLoss", "label": "metric", "arrows": "to", "color": "#e6550d", "width": 1.0, "dashes": false, "title": "OF_METRIC"}, {"from": "Fact:apple-2025-Fd7caaad5e948263b", "to": "FiscalYear:2025", "label": "period", "arrows": "to", "color": "#9e9e9e", "width": 1.0, "dashes": false, "title": "FOR_PERIOD"}, {"from": "Fact:apple-2025-Fd7caaad5e948263b", "to": "Table:apple-2025-T24", "label": "T24:R0C0", "arrows": "to", "color": "#6baed6", "width": 1.0, "dashes": false, "title": "FROM_CELL"}, {"from": "Fact:apple-2025-Fd7caaad5e948263b", "to": "Table:apple-2025-T23", "label": "T23:R16C0", "arrows": "to", "color": "#6baed6", "width": 1.0, "dashes": false, "title": "FROM_CELL"}, {"from": "Fact:apple-2025-Fd7caaad5e948263b", "to": "Chunk:apple-2025-table-0017", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}, {"from": "Fact:apple-2025-Fd7caaad5e948263b", "to": "Chunk:apple-2025-table-0030", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}, {"from": "Company:microsoft", "to": "Fact:microsoft-2025-F839b9061f927abfb", "label": "reported", "arrows": "to", "color": "#fd8d3c", "width": 1.0, "dashes": false, "title": "REPORTED"}, {"from": "Fact:microsoft-2025-F839b9061f927abfb", "to": "Metric:us-gaap:NetIncomeLoss", "label": "metric", "arrows": "to", "color": "#e6550d", "width": 1.0, "dashes": false, "title": "OF_METRIC"}, {"from": "Fact:microsoft-2025-F839b9061f927abfb", "to": "FiscalYear:2025", "label": "period", "arrows": "to", "color": "#9e9e9e", "width": 1.0, "dashes": false, "title": "FOR_PERIOD"}, {"from": "Fact:microsoft-2025-F839b9061f927abfb", "to": "Table:microsoft-2025-T24", "label": "T24:R16C0", "arrows": "to", "color": "#6baed6", "width": 1.0, "dashes": false, "title": "FROM_CELL"}, {"from": "Fact:microsoft-2025-F839b9061f927abfb", "to": "Table:microsoft-2025-T27", "label": "T27:R1C0", "arrows": "to", "color": "#6baed6", "width": 1.0, "dashes": false, "title": "FROM_CELL"}, {"from": "Fact:microsoft-2025-F839b9061f927abfb", "to": "Chunk:microsoft-2025-table-0035", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}, {"from": "Fact:microsoft-2025-F839b9061f927abfb", "to": "Chunk:microsoft-2025-table-0029", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}]);
+const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const network = new vis.Network(document.getElementById('graph'), {nodes, edges}, {
+  nodes: { font: { color: dark ? '#e8e8ed' : '#1d1d1f', size: 13 }, borderWidth: 1 },
+  edges: { font: { size: 10, color: dark ? '#a1a1a6' : '#555', strokeWidth: 0, align: 'middle' },
+           smooth: { type: 'dynamic' }, arrows: { to: { scaleFactor: 0.5 } } },
+  physics: { solver: 'forceAtlas2Based', forceAtlas2Based: { gravitationalConstant: -60, springLength: 120 },
+             stabilization: { iterations: 250 } },
+  interaction: { hover: true, tooltipDelay: 120 }
+});
+const details = document.getElementById('details');
+function show(obj) {
+  const box = document.createElement('div');
+  const pre = document.createElement('pre');
+  pre.textContent = JSON.stringify(obj, null, 2);
+  box.appendChild(pre);
+  details.replaceChildren(box);
+}
+network.on('click', params => {
+  if (params.nodes.length) show(nodes.get(params.nodes[0]).details);
+  else if (params.edges.length) { const e = edges.get(params.edges[0]); show({relationship: e.title}); }
+});
+document.getElementById('search').addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  const q = ev.target.value.toLowerCase();
+  const hit = nodes.get().find(n => (n.label || '').toLowerCase().includes(q) || n.id.toLowerCase().includes(q));
+  if (hit) { network.selectNodes([hit.id]); network.focus(hit.id, { scale: 1.3, animation: true }); show(hit.details); }
+});
+</script>
+</body>
+</html>

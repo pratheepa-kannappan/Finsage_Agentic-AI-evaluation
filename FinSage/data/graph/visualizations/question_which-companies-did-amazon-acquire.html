@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph evidence for a question</title>
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<style>
+  :root { --bg:#ffffff; --fg:#1d1d1f; --muted:#6e6e73; --panel:#f5f5f7; --border:#d2d2d7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181d; --fg:#e8e8ed; --muted:#a1a1a6; --panel:#20232a; --border:#3a3d45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:12px 16px; border-bottom:1px solid var(--border); }
+  h1 { font-size:18px; margin:0 0 4px; }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  main { display:flex; height: calc(100vh - 64px); }
+  #graph { flex:1; min-width:0; }
+  aside { width:340px; max-width:40vw; border-left:1px solid var(--border); background:var(--panel); padding:12px; overflow:auto; font-size:13px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; margin:0 10px 6px 0; }
+  .legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  #details pre { white-space:pre-wrap; word-break:break-word; font-size:12px; background:var(--bg); padding:8px; border-radius:6px; border:1px solid var(--border); }
+  input { width:100%; padding:6px 8px; margin:8px 0; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--fg); }
+  @media (max-width: 700px) { main { flex-direction:column; height:auto; } #graph { height:70vh; } aside { width:auto; max-width:none; border-left:none; } }
+</style>
+</head>
+<body>
+<header><h1>Graph evidence for a question</h1><p>Q: Which companies did Amazon acquire? — companies [&#x27;amazon&#x27;], years [], metrics [], intents [&#x27;acquisitions&#x27;]</p></header>
+<main>
+  <div id="graph"></div>
+  <aside>
+    <div class="legend"><span><i style="background:#bdbdbd"></i>Chunk</span><span><i style="background:#1f4e9c"></i>Company</span><span><i style="background:#756bb1"></i>Subsidiary</span></div>
+    <input id="search" placeholder="Find a node (press Enter)">
+    <div id="details"><p>Click a node or edge to see its properties. Drag to move, scroll to zoom.</p></div>
+    <p style="color:var(--muted)">5 nodes, 5 edges</p>
+  </aside>
+</main>
+<script>
+const nodes = new vis.DataSet([{"id": "Company:Amazon.com, Inc.", "label": "Amazon.com, Inc.", "group": "Company", "shape": "dot", "size": 34, "color": "#1f4e9c", "title": "Company: Amazon.com, Inc.", "details": {"label": "Company", "key": "Amazon.com, Inc."}}, {"id": "Subsidiary:One Medical", "label": "One Medical", "group": "Subsidiary", "shape": "star", "size": 18, "color": "#756bb1", "title": "Subsidiary: One Medical", "details": {"label": "Subsidiary", "key": "One Medical"}}, {"id": "Chunk:amazon-2024-text-0133", "label": "amazon-2024-text-0133", "group": "Chunk", "shape": "box", "size": 10, "color": "#bdbdbd", "title": "Chunk: amazon-2024-text-0133", "details": {"label": "Chunk", "key": "amazon-2024-text-0133"}}, {"id": "Chunk:amazon-2025-text-0135", "label": "amazon-2025-text-0135", "group": "Chunk", "shape": "box", "size": 10, "color": "#bdbdbd", "title": "Chunk: amazon-2025-text-0135", "details": {"label": "Chunk", "key": "amazon-2025-text-0135"}}, {"id": "Subsidiary:MGM", "label": "MGM", "group": "Subsidiary", "shape": "star", "size": 18, "color": "#756bb1", "title": "Subsidiary: MGM", "details": {"label": "Subsidiary", "key": "MGM"}}]);
+const edges = new vis.DataSet([{"from": "Company:Amazon.com, Inc.", "to": "Subsidiary:One Medical", "label": "February 22, 2023, $3.5 billion", "arrows": "to", "color": "#756bb1", "width": 1.0, "dashes": false, "title": "ACQUIRED"}, {"from": "Subsidiary:One Medical", "to": "Chunk:amazon-2024-text-0133", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}, {"from": "Subsidiary:One Medical", "to": "Chunk:amazon-2025-text-0135", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}, {"from": "Company:Amazon.com, Inc.", "to": "Subsidiary:MGM", "label": "March 17, 2022, $6.1 billion", "arrows": "to", "color": "#756bb1", "width": 1.0, "dashes": false, "title": "ACQUIRED"}, {"from": "Subsidiary:MGM", "to": "Chunk:amazon-2024-text-0133", "label": "cites", "arrows": "to", "color": "#636363", "width": 1.0, "dashes": false, "title": "EVIDENCED_BY"}]);
+const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const network = new vis.Network(document.getElementById('graph'), {nodes, edges}, {
+  nodes: { font: { color: dark ? '#e8e8ed' : '#1d1d1f', size: 13 }, borderWidth: 1 },
+  edges: { font: { size: 10, color: dark ? '#a1a1a6' : '#555', strokeWidth: 0, align: 'middle' },
+           smooth: { type: 'dynamic' }, arrows: { to: { scaleFactor: 0.5 } } },
+  physics: { solver: 'forceAtlas2Based', forceAtlas2Based: { gravitationalConstant: -60, springLength: 120 },
+             stabilization: { iterations: 250 } },
+  interaction: { hover: true, tooltipDelay: 120 }
+});
+const details = document.getElementById('details');
+function show(obj) {
+  const box = document.createElement('div');
+  const pre = document.createElement('pre');
+  pre.textContent = JSON.stringify(obj, null, 2);
+  box.appendChild(pre);
+  details.replaceChildren(box);
+}
+network.on('click', params => {
+  if (params.nodes.length) show(nodes.get(params.nodes[0]).details);
+  else if (params.edges.length) { const e = edges.get(params.edges[0]); show({relationship: e.title}); }
+});
+document.getElementById('search').addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  const q = ev.target.value.toLowerCase();
+  const hit = nodes.get().find(n => (n.label || '').toLowerCase().includes(q) || n.id.toLowerCase().includes(q));
+  if (hit) { network.selectNodes([hit.id]); network.focus(hit.id, { scale: 1.3, animation: true }); show(hit.details); }
+});
+</script>
+</body>
+</html>
