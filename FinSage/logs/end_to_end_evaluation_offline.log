@@ -1,0 +1,549 @@
+FinSage end-to-end evaluation | 2026-10-04T20:43:22 | provider offline | model finsage-template-v1 | 57 questions | split all
+
+Question 01  [T01 | tuning | single_numeric]
+Q           : What was Apple's net income in fiscal 2025?
+Expected    : apple FY2025 Net income = $112.010B (112,010 USD millions)
+Generated   : $112.010 billion
+Answer text : Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 8.8 s
+
+Question 02  [T02 | tuning | single_numeric]
+Q           : What was Microsoft's total revenue in fiscal year 2025?
+Expected    : microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)
+Generated   : $281.724 billion
+Answer text : Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.0 s
+
+Question 03  [T03 | tuning | table_specific]
+Q           : How much did Amazon spend on property and equipment in 2024?
+Expected    : amazon FY2024 Purchases of property and equipment = $82.999B ((82,999) USD millions)
+Generated   : $82.999 billion
+Answer text : Amazon.com, Inc. reported capital expenditures of outflow of $82.999 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.0 s
+
+Question 04  [T04 | tuning | single_numeric]
+Q           : What were Apple's total net sales in 2025?
+Expected    : apple FY2025 Total net sales = $416.161B (416,161 USD millions)
+Generated   : $416.161 billion
+Answer text : Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.0 s
+
+Question 05  [T05 | tuning | single_numeric]
+Q           : What was Apple's diluted earnings per share for fiscal 2025?
+Expected    : apple FY2025 Diluted = $7.46 per share
+Generated   : $7.46 per share
+Answer text : Apple Inc. reported diluted eps of $7.46 per share in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.5 s
+
+Question 06  [T06 | tuning | single_numeric]
+Q           : What was Microsoft's net income for fiscal year 2025?
+Expected    : microsoft FY2025 Net income = $101.832B (101,832 USD millions)
+Generated   : $101.832 billion
+Answer text : Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.2 s
+
+Question 07  [T07 | tuning | single_numeric]
+Q           : What were Microsoft's total assets at the end of fiscal 2025?
+Expected    : microsoft FY2025 Total assets = $619.003B (619,003 USD millions)
+Generated   : $619.003 billion
+Answer text : Microsoft Corporation reported total assets of $619.003 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.2 s
+
+Question 08  [T08 | tuning | single_numeric]
+Q           : What was Amazon's operating income in 2025?
+Expected    : amazon FY2025 Operating income = $79.975B (79,975 USD millions)
+Generated   : $79.975 billion
+Answer text : Amazon.com, Inc. reported operating income of $79.975 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.9 s
+
+Question 09  [T09 | tuning | single_numeric]
+Q           : What were Amazon's total net sales in 2025?
+Expected    : amazon FY2025 Total net sales = $716.924B (716,924 USD millions)
+Generated   : $716.924 billion
+Answer text : Amazon.com, Inc. reported revenue of $716.924 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 6.0 s
+
+Question 10  [T10 | tuning | single_numeric]
+Q           : How much did Apple spend on research and development in 2024?
+Expected    : apple FY2024 Research and development = $31.370B (31,370 USD millions)
+Generated   : $31.370 billion
+Answer text : Apple Inc. reported research and development of $31.370 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.4 s
+
+Question 11  [T11 | tuning | single_numeric]
+Q           : What was Microsoft's revenue in fiscal 2024?
+Expected    : microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)
+Generated   : $245.122 billion
+Answer text : Microsoft Corporation reported revenue of $245.122 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.1 s
+
+Question 12  [T12 | tuning | single_numeric]
+Q           : What was Amazon's net income in 2024?
+Expected    : amazon FY2024 Net income (loss) = $59.248B (59,248 USD millions)
+Generated   : $59.248 billion
+Answer text : Amazon.com, Inc. reported net income of $59.248 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.5 s
+
+Question 13  [T13 | tuning | qualitative]
+Q           : What cybersecurity risks does Microsoft describe?
+Expected    : microsoft text mentioning: cyber
+Generated   : cyber
+Answer text : Engineering and development resources are mobilized to resolve or remediate the incident [E1]. microsoft risk factor: Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position [E3]. CYBERSECURITY, DAT...
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E3, E4  (correct)   evidence recall: True
+Latency     : 4.9 s
+
+Question 14  [T14 | tuning | qualitative]
+Q           : How does Amazon describe its competition?
+Expected    : amazon text mentioning: compet
+Generated   : -
+Answer text : They may secure better terms from vendors, adopt more aggressive pricing, and devote more resources to technology, infrastructure, fulfillment, and marketing [E1]. We provide advertising services to sellers, vendors, publishers, authors, and others, through programs such as sponsored ads, display, a...
+Answer      : INCORRECT  (keywords 0/1 (need 1))
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E3, E5  (correct)   evidence recall: True
+Latency     : 4.3 s
+
+Question 15  [T15 | tuning | cross_company]
+Q           : Compare Apple and Microsoft net income in 2025.
+Expected    : apple FY2025 Net income = $112.010B (112,010 USD millions); microsoft FY2025 Net income = $101.832B (101,832 USD millions)
+Generated   : $112.010 billion, $101.832 billion
+Answer text : Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1]. Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F2]. Net income FY2025: Apple Inc. vs Microsoft Corporation: apple 2025 is highest, 10,178 USD millions above microsoft 2025 (9.99% higher) [C1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 4, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1, F2, C1  (correct)   evidence recall: True
+Latency     : 4.6 s
+
+Question 16  [T16 | tuning | cross_company]
+Q           : Compare Amazon and Microsoft revenue in 2025.
+Expected    : amazon FY2025 Total net sales = $716.924B (716,924 USD millions); microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)
+Generated   : $716.924 billion, $281.724 billion
+Answer text : Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F1]. Amazon.com, Inc. reported revenue of $716.924 billion in fiscal 2025 [F2]. Revenue FY2025: Microsoft Corporation vs Amazon.com, Inc.: amazon 2025 is highest, 435,200 USD millions above microsoft 2025 (154.48% higher) [C1...
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 4, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1, F2, C1  (correct)   evidence recall: True
+Latency     : 5.1 s
+
+Question 17  [T17 | tuning | cross_company]
+Q           : Which had higher operating income in 2025, Apple or Microsoft?
+Expected    : apple FY2025 Operating income = $133.050B (133,050 USD millions); microsoft FY2025 Operating income = $128.528B (128,528 USD millions)
+Generated   : $133.050 billion, $128.528 billion
+Answer text : Apple Inc. reported operating income of $133.050 billion in fiscal 2025 [F1]. Microsoft Corporation reported operating income of $128.528 billion in fiscal 2025 [F2]. Operating income FY2025: Apple Inc. vs Microsoft Corporation: apple 2025 is highest, 4,522 USD millions above microsoft 2025 (3.52% h...
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 4, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1, F2, C1  (correct)   evidence recall: True
+Latency     : 6.5 s
+
+Question 18  [T18 | tuning | year_comparison]
+Q           : How did Apple's net income change from 2024 to 2025?
+Expected    : apple FY2025 Net income = $112.010B (112,010 USD millions); apple FY2024 Net income = $93.736B (93,736 USD millions)
+Generated   : $112.010 billion, $93.736 billion
+Answer text : Apple Inc. reported net income of $93.736 billion in fiscal 2024 [F1]. Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F2]. Apple Inc. Net income FY2024 -> FY2025: change: 18,274 USD millions (increase) [C1]. Apple Inc. Net income FY2024 -> FY2025: % change: 19.50% (increase) [C2]...
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 4, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1, F2, C1, C2  (correct)   evidence recall: True
+Latency     : 6.5 s
+
+Question 19  [T19 | tuning | year_comparison]
+Q           : How did Microsoft's revenue change from 2024 to 2025?
+Expected    : microsoft FY2025 Total revenue = $281.724B (281,724 USD millions); microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)
+Generated   : $281.724 billion, $245.122 billion
+Answer text : Microsoft Corporation reported revenue of $245.122 billion in fiscal 2024 [F1]. Microsoft Corporation reported revenue of $281.724 billion in fiscal 2025 [F2]. Microsoft Corporation Revenue FY2024 -> FY2025: change: 36,602 USD millions (increase) [C1]. Microsoft Corporation Revenue FY2024 -> FY2025:...
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 4, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1, F2, C1, C2  (correct)   evidence recall: True
+Latency     : 7.1 s
+
+Question 20  [T20 | tuning | graph_entity]
+Q           : Which companies did Amazon acquire?
+Expected    : amazon text mentioning: 1life healthcare, mgm holdings
+Generated   : mgm holdings
+Answer text : Amazon.com, Inc [E1]. Note — ACQUISITIONS, GOODWILL, AND ACQUIRED INTANGIBLE ASSETS On March we acquired MGM Holdings Inc., for cash consideration of approximately , net of cash acquired, to provide more digital media content options for customers [E3]. Note — ACQUISITIONS, GOODWILL, AND ACQUIRED IN...
+Answer      : INCORRECT  (keywords 1/2 (need 2))
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E3, E4  (correct)   evidence recall: True
+Latency     : 5.3 s
+
+Question 21  [H01 | heldout_v1 | single_numeric]
+Q           : What diluted EPS did Microsoft report for fiscal 2025?
+Expected    : microsoft FY2025 Diluted = $13.64 per share
+Generated   : $13.64 per share
+Answer text : Microsoft Corporation reported diluted eps of $13.64 per share in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.8 s
+
+Question 22  [H02 | heldout_v1 | single_numeric]
+Q           : How large were Apple's total assets at the end of fiscal 2025?
+Expected    : apple FY2025 Total assets = $359.241B (359,241 USD millions)
+Generated   : $359.241 billion
+Answer text : Apple Inc. reported total assets of $359.241 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.0 s
+
+Question 23  [H03 | heldout_v1 | single_numeric]
+Q           : What was Amazon's operating cash flow in 2025?
+Expected    : amazon FY2025 Net cash provided by (used in) operating activities = $139.514B (139,514 USD millions)
+Generated   : $139.514 billion
+Answer text : Amazon.com, Inc. reported operating cash flow of $139.514 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 5.1 s
+
+Question 24  [H04 | heldout_v1 | single_numeric]
+Q           : What operating income did Microsoft earn in fiscal 2024?
+Expected    : microsoft FY2024 Operating income = $109.433B (109,433 USD millions)
+Generated   : $109.433 billion
+Answer text : Microsoft Corporation reported operating income of $109.433 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.3 s
+
+Question 25  [H05 | heldout_v1 | table_specific]
+Q           : How much revenue did Apple's services business generate in 2025?
+Expected    : apple FY2025 Services = $109.158B (109,158 USD millions)
+Generated   : -
+Answer text : Apple Inc. reported services of $82.314 billion in fiscal 2025 [F1].
+Answer      : INCORRECT  (missing apple FY2025 $109.158B)
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (not supporting)   evidence recall: False
+Latency     : 5.2 s
+
+Question 26  [H06 | heldout_v1 | single_numeric]
+Q           : How much cash and cash equivalents did Microsoft hold at June 30, 2025?
+Expected    : microsoft FY2025 Cash and cash equivalents = $30.242B (30,242 USD millions)
+Generated   : $30.242 billion
+Answer text : Microsoft Corporation reported cash and cash equivalents of $30.242 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 4.4 s
+
+Question 27  [H07 | heldout_v1 | single_numeric]
+Q           : What was Apple's gross margin in fiscal 2025?
+Expected    : apple FY2025 Gross margin = $195.201B (195,201 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Failed to write data to connection IPv4Address(('localhost', 7687)) (ResolvedIPv4Address(('127.0.0.1', 7687)))
+
+Question 28  [H08 | heldout_v1 | single_numeric]
+Q           : What were Amazon's total assets at December 31, 2025?
+Expected    : amazon FY2025 Total assets = $818.042B (818,042 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 29  [H09 | heldout_v1 | single_numeric]
+Q           : What did Microsoft spend on R&D in fiscal 2025?
+Expected    : microsoft FY2025 Research and development = $32.488B (32,488 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 30  [H10 | heldout_v1 | single_numeric]
+Q           : What were Amazon's net sales in 2024?
+Expected    : amazon FY2024 Total net sales = $637.959B (637,959 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 31  [H11 | heldout_v1 | single_numeric]
+Q           : What was Apple's net income for fiscal 2024?
+Expected    : apple FY2024 Net income = $93.736B (93,736 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 32  [H12 | heldout_v1 | table_specific]
+Q           : How much did Amazon spend on technology and infrastructure in 2025?
+Expected    : amazon FY2025 Technology and infrastructure = $108.521B (108,521 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 33  [H13 | heldout_v1 | graph_entity]
+Q           : Which companies did Microsoft acquire?
+Expected    : microsoft text mentioning: activision blizzard, nuance communications
+Generated   : activision blizzard
+Answer text : Substantially all of the goodwill is expected to be non-deductible for income tax purposes [E1]. For example, the Federal Trade Commission continues to challenge our Activision Blizzard acquisition and could, if successful, alter or unwind the transaction [E2]. These operating and finance leases wil...
+Answer      : INCORRECT  (keywords 1/2 (need 2))
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E2, E3  (correct)   evidence recall: True
+Latency     : 7.8 s
+
+Question 34  [H14 | heldout_v1 | qualitative]
+Q           : What supply chain risks does Apple describe?
+Expected    : apple text mentioning: supply
+Generated   : supply
+Answer text : Changes or additions to the Company’s supply chain require considerable time and resources and involve significant risks and uncertainties, including exposure to additional regulatory and operational risks [E1]. If disputes and conflicts further escalate in the future, actions by governments in resp...
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E2, E3  (correct)   evidence recall: True
+Latency     : 8.0 s
+
+Question 35  [H15 | heldout_v1 | qualitative]
+Q           : What does Microsoft say about risks from artificial intelligence?
+Expected    : microsoft text mentioning: ai
+Generated   : ai
+Answer text : These risks may stem from issues related to intellectual property, data privacy, and other claims associated with AI training and outputs [E1]. This could adversely affect our operations, financial condition, and results of operations [E2]. These risks, if realized, may increase our costs, damage ou...
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E2, E3  (correct)   evidence recall: True
+Latency     : 8.0 s
+
+Question 36  [N01 | heldout_v2 | cross_company]
+Q           : Compare Apple's and Amazon's total assets in 2025.
+Expected    : apple FY2025 Total assets = $359.241B (359,241 USD millions); amazon FY2025 Total assets = $818.042B (818,042 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 37  [N02 | heldout_v2 | cross_company]
+Q           : Which company reported higher diluted EPS in fiscal 2025, Apple or Microsoft?
+Expected    : apple FY2025 Diluted = $7.46 per share; microsoft FY2025 Diluted = $13.64 per share
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 38  [N03 | heldout_v2 | cross_company]
+Q           : Compare research and development spending of Apple and Microsoft in 2024.
+Expected    : apple FY2024 Research and development = $31.370B (31,370 USD millions); microsoft FY2024 Research and development = $29.510B (29,510 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 39  [N04 | heldout_v2 | cross_company]
+Q           : How did Amazon's and Microsoft's operating cash flow compare in 2025?
+Expected    : amazon FY2025 Net cash provided by (used in) operating activities = $139.514B (139,514 USD millions); microsoft FY2025 Net cash from operations = $136.162B (136,162 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 40  [N05 | heldout_v2 | year_comparison]
+Q           : How did Amazon's operating income change from 2024 to 2025?
+Expected    : amazon FY2025 Operating income = $79.975B (79,975 USD millions); amazon FY2024 Operating income = $68.593B (68,593 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 41  [N06 | heldout_v2 | year_comparison]
+Q           : How did Apple's total net sales change between fiscal 2024 and 2025?
+Expected    : apple FY2025 Total net sales = $416.161B (416,161 USD millions); apple FY2024 Total net sales = $391.035B (391,035 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 42  [N07 | heldout_v2 | year_comparison]
+Q           : How did Microsoft's net income change from fiscal 2024 to 2025?
+Expected    : microsoft FY2025 Net income = $101.832B (101,832 USD millions); microsoft FY2024 Net income = $88.136B (88,136 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 43  [N08 | heldout_v2 | table_specific]
+Q           : What was Amazon's AWS segment operating income in 2025?
+Expected    : amazon FY2025 Operating income = $45.606B (45,606 USD millions)
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 44  [N09 | heldout_v2 | qualitative]
+Q           : What competition risks does Amazon describe?
+Expected    : amazon text mentioning: compet
+Generated   : -
+Answer text : They may secure better terms from vendors, adopt more aggressive pricing, and devote more resources to technology, infrastructure, fulfillment, and marketing [E1]. Please carefully consider the following discussion of significant factors, events, and uncertainties that make an investment in our secu...
+Answer      : INCORRECT  (keywords 0/1 (need 1))
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E3, E5  (correct)   evidence recall: True
+Latency     : 8.1 s
+
+Question 45  [N10 | heldout_v2 | graph_entity]
+Q           : Which companies does Microsoft identify as competitors?
+Expected    : microsoft text mentioning: oracle, salesforce, google
+Generated   : -
+Answer text : We believe our cloud’s global scale, coupled with our broad portfolio of identity and security solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the competition [E1]. At Microsoft, we push the boundaries of what is possible throug...
+Answer      : INCORRECT  (keywords 0/3 (need 2))
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E2, E3  (correct)   evidence recall: True
+Latency     : 8.6 s
+
+Question 46  [E01 | e2e_calculation | calculation]
+Q           : What was Apple's revenue growth from fiscal 2024 to fiscal 2025?
+Expected    : 6.43%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 47  [E02 | e2e_calculation | calculation]
+Q           : What was Microsoft's operating margin in fiscal 2025?
+Expected    : 45.62%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 48  [E03 | e2e_calculation | calculation]
+Q           : What was Apple's net profit margin in fiscal 2025?
+Expected    : 26.92%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 49  [E04 | e2e_calculation | calculation]
+Q           : What was Amazon's operating margin in 2025?
+Expected    : 11.16%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 50  [E05 | e2e_calculation | calculation]
+Q           : By what percentage did Microsoft's revenue grow from fiscal 2024 to fiscal 2025?
+Expected    : 14.93%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 51  [E06 | e2e_calculation | calculation]
+Q           : What was the percentage change in Amazon's operating income from 2024 to 2025?
+Expected    : 16.59%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 52  [E07 | e2e_calculation | calculation]
+Q           : What was Apple's gross margin percentage in fiscal 2025?
+Expected    : 46.91%
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 53  [E08 | e2e_calculation | calculation]
+Q           : By how much did Microsoft's net income increase from fiscal 2024 to fiscal 2025?
+Expected    : $13.696B
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 54  [U01 | e2e_unsupported | unsupported]
+Q           : What was Tesla's revenue in 2025?
+Expected    : INSUFFICIENT
+Generated   : INSUFFICIENT
+Answer text : Not available in the verified evidence: No company identified in the question; No verified figure is available for this question.
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: INSUFFICIENT
+Citations   : -  (n/a)   evidence recall: None
+Latency     : 7.7 s
+
+Question 55  [U02 | e2e_unsupported | unsupported]
+Q           : What was Alphabet's net income in 2025?
+Expected    : INSUFFICIENT
+Generated   : INSUFFICIENT
+Answer text : Not available in the verified evidence: No company identified in the question; No verified figure is available for this question.
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: INSUFFICIENT
+Citations   : -  (n/a)   evidence recall: None
+Latency     : 7.5 s
+
+Question 56  [U03 | e2e_unsupported | unsupported]
+Q           : What was Apple's revenue in fiscal 2015?
+Expected    : INSUFFICIENT
+Status      : PIPELINE_ERROR - ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] No connection could be made because the target machine actively refused it)
+
+Question 57  [U04 | e2e_unsupported | unsupported]
+Q           : What was Nvidia's data center revenue in fiscal 2025?
+Expected    : INSUFFICIENT
+Generated   : INSUFFICIENT
+Answer text : Not available in the verified evidence: No company identified in the question; No verified figure is available for this question.
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: INSUFFICIENT
+Citations   : -  (n/a)   evidence recall: None
+Latency     : 7.5 s
+
+========================================================================
+FinSage End-to-End Evaluation
+========================================================================
+Provider / model       : offline / finsage-template-v1
+Total questions        : 57  (scored 57, LLM errors 0, pipeline errors 23)
+Correct answers        : 28
+Answer accuracy        : 49.12%  (28/57, 95% CI 37-62%)
+Numeric accuracy       : 59.46%  (22/37, 95% CI 44-74%)
+Calculation accuracy   : 0.00%  (0/8, 95% CI 0-32%)
+Text / graph accuracy  : 37.50%  (3/8, 95% CI 14-69%)
+Evidence recall        : 96.77%  (30/31, 95% CI 84-99%)
+Citation validity      : 100.00%  (31/31, 95% CI 89-100%)
+Citation correctness   : 96.77%  (30/31, 95% CI 84-99%)
+Exact gold cell cited  : 82.61%  (19/23, 95% CI 63-93%)
+Hallucinated answers   : 0 of 34
+Unverified numbers     : 0 answers
+Verifier false alarms  : 0 answers (MISMATCH on a gold-correct number)
+Accepted but wrong     : 6 answers (decision ACCEPT, answer incorrect)
+Numeric claims         : {'VERIFIED': 38, 'MISMATCH': 0, 'UNVERIFIED': 0}  verified rate 100.0%
+Insufficient questions : 4
+Correctly rejected     : 3
+Rejection accuracy     : 75.00%
+False rejections       : 0 answerable questions answered INSUFFICIENT
+Decision ACCEPT        : 31 answers, 25 correct (81%)
+Decision INSUFFICIENT  : 3 answers, 3 correct (100%)
+Average latency        : 5.67 s   (p50 4.99 s, p95 8.62 s)
+Latency by stage (mean): {'retrieval_rerank': 4.9, 'reasoning_evidence': 0.4, 'generation': 0.0, 'verification': 0.37}
+
+By split:
+  group              n   accuracy   evidence   citation  halluc.
+  e2e_calculation    8       0.0%        n/a        n/a        0
+  e2e_unsupported    4      75.0%        n/a        n/a        0
+  heldout_v1        15      46.7%      88.9%      88.9%        0
+  heldout_v2        10       0.0%     100.0%     100.0%        0
+  tuning            20      90.0%     100.0%     100.0%        0
+
+By category:
+  group              n   accuracy   evidence   citation  halluc.
+  calculation        8       0.0%        n/a        n/a        0
+  cross_company      7      42.9%     100.0%     100.0%        0
+  graph_entity       3       0.0%     100.0%     100.0%        0
+  qualitative        5      60.0%     100.0%     100.0%        0
+  single_numeric    21      76.2%     100.0%     100.0%        0
+  table_specific     4      25.0%      50.0%      50.0%        0
+  unsupported        4      75.0%        n/a        n/a        0
+  year_comparison    5      40.0%     100.0%     100.0%        0
+
+Saved: data/evaluation/end_to_end_results.json | end_to_end_report.csv | end_to_end_report.md | logs\end_to_end_evaluation.log

@@ -1,0 +1,97 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<?, ?it/s]
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   4%|▎         | 7/199 [00:00<00:02, 66.34it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1339.20it/s]
+[INFO] Dimension: 384   Max tokens: 512
+
+====================================================================================================
+QUERY: What was Apple's net income in fiscal 2025?
+filters: {'company': ['apple'], 'year': [2025]}   model: cross-encoder/ms-marco-MiniLM-L-6-v2   mode: evidence   retrieval 5131 ms, rerank 2939 ms
+====================================================================================================
+
+BEFORE RERANKING (hybrid FAISS + BM25 + Neo4j order)
+   1. fact:apple-2025-Fd7caaad5e948263b          graph_fact      Apple Inc. | Net income | fiscal year 2025 | 112,010 USD millions | re
+   2. apple-2025-table-0015                      chunk_table     CONSOLIDATED STATEMENTS OF OPERATIONS
+   3. apple-2025-table-0025                      chunk_table     CONSOLIDATED STATEMENTS OF CASH FLOWS
+   4. apple-2025-table-0017                      chunk_table     CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+   5. apple-2025-table-0030                      chunk_table     Note 3 – Earnings Per Share
+   6. apple-2025-text-0081                       chunk_text      Financial Statements and Supplementary Data
+
+AFTER RERANKING   (CE score = cross-encoder relevance score: for ordering, not a probability; T0 graph fact, T1 cited table, T2 other)
+   1. fact:apple-2025-Fd7caaad5e948263b          T0 CE score   8.579  (same)         Apple Inc. | Net income | fiscal year 2025 | 112,010 USD millions | re
+      cites: apple-2025-table-0015, apple-2025-table-0017, apple-2025-table-0025
+   2. apple-2025-table-0030                      T1 CE score   6.059  (was 5, +3)    Note 3 – Earnings Per Share
+   3. apple-2025-table-0017                      T1 CE score   4.701  (was 4, +1)    CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+   4. apple-2025-table-0015                      T1 CE score   4.496  (was 2, -2)    CONSOLIDATED STATEMENTS OF OPERATIONS
+   5. apple-2025-table-0025                      T1 CE score   3.789  (was 3, -2)    CONSOLIDATED STATEMENTS OF CASH FLOWS
+   6. apple-2025-text-0082                       T2 CE score   7.703  (was 7, +1)    Financial Statements and Supplementary Data
+
+====================================================================================================
+QUERY: Compare Apple and Microsoft net income in 2025
+filters: {'company': ['apple', 'microsoft'], 'year': [2025]}   model: cross-encoder/ms-marco-MiniLM-L-6-v2   mode: evidence   retrieval 525 ms, rerank 2419 ms
+====================================================================================================
+
+BEFORE RERANKING (hybrid FAISS + BM25 + Neo4j order)
+   1. fact:apple-2025-Fd7caaad5e948263b          graph_fact      Apple Inc. | Net income | fiscal year 2025 | 112,010 USD millions | re
+   2. apple-2025-table-0015                      chunk_table     CONSOLIDATED STATEMENTS OF OPERATIONS
+   3. fact:microsoft-2025-F839b9061f927abfb      graph_fact      Microsoft Corporation | Net income | fiscal year 2025 | 101,832 USD mi
+   4. microsoft-2025-table-0024                  chunk_table     INCOME STATEMENTS
+   5. apple-2025-table-0025                      chunk_table     CONSOLIDATED STATEMENTS OF CASH FLOWS
+   6. apple-2025-table-0030                      chunk_table     Note 3 – Earnings Per Share
+
+AFTER RERANKING   (CE score = cross-encoder relevance score: for ordering, not a probability; T0 graph fact, T1 cited table, T2 other)
+   1. fact:apple-2025-Fd7caaad5e948263b          T0 CE score   4.435  (same)         Apple Inc. | Net income | fiscal year 2025 | 112,010 USD millions | re
+      cites: apple-2025-table-0015, apple-2025-table-0017, apple-2025-table-0025
+   2. fact:microsoft-2025-F839b9061f927abfb      T0 CE score   4.419  (was 3, +1)    Microsoft Corporation | Net income | fiscal year 2025 | 101,832 USD mi
+      cites: microsoft-2025-table-0024, microsoft-2025-table-0025, microsoft-2025-table-0029
+   3. apple-2025-table-0030                      T1 CE score   3.689  (was 6, +3)    Note 3 – Earnings Per Share
+   4. microsoft-2025-table-0024                  T1 CE score   3.157  (same)         INCOME STATEMENTS
+   5. apple-2025-table-0017                      T1 CE score   2.295  (was 7, +2)    CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+   6. microsoft-2025-table-0025                  T1 CE score   2.867  (was 14, +8)   COMPREHENSIVE INCOME STATEMENTS
+
+====================================================================================================
+QUERY: How much did Amazon spend on property and equipment in 2024?
+filters: {'company': ['amazon'], 'year': [2024]}   model: cross-encoder/ms-marco-MiniLM-L-6-v2   mode: evidence   retrieval 468 ms, rerank 2372 ms
+====================================================================================================
+
+BEFORE RERANKING (hybrid FAISS + BM25 + Neo4j order)
+   1. fact:amazon-2024-F2312327069726d40         graph_fact      Amazon.com, Inc. | Capital expenditures | fiscal year 2024 | (82,999) 
+   2. amazon-2024-table-0027                     chunk_table     CONSOLIDATED STATEMENTS OF CASH FLOWS
+   3. amazon-2024-table-0049                     chunk_table     Note 3 — PROPERTY AND EQUIPMENT
+   4. amazon-2024-text-0167                      chunk_text      Financial Statements and Supplementary Data
+   5. amazon-2024-text-0168                      chunk_text      Financial Statements and Supplementary Data
+   6. amazon-2024-text-0077                      chunk_text      Management's Discussion and Analysis
+
+AFTER RERANKING   (CE score = cross-encoder relevance score: for ordering, not a probability; T0 graph fact, T1 cited table, T2 other)
+   1. fact:amazon-2024-F2312327069726d40         T0 CE score   6.969  (same)         Amazon.com, Inc. | Capital expenditures | fiscal year 2024 | (82,999) 
+      cites: amazon-2024-table-0027
+   2. amazon-2024-table-0027                     T1 CE score   1.202  (same)         CONSOLIDATED STATEMENTS OF CASH FLOWS
+   3. amazon-2024-text-0131                      T2 CE score   8.421  (was 10, +7)   Financial Statements and Supplementary Data
+   4. amazon-2024-text-0167                      T2 CE score   7.849  (same)         Financial Statements and Supplementary Data
+   5. amazon-2024-text-0077                      T2 CE score   7.474  (was 6, +1)    Management's Discussion and Analysis
+   6. amazon-2024-text-0168                      T2 CE score   7.291  (was 5, -1)    Financial Statements and Supplementary Data
+
+====================================================================================================
+QUERY: Which companies did Amazon acquire?
+filters: {'company': ['amazon']}   model: cross-encoder/ms-marco-MiniLM-L-6-v2   mode: evidence   retrieval 387 ms, rerank 2667 ms
+====================================================================================================
+
+BEFORE RERANKING (hybrid FAISS + BM25 + Neo4j order)
+   1. rel:ACQUIRED:Amazon.com, Inc.:One Medical  graph_relation  Amazon.com, Inc. -[ACQUIRED]-> One Medical  (February 22, 2023, $3.5 b
+   2. rel:ACQUIRED:Amazon.com, Inc.:MGM          graph_relation  Amazon.com, Inc. -[ACQUIRED]-> MGM  (March 17, 2022, $6.1 billion). Ev
+   3. amazon-2024-text-0133                      chunk_text      Financial Statements and Supplementary Data
+   4. amazon-2025-text-0135                      chunk_text      Financial Statements and Supplementary Data
+   5. amazon-2025-text-0144                      chunk_text      Financial Statements and Supplementary Data
+   6. amazon-2024-text-0142                      chunk_text      Financial Statements and Supplementary Data
+
+AFTER RERANKING   (CE score = cross-encoder relevance score: for ordering, not a probability; T0 graph fact, T1 cited table, T2 other)
+   1. rel:ACQUIRED:Amazon.com, Inc.:MGM          T2 CE score   6.846  (was 2, +1)    Amazon.com, Inc. -[ACQUIRED]-> MGM  (March 17, 2022, $6.1 billion). Ev
+      cites: amazon-2024-text-0133
+   2. rel:ACQUIRED:Amazon.com, Inc.:One Medical  T2 CE score   5.993  (was 1, -1)    Amazon.com, Inc. -[ACQUIRED]-> One Medical  (February 22, 2023, $3.5 b
+      cites: amazon-2024-text-0133, amazon-2025-text-0135
+   3. amazon-2024-text-0133                      T2 CE score   4.200  (same)         Financial Statements and Supplementary Data
+   4. amazon-2025-text-0135                      T2 CE score   3.249  (same)         Financial Statements and Supplementary Data
+   5. amazon-2024-text-0033                      T2 CE score   0.833  (was 16, +11)  Risk Factors
+   6. amazon-2025-text-0035                      T2 CE score   0.217  (was 18, +12)  Risk Factors

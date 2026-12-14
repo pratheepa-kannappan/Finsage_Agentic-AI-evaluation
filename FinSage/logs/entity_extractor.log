@@ -1,0 +1,142 @@
+
+======================================================================
+FinSage - GRAPH ENTITY EXTRACTION
+======================================================================
+
+======================================================================
+SEARCHING RAW SEC FILINGS
+======================================================================
+[FOUND] AMAZON 2024
+       amzn-20241231.html
+[FOUND] AMAZON 2025
+       amzn-20251231.html
+[FOUND] APPLE 2024
+       aapl-20240928.html
+[FOUND] APPLE 2025
+       aapl-20250927.html
+[FOUND] MICROSOFT 2024
+       msft-2024-10k.html
+[FOUND] MICROSOFT 2025
+       10-K.html
+
+[INFO] Total filings found: 6
+
+======================================================================
+EXTRACTING: AMAZON 2024
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\amazon\2024\amzn-20241231.html
+[INFO] Repaired 707 Windows-1252 byte(s)
+[INFO] HTML size: 1,952,213 characters
+[INFO] Facts: 1,189   Risks: 21   Segments: 3   Products: 9   Geographies: 5
+[INFO] Nodes: 1,896   Relationships: 7,905
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\graph\amazon\2024\graph_entities.json
+
+======================================================================
+EXTRACTING: AMAZON 2025
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\amazon\2025\amzn-20251231.html
+[INFO] Repaired 685 Windows-1252 byte(s)
+[INFO] HTML size: 1,999,777 characters
+[INFO] Facts: 1,228   Risks: 21   Segments: 3   Products: 9   Geographies: 5
+[INFO] Nodes: 1,976   Relationships: 8,232
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\graph\amazon\2025\graph_entities.json
+
+======================================================================
+EXTRACTING: APPLE 2024
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\apple\2024\aapl-20240928.html
+[INFO] Repaired 815 Windows-1252 byte(s)
+[INFO] HTML size: 1,527,535 characters
+[INFO] Facts: 950   Risks: 28   Segments: 5   Products: 6   Geographies: 3
+[INFO] Nodes: 1,541   Relationships: 6,370
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\graph\apple\2024\graph_entities.json
+
+======================================================================
+EXTRACTING: APPLE 2025
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\apple\2025\aapl-20250927.html
+[INFO] Repaired 872 Windows-1252 byte(s)
+[INFO] HTML size: 1,543,193 characters
+[INFO] Facts: 1,007   Risks: 27   Segments: 5   Products: 6   Geographies: 3
+[INFO] Nodes: 1,568   Relationships: 6,593
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\graph\apple\2025\graph_entities.json
+
+======================================================================
+EXTRACTING: MICROSOFT 2024
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\microsoft\2024\msft-2024-10k.html
+[INFO] Repaired 621 Windows-1252 byte(s)
+[INFO] HTML size: 6,867,753 characters
+[INFO] Facts: 1,521   Risks: 28   Segments: 3   Products: 12   Geographies: 3
+[INFO] Nodes: 2,333   Relationships: 10,111
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\graph\microsoft\2024\graph_entities.json
+
+======================================================================
+EXTRACTING: MICROSOFT 2025
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\microsoft\2025\10-K.html
+[INFO] Repaired 540 Windows-1252 byte(s)
+[INFO] HTML size: 8,164,340 characters
+[INFO] Facts: 1,481   Risks: 24   Segments: 3   Products: 12   Geographies: 3
+[INFO] Nodes: 2,236   Relationships: 9,759
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\graph\microsoft\2025\graph_entities.json
+
+======================================================================
+EXTRACTION COMPLETE (all filings merged)
+======================================================================
+Nodes:
+  Fact             6,742
+  Chunk            1,604
+  Metric             881
+  Table              403
+  Section            108
+  Risk                89
+  Product             30
+  Organization        27
+  RiskCategory        15
+  RiskTopic           15
+  FiscalYear          12
+  Segment             11
+  Geography           11
+  Subsidiary           9
+  Filing               6
+  Company              3
+Relationships:
+  FROM_CELL          7,376
+  EVIDENCED_BY       7,254
+  REPORTED           6,742
+  OF_METRIC          6,742
+  FOR_PERIOD         6,742
+  REPORTED_IN        6,742
+  HAS_CHUNK          1,604
+  REPORTED_METRIC      959
+  MENTIONS             721
+  PART_OF_TABLE        561
+  HAS_TABLE            403
+  IN_SECTION           381
+  FOR_SEGMENT          366
+  ABOUT_TOPIC          219
+  FOR_PRODUCT          186
+  DESCRIBED_IN         173
+  DISCLOSED_IN         149
+  HAS_SECTION          108
+  HAS_RISK              89
+  IN_CATEGORY           89
+  FOR_GEOGRAPHY         84
+  COMPETES_WITH         42
+  HAS_PRODUCT           30
+  HAS_SEGMENT           11
+  OPERATES_IN           11
+  SUBSIDIARY_OF          9
+  FILED                  6
+  FOR_FISCAL_YEAR        6
+  HAS_FISCAL_YEAR        6
+  PEER_OF                6
+  ACQUIRED               4
+  INVESTS_IN             2

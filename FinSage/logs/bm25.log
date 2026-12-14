@@ -1,0 +1,96 @@
+
+======================================================================
+FinSage - BM25 KEYWORD RETRIEVER
+======================================================================
+
+[INFO] Index: 1,604 chunks, 49,266 terms
+
+======================================================================
+BM25 VERIFICATION
+======================================================================
+[CHECK] tokenize("Microsoft's total revenues") contains ['microsoft', 'revenue', 'total', 'total_revenue']: yes
+[CHECK] tokenize('Net sales of $416,161 million') contains ['416161', 'net', 'net_sale', 'sale']: yes
+[CHECK] tokenize('margin of 46.9%') contains ['46.9', '46.9%', 'margin']: yes
+[CHECK] tokenize('(1,234)') contains ['1234']: yes
+
+Q: What was Apple's net income in fiscal 2025?
+  1.   12.50  OK Apple 2025      Item 8   table apple-2025-table-0025
+           CONSOLIDATED STATEMENTS OF CASH FLOWS
+           terms: net_income, 2025, apple, fiscal, income, net
+  2.   12.37     Microsoft 2025  Item 8   table microsoft-2025-table-0029
+           CASH FLOWS STATEMENTS
+           terms: net_income, 2025, fiscal, income, net
+  3.   12.29  OK Apple 2025      Item 8   text  apple-2025-text-0082
+           Financial Statements and Supplementary Data
+           terms: net_income, 2025, apple, fiscal, income, net
+
+Q: What was Microsoft's total revenue in fiscal year 2025?
+  1.   16.24  OK Microsoft 2025  Item 8   table microsoft-2025-table-0093
+           Segment revenue, cost of revenue, operating expenses, and operating income were 
+           terms: fiscal_year, total_revenue, 2025, fiscal, microsoft, revenue, total, year
+  2.   16.05  OK Microsoft 2025  Item 7   table microsoft-2025-table-0014
+           SEGMENT RESULTS OF OPERATIONS
+           terms: fiscal_year, total_revenue, 2025, fiscal, microsoft, revenue, total, year
+  3.   15.81  OK Microsoft 2025  Item 8   table microsoft-2025-table-0023
+           INCOME STATEMENTS
+           terms: fiscal_year, total_revenue, 2025, fiscal, microsoft, revenue, sale, total
+
+Q: How much did Amazon spend on property and equipment in 2024?
+  1.   18.91     Amazon 2025     Item 8   table amazon-2025-table-0047
+           Note 3 — PROPERTY AND EQUIPMENT
+           terms: property_equipment, 2024, amazon, equipment, property
+  2.   18.83  OK Amazon 2024     Item 8   table amazon-2024-table-0049
+           Note 3 — PROPERTY AND EQUIPMENT
+           terms: property_equipment, 2024, amazon, equipment, property
+  3.   18.55     Amazon 2025     Item 8   text  amazon-2025-text-0171
+           Financial Statements and Supplementary Data
+           terms: property_equipment, 2024, amazon, equipment, expense, property
+
+Q: What cybersecurity risks does Microsoft describe?
+  1.   20.86     Microsoft 2024  Item 1C  text  microsoft-2024-text-0086
+           Cybersecurity
+           terms: cybersecurity_risk, cybersecurity, microsoft, risk, security
+  2.   20.51  OK Microsoft 2025  Item 1C  text  microsoft-2025-text-0066
+           Cybersecurity
+           terms: cybersecurity_risk, cybersecurity, microsoft, risk, security
+  3.   20.25     Amazon 2025     Item 1C  text  amazon-2025-text-0050
+           Cybersecurity
+           terms: cybersecurity_risk, risk_factor, cybersecurity, risk, security
+
+[CHECK] Right company/year in top 3: 4/4
+
+Q: 416,161   [exact number: Apple FY2025 total net sales]
+  1.    6.46  Apple 2025      Item 8   table apple-2025-table-0058
+           September 27, 2025 and September 28, 2024 for countries that individually accoun
+           terms: 416161
+  2.    5.99  Apple 2025      Item 8   table apple-2025-table-0029
+           Apple Inc. | 2025 Form 10-K | 35
+           terms: 416161
+  3.    5.94  Apple 2025      Item 7   table apple-2025-table-0007
+           Products and Services Performance
+           terms: 416161
+
+[CHECK] Top 3 all contain the exact number: yes   (income statement at rank [10])
+
+Q: What was Apple's net income in fiscal 2025?   [filters: apple, 2025, table]
+  1.   12.50  OK Apple 2025      Item 8   table apple-2025-table-0025
+           CONSOLIDATED STATEMENTS OF CASH FLOWS
+           terms: net_income, 2025, apple, fiscal, income, net
+  2.   11.50  OK Apple 2025      Item 8   table apple-2025-table-0030
+           Note 3 – Earnings Per Share
+           terms: net_income, 2025, apple, fiscal, income, net
+  3.   11.26  OK Apple 2025      Item 8   table apple-2025-table-0017
+           CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+           terms: net_income, 2025, apple, fiscal, income, net
+  4.   10.67  OK Apple 2025      Item 8   table apple-2025-table-0018
+           CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+           terms: net_income, 2025, apple, fiscal, income, net
+  5.    9.76  OK Apple 2025      Item 8   table apple-2025-table-0015
+           CONSOLIDATED STATEMENTS OF OPERATIONS
+           terms: net_income, 2025, apple, fiscal, income, net
+
+[CHECK] Filters respected: yes
+[INFO]  Apple 2025 income statement rank for the net-income question: [9, 34, 53] (FAISS: 24)
+[INFO]  BM25 search time: 2.71 ms per query
+
+ALL CHECKS PASSED

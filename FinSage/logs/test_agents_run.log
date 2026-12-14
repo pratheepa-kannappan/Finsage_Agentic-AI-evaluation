@@ -1,0 +1,40 @@
+PART A - agent unit tests
+.Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 6720.51it/s]
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 137/199 [00:00<00:00, 1347.46it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1957.26it/s]
+[INFO] Dimension: 384   Max tokens: 512
+.........................F.F.........
+======================================================================
+FAIL: test_calculation_with_unverified_input_fails (__main__.A4_Verification.test_calculation_with_unverified_input_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\tests\test_agents.py", line 290, in test_calculation_with_unverified_input_fails
+    self.assertTrue(calc)
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_fake_passage_fails (__main__.A4_Verification.test_fake_passage_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\tests\test_agents.py", line 299, in test_fake_passage_fails
+    self.assertFalse(verdicts[pid]["passed"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 38 tests in 105.775s
+
+FAILED (failures=2)
+Traceback (most recent call last):
+  File "C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\tests\test_agents.py", line 514, in <module>
+    raise SystemExit(1 if main() else 0)
+                          ^^^^^^
+  File "C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\tests\test_agents.py", line 482, in main
+    a_cases = sum(len(A1_Retrieval.GOLD) if t._testMethodName == "test_gold_facts" else 1 for t in suite)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\tests\test_agents.py", line 482, in <genexpr>
+    a_cases = sum(len(A1_Retrieval.GOLD) if t._testMethodName == "test_gold_facts" else 1 for t in suite)
+                                            ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute '_testMethodName'

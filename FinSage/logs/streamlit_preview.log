@@ -1,0 +1,9 @@
+2026-10-25 19:30:34.207 Uvicorn server started on :::8767
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8767
+  Network URL: http://192.168.0.12:8767
+  External URL: http://183.82.205.153:8767
+
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.

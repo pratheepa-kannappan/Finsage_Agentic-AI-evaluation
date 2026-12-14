@@ -1,0 +1,78 @@
+L01  ready         -> ANSWERED     1.4s  What was Apple's revenue in fiscal 2025?
+L02  ready         -> ANSWERED     1.1s  Apple revenue FY2025
+L03  ready         -> ANSWERED     1.1s  AAPL net income FY25
+L04  ready         -> ANSWERED     1.1s  how much net income did microsoft make in fiscal year 2024
+L05  ready         -> ANSWERED     1.1s  Tell me Amazon's total net sales for 2025.
+L06  ready         -> ANSWERED     1.2s  Give me Microsoft's operating income for FY2025, please.
+L07  ready         -> ANSWERED     1.2s  What were Amazon's total assets at the end of 2025?
+L08  ready         -> ANSWERED     1.4s  MSFT total revenue fiscal 2024?
+L09  ready         -> ANSWERED     1.3s  What did Apple spend on research and development in 2024?
+L10  ready         -> ANSWERED     1.4s  What is Apple's diluted earnings per share for fiscal 2025?
+L11  ready         -> ANSWERED     1.3s  Amazon operating cash flow 2025
+L12  ready         -> ANSWERED     1.2s  What was Microsoft's net income?
+L13  ready         -> ANSWERED     1.2s  Report Apple's cost of sales in fiscal 2025.
+L14  ready         -> ANSWERED     1.2s  What was AMZN's net income in FY'24?
+L15  ready         -> ANSWERED     1.1s  Could you tell me Microsoft's research and development expense in fisc
+L16  ready         -> ANSWERED     1.1s  Apple's total assets, fiscal 2024
+L17  ready         -> ANSWERED     1.2s  What's Amazon's operating income for 2024?
+L18  ready         -> ANSWERED     1.2s  NET INCOME OF APPLE IN 2025
+L19  ready         -> ANSWERED     1.1s  How much cash and cash equivalents did Microsoft have in fiscal 2025?
+L20  ready         -> ANSWERED     1.1s  What was Amazon's revenue last year?
+C01  ready         -> ANSWERED     1.9s  How did Apple's net income change from 2024 to 2025?
+C02  ready         -> ANSWERED     1.8s  What was Microsoft's revenue growth from fiscal 2024 to fiscal 2025?
+C03  ready         -> ANSWERED     1.8s  By how much did Amazon's operating income increase between 2024 and 20
+C04  ready         -> ANSWERED     1.8s  Apple revenue growth FY24 to FY25
+C05  ready         -> ANSWERED     1.8s  What was the percentage change in Microsoft's net income from 2024 to 
+C06  ready         -> ANSWERED     1.8s  Did Amazon's net sales grow in 2025?
+C07  ready         -> ANSWERED     1.8s  Year-over-year change in Apple's operating income for fiscal 2025
+C08  ready         -> ANSWERED     2.2s  How much did Microsoft's operating income rise from FY2024 to FY2025?
+C09  ready         -> ANSWERED     1.7s  amazon revenue yoy growth 2025
+C10  ready         -> ANSWERED     2.0s  Show the change in Apple's research and development spending between 2
+C11  ready         -> ANSWERED     1.7s  How much more net income did Amazon earn in 2025 than in 2024?
+C12  ready         -> ANSWERED     1.9s  What was Apple's revenue growth rate in fiscal 2025?
+P01  ready         -> ANSWERED     1.5s  Compare Apple and Microsoft net income in 2025.
+P02  ready         -> ANSWERED     1.6s  Which had higher operating income in 2025, Apple or Microsoft?
+P03  ready         -> ANSWERED     1.7s  Apple vs Amazon total assets FY2025
+P04  ready         -> ANSWERED     1.8s  Who reported more revenue in fiscal 2024: Microsoft or Amazon?
+P05  ready         -> ANSWERED     1.7s  Which company had the highest net income in 2025?
+P06  ready         -> ANSWERED     1.5s  Compare the research and development expenses of Apple and Microsoft i
+P07  ready         -> ANSWERED     1.9s  Rank Apple, Microsoft and Amazon by operating income for 2025.
+P08  ready         -> ANSWERED     1.6s  Is Microsoft's net income higher than Apple's in fiscal 2025?
+P09  ready         -> ANSWERED     1.4s  AAPL vs MSFT diluted EPS FY25
+P10  ready         -> ANSWERED     1.6s  Compare Amazon's and Microsoft's operating cash flow in 2025
+P11  ready         -> ANSWERED     1.7s  Which of the three companies had the largest total assets in 2025?
+P12  ready         -> ANSWERED     1.6s  How many times larger was Amazon's revenue than Microsoft's in 2025?
+P13  ready         -> ANSWERED     1.8s  Compare net income across all three companies for fiscal 2024.
+P14  ready         -> ANSWERED     1.5s  Between Apple and Amazon, whose operating income was lower in 2024?
+G01  ready         -> ANSWERED     32.6s  Compare Apple's and Microsoft's revenue growth between fiscal 2024 and
+G02  ready         -> ANSWERED     2.7s  Which grew faster from 2024 to 2025, Apple's revenue or Microsoft's re
+G03  ready         -> ANSWERED     2.6s  Compare the revenue growth of Amazon and Microsoft between fiscal 2024
+G04  ready         -> ANSWERED     3.0s  Apple vs Amazon net income growth FY24-FY25
+G05  ready         -> ANSWERED     3.6s  How did the operating income of Apple and Microsoft change from 2024 t
+G06  ready         -> ANSWERED     3.5s  Compare year-over-year net income growth for all three companies in 20
+G07  ready         -> ANSWERED     3.3s  Whose revenue increased more between 2024 and 2025, Apple or Amazon?
+G08  ready         -> ANSWERED     2.5s  Compare Microsoft's and Amazon's percentage change in operating income
+G09  ready         -> ANSWERED     3.2s  Explain why Microsoft's revenue grew faster than Apple's from 2024 to 
+G10  ready         -> ANSWERED     3.4s  Revenue growth Apple, Microsoft, Amazon 2024 to 2025
+D01  ready         -> ANSWERED     1.7s  What was Amazon's operating margin in 2025?
+D02  ready         -> ANSWERED     1.6s  Apple gross margin percentage FY2025
+D03  ready         -> ANSWERED     1.8s  What is Microsoft's net profit margin for fiscal 2025?
+D04  ready         -> ANSWERED     1.7s  Calculate Apple's return on equity for 2025.
+D05  ready         -> FLAGGED      3.0s  What was Amazon's free cash flow in 2025?
+D06  ready         -> ANSWERED     1.5s  Microsoft current ratio fiscal 2025
+D07  ready         -> ANSWERED     3.5s  How did Amazon's gross margin percentage change from 2024 to 2025?
+D08  ready         -> ANSWERED     2.6s  Compare the operating margin of Apple and Microsoft in fiscal 2025.
+D09  ready         -> ANSWERED     1.9s  What was Apple's effective tax rate in 2025?
+D10  ready         -> ANSWERED     3.6s  Which company had the highest net margin in 2025?
+D11  ready         -> ANSWERED     1.4s  Microsoft debt-to-equity ratio 2025
+D12  ready         -> ANSWERED     1.8s  What was Amazon's return on assets in fiscal 2024?
+D13  ready         -> FLAGGED      2.9s  R&D as a percentage of revenue for Microsoft in 2025
+D14  ready         -> ANSWERED     2.8s  How did Apple's operating margin change between fiscal 2024 and 2025?
+Q01  ready         -> ANSWERED     4.3s  What cybersecurity risks does Microsoft describe?
+Q02  ready         -> ANSWERED     5.0s  How does Amazon describe its competition?
+Q03  ready         -> ANSWERED     5.4s  What supply chain risks does Apple mention in its 10-K?
+Q04  ready         -> INSUFFICIENT 4.9s  Summarize Microsoft's risks related to artificial intelligence.
+Q05  ready         -> ANSWERED     4.1s  What does Amazon say about regulatory risks?
+Q06  ready         -> ANSWERED     3.9s  Describe Apple's human capital disclosures.
+Q07  ready         -> ANSWERED     5.5s  what are the main risk factors for amazon
+Q08  ready         -> ANSWERED     7.5s  How does Microsoft describe its approach to cybersecurity governance?

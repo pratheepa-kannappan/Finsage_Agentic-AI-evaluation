@@ -1,0 +1,62 @@
+test_questions (__main__.StreamlitUITests.test_questions) ... 2026-10-25 19:37:41.735 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\amazon\\2024\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\amazon\\2025\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\apple\\2024\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\apple\\2025\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\microsoft\\2024\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\microsoft\\2025\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-10-25 19:37:53.257 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 1292.72it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/199 [00:00<00:01, 128.60it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1248.78it/s]
+2026-10-25 19:38:32.744 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-25 19:38:36.137 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-25 19:38:39.848 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+[INFO] Dimension: 384   Max tokens: 512
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights:   3%|▎         | 3/105 [00:00<00:04, 24.22it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 533.64it/s]
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\amazon\\2024\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\amazon\\2025\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\apple\\2024\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\apple\\2025\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\microsoft\\2024\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\src\ui\finsage_service.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\My\\OneDrive\\Documents\\D1-VIT\\FinSage\\data\\tables\\microsoft\\2025\\facts.jsonl' mode='r' encoding='utf-8'>
+  facts = sum(sum(1 for _ in p.open(encoding="utf-8")) for p in root.glob("tables/*/*/facts.jsonl"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   6%|▌         | 11/199 [00:00<00:02, 82.20it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1112.58it/s]
+ok
+test_start_page (__main__.StreamlitUITests.test_start_page) ... 2026-10-25 19:39:06.500 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 87.738s
+
+OK
+[INFO] Dimension: 384   Max tokens: 512

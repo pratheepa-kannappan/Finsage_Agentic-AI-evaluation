@@ -1,0 +1,335 @@
+
+======================================================================
+FinSage - SEC DOCUMENT INGESTION PIPELINE
+======================================================================
+
+Project root:
+    C:\Users\My\OneDrive\Documents\D1-VIT\FinSage
+
+Raw directory:
+    C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw
+
+Processed directory:
+    C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed
+
+======================================================================
+SEARCHING RAW SEC FILINGS
+======================================================================
+[FOUND] AMAZON 2024
+       amzn-20241231.html
+[FOUND] AMAZON 2025
+       amzn-20251231.html
+[FOUND] APPLE 2024
+       aapl-20240928.html
+[FOUND] APPLE 2025
+       aapl-20250927.html
+[FOUND] MICROSOFT 2024
+       msft-2024-10k.html
+[FOUND] MICROSOFT 2025
+       10-K.html
+
+[INFO] Total filings found: 6
+
+======================================================================
+PROCESSING: AMAZON 2024
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\amazon\2024\amzn-20241231.html
+[INFO] Repaired 707 Windows-1252 byte(s)
+[INFO] HTML size: 1,952,213 characters
+[INFO] Extracting metadata...
+[INFO] Extracting SEC sections...
+[INFO] SEC sections found: 23
+       Item 1: Business
+       Item 1A: Risk Factors
+       Item 1B: Unresolved Staff Comments
+       Item 1C: Cybersecurity
+       Item 2: Properties
+       Item 3: Legal Proceedings
+       Item 4: Mine Safety Disclosures
+       Item 5: Market for Registrant's Common Equity
+       Item 6: Reserved
+       Item 7: Management's Discussion and Analysis
+       Item 7A: Quantitative and Qualitative Disclosures About Market Risk
+       Item 8: Financial Statements and Supplementary Data
+       Item 9: Changes in and Disagreements with Accountants
+       Item 9A: Controls and Procedures
+       Item 9B: Other Information
+       Item 9C: Disclosure Regarding Foreign Jurisdictions
+       Item 10: Directors, Executive Officers and Corporate Governance
+       Item 11: Executive Compensation
+       Item 12: Security Ownership
+       Item 13: Certain Relationships and Related Transactions
+       Item 14: Principal Accountant Fees and Services
+       Item 15: Exhibits and Financial Statement Schedules
+       Item 16: Form 10-K Summary
+[INFO] Extracting paragraphs...
+[INFO] Paragraphs found: 727
+[INFO] Extracting tables...
+[INFO] Tables found: 91
+
+[SUCCESS] Saved:
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\amazon\2024\document.json
+
+Company      : Amazon.com, Inc.
+Fiscal Year  : 2024
+Sections     : 23
+Paragraphs   : 727
+Tables       : 91
+
+======================================================================
+PROCESSING: AMAZON 2025
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\amazon\2025\amzn-20251231.html
+[INFO] Repaired 685 Windows-1252 byte(s)
+[INFO] HTML size: 1,999,777 characters
+[INFO] Extracting metadata...
+[INFO] Extracting SEC sections...
+[INFO] SEC sections found: 23
+       Item 1: Business
+       Item 1A: Risk Factors
+       Item 1B: Unresolved Staff Comments
+       Item 1C: Cybersecurity
+       Item 2: Properties
+       Item 3: Legal Proceedings
+       Item 4: Mine Safety Disclosures
+       Item 5: Market for Registrant's Common Equity
+       Item 6: Reserved
+       Item 7: Management's Discussion and Analysis
+       Item 7A: Quantitative and Qualitative Disclosures About Market Risk
+       Item 8: Financial Statements and Supplementary Data
+       Item 9: Changes in and Disagreements with Accountants
+       Item 9A: Controls and Procedures
+       Item 9B: Other Information
+       Item 9C: Disclosure Regarding Foreign Jurisdictions
+       Item 10: Directors, Executive Officers and Corporate Governance
+       Item 11: Executive Compensation
+       Item 12: Security Ownership
+       Item 13: Certain Relationships and Related Transactions
+       Item 14: Principal Accountant Fees and Services
+       Item 15: Exhibits and Financial Statement Schedules
+       Item 16: Form 10-K Summary
+[INFO] Extracting paragraphs...
+[INFO] Paragraphs found: 750
+[INFO] Extracting tables...
+[INFO] Tables found: 92
+
+[SUCCESS] Saved:
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\amazon\2025\document.json
+
+Company      : Amazon.com, Inc.
+Fiscal Year  : 2025
+Sections     : 23
+Paragraphs   : 750
+Tables       : 92
+
+======================================================================
+PROCESSING: APPLE 2024
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\apple\2024\aapl-20240928.html
+[INFO] Repaired 815 Windows-1252 byte(s)
+[INFO] HTML size: 1,527,535 characters
+[INFO] Extracting metadata...
+[INFO] Extracting SEC sections...
+[INFO] SEC sections found: 23
+       Item 1: Business
+       Item 1A: Risk Factors
+       Item 1B: Unresolved Staff Comments
+       Item 1C: Cybersecurity
+       Item 2: Properties
+       Item 3: Legal Proceedings
+       Item 4: Mine Safety Disclosures
+       Item 5: Market for Registrant's Common Equity
+       Item 6: Reserved
+       Item 7: Management's Discussion and Analysis
+       Item 7A: Quantitative and Qualitative Disclosures About Market Risk
+       Item 8: Financial Statements and Supplementary Data
+       Item 9: Changes in and Disagreements with Accountants
+       Item 9A: Controls and Procedures
+       Item 9B: Other Information
+       Item 9C: Disclosure Regarding Foreign Jurisdictions
+       Item 10: Directors, Executive Officers and Corporate Governance
+       Item 11: Executive Compensation
+       Item 12: Security Ownership
+       Item 13: Certain Relationships and Related Transactions
+       Item 14: Principal Accountant Fees and Services
+       Item 15: Exhibits and Financial Statement Schedules
+       Item 16: Form 10-K Summary
+[INFO] Extracting paragraphs...
+[INFO] Paragraphs found: 753
+[INFO] Extracting tables...
+[INFO] Tables found: 63
+
+[SUCCESS] Saved:
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\apple\2024\document.json
+
+Company      : Apple Inc.
+Fiscal Year  : 2024
+Sections     : 23
+Paragraphs   : 753
+Tables       : 63
+
+======================================================================
+PROCESSING: APPLE 2025
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\apple\2025\aapl-20250927.html
+[INFO] Repaired 872 Windows-1252 byte(s)
+[INFO] HTML size: 1,543,193 characters
+[INFO] Extracting metadata...
+[INFO] Extracting SEC sections...
+[INFO] SEC sections found: 23
+       Item 1: Business
+       Item 1A: Risk Factors
+       Item 1B: Unresolved Staff Comments
+       Item 1C: Cybersecurity
+       Item 2: Properties
+       Item 3: Legal Proceedings
+       Item 4: Mine Safety Disclosures
+       Item 5: Market for Registrant's Common Equity
+       Item 6: Reserved
+       Item 7: Management's Discussion and Analysis
+       Item 7A: Quantitative and Qualitative Disclosures About Market Risk
+       Item 8: Financial Statements and Supplementary Data
+       Item 9: Changes in and Disagreements with Accountants
+       Item 9A: Controls and Procedures
+       Item 9B: Other Information
+       Item 9C: Disclosure Regarding Foreign Jurisdictions
+       Item 10: Directors, Executive Officers and Corporate Governance
+       Item 11: Executive Compensation
+       Item 12: Security Ownership
+       Item 13: Certain Relationships and Related Transactions
+       Item 14: Principal Accountant Fees and Services
+       Item 15: Exhibits and Financial Statement Schedules
+       Item 16: Form 10-K Summary
+[INFO] Extracting paragraphs...
+[INFO] Paragraphs found: 738
+[INFO] Extracting tables...
+[INFO] Tables found: 62
+
+[SUCCESS] Saved:
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\apple\2025\document.json
+
+Company      : Apple Inc.
+Fiscal Year  : 2025
+Sections     : 23
+Paragraphs   : 738
+Tables       : 62
+
+======================================================================
+PROCESSING: MICROSOFT 2024
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\microsoft\2024\msft-2024-10k.html
+[INFO] Repaired 621 Windows-1252 byte(s)
+[INFO] HTML size: 6,867,753 characters
+[INFO] Extracting metadata...
+[INFO] Extracting SEC sections...
+[INFO] SEC sections found: 23
+       Item 1: Business
+       Item 1A: Risk Factors
+       Item 1B: Unresolved Staff Comments
+       Item 1C: Cybersecurity
+       Item 2: Properties
+       Item 3: Legal Proceedings
+       Item 4: Mine Safety Disclosures
+       Item 5: Market for Registrant's Common Equity
+       Item 6: Reserved
+       Item 7: Management's Discussion and Analysis
+       Item 7A: Quantitative and Qualitative Disclosures About Market Risk
+       Item 8: Financial Statements and Supplementary Data
+       Item 9: Changes in and Disagreements with Accountants
+       Item 9A: Controls and Procedures
+       Item 9B: Other Information
+       Item 9C: Disclosure Regarding Foreign Jurisdictions
+       Item 10: Directors, Executive Officers and Corporate Governance
+       Item 11: Executive Compensation
+       Item 12: Security Ownership
+       Item 13: Certain Relationships and Related Transactions
+       Item 14: Principal Accountant Fees and Services
+       Item 15: Exhibits and Financial Statement Schedules
+       Item 16: Form 10-K Summary
+[INFO] Extracting paragraphs...
+[INFO] Paragraphs found: 930
+[INFO] Extracting tables...
+[INFO] Tables found: 92
+
+[SUCCESS] Saved:
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\microsoft\2024\document.json
+
+Company      : Microsoft Corporation
+Fiscal Year  : 2024
+Sections     : 23
+Paragraphs   : 930
+Tables       : 92
+
+======================================================================
+PROCESSING: MICROSOFT 2025
+======================================================================
+[INFO] Loading:
+       C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\raw\microsoft\2025\10-K.html
+[INFO] Repaired 540 Windows-1252 byte(s)
+[INFO] HTML size: 8,164,340 characters
+[INFO] Extracting metadata...
+[INFO] Extracting SEC sections...
+[INFO] SEC sections found: 23
+       Item 1: Business
+       Item 1A: Risk Factors
+       Item 1B: Unresolved Staff Comments
+       Item 1C: Cybersecurity
+       Item 2: Properties
+       Item 3: Legal Proceedings
+       Item 4: Mine Safety Disclosures
+       Item 5: Market for Registrant's Common Equity
+       Item 6: Reserved
+       Item 7: Management's Discussion and Analysis
+       Item 7A: Quantitative and Qualitative Disclosures About Market Risk
+       Item 8: Financial Statements and Supplementary Data
+       Item 9: Changes in and Disagreements with Accountants
+       Item 9A: Controls and Procedures
+       Item 9B: Other Information
+       Item 9C: Disclosure Regarding Foreign Jurisdictions
+       Item 10: Directors, Executive Officers and Corporate Governance
+       Item 11: Executive Compensation
+       Item 12: Security Ownership
+       Item 13: Certain Relationships and Related Transactions
+       Item 14: Principal Accountant Fees and Services
+       Item 15: Exhibits and Financial Statement Schedules
+       Item 16: Form 10-K Summary
+[INFO] Extracting paragraphs...
+[INFO] Paragraphs found: 847
+[INFO] Extracting tables...
+[INFO] Tables found: 85
+
+[SUCCESS] Saved:
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\microsoft\2025\document.json
+
+Company      : Microsoft Corporation
+Fiscal Year  : 2025
+Sections     : 23
+Paragraphs   : 847
+Tables       : 85
+
+
+======================================================================
+FIN SAGE INGESTION COMPLETE
+======================================================================
+
+Total filings found : 6
+Successfully parsed  : 6
+Failed               : 0
+
+SUCCESSFUL FILINGS:
+  [OK] amazon/2024
+  [OK] amazon/2025
+  [OK] apple/2024
+  [OK] apple/2025
+  [OK] microsoft/2024
+  [OK] microsoft/2025
+
+Processed files are stored under:
+    C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed
+
+======================================================================

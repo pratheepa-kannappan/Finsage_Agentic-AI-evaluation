@@ -1,0 +1,81 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (557 > 512). Running this sequence through the model will result in indexing errors
+
+======================================================================
+FinSage - SECTION-AWARE CHUNKING
+======================================================================
+[INFO] Documents found: 6
+
+======================================================================
+CHUNKING: data\processed\amazon\2024\document.json
+======================================================================
+[INFO] Token counts: BAAI/bge-small-en-v1.5 tokenizer
+[INFO] Text chunks     : 190
+[INFO] Table chunks    : 89 from tables.json (structured)
+[INFO] Noise dropped   : 10 paragraphs
+[INFO] Avg text words  : 240.2
+[INFO] Max tokens      : 472
+[SUCCESS] Saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\amazon\2024\chunks.json
+
+======================================================================
+CHUNKING: data\processed\amazon\2025\document.json
+======================================================================
+[INFO] Text chunks     : 195
+[INFO] Table chunks    : 95 from tables.json (structured)
+[INFO] Noise dropped   : 10 paragraphs
+[INFO] Avg text words  : 236.3
+[INFO] Max tokens      : 469
+[SUCCESS] Saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\amazon\2025\chunks.json
+
+======================================================================
+CHUNKING: data\processed\apple\2024\document.json
+======================================================================
+[INFO] Text chunks     : 147
+[INFO] Table chunks    : 77 from tables.json (structured)
+[INFO] Noise dropped   : 186 paragraphs
+[INFO] Avg text words  : 228.7
+[INFO] Max tokens      : 472
+[SUCCESS] Saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\apple\2024\chunks.json
+
+======================================================================
+CHUNKING: data\processed\apple\2025\document.json
+======================================================================
+[INFO] Text chunks     : 150
+[INFO] Table chunks    : 73 from tables.json (structured)
+[INFO] Noise dropped   : 189 paragraphs
+[INFO] Avg text words  : 226.7
+[INFO] Max tokens      : 472
+[SUCCESS] Saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\apple\2025\chunks.json
+
+======================================================================
+CHUNKING: data\processed\microsoft\2024\document.json
+======================================================================
+[INFO] Text chunks     : 194
+[INFO] Table chunks    : 116 from tables.json (structured)
+[INFO] Noise dropped   : 47 paragraphs
+[INFO] Avg text words  : 237.1
+[INFO] Max tokens      : 474
+[SUCCESS] Saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\microsoft\2024\chunks.json
+
+======================================================================
+CHUNKING: data\processed\microsoft\2025\document.json
+======================================================================
+[INFO] Text chunks     : 167
+[INFO] Table chunks    : 111 from tables.json (structured)
+[INFO] Noise dropped   : 35 paragraphs
+[INFO] Avg text words  : 234.9
+[INFO] Max tokens      : 472
+[SUCCESS] Saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\processed\microsoft\2025\chunks.json
+
+======================================================================
+CHUNKING COMPLETE
+======================================================================
+Filing                 Text  Tables   Total  Avg words    Tokens
+amazon/2024             190      89     279      240.2    94,231
+amazon/2025             195      95     290      236.3    97,317
+apple/2024              147      77     224      228.7    72,348
+apple/2025              150      73     223      226.7    72,903
+microsoft/2024          194     116     310      237.1    92,672
+microsoft/2025          167     111     278      234.9    82,838
+
+Successful : 6
+Failed     : 0

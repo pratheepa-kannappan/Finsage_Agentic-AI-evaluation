@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2519.95it/s]
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   4%|▎         | 7/199 [00:00<00:03, 59.22it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1159.52it/s]

@@ -1,0 +1,190 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Graph retriever connected (Neo4j)
+
+[INFO] Running tuning split (20 questions x 6 configurations)
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 26/199 [00:00<00:00, 234.73it/s]Loading weights:  25%|██▌       | 50/199 [00:00<00:00, 221.04it/s]Loading weights:  94%|█████████▍| 187/199 [00:00<00:00, 710.41it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 603.66it/s]
+[INFO] Dimension: 384   Max tokens: 512
+[INFO] FAISS                  20 questions in  19.5s
+[INFO] BM25                   20 questions in   1.0s
+[INFO] Neo4j                  20 questions in   7.8s
+[INFO] FAISS + BM25           20 questions in   0.7s
+[INFO] FAISS + BM25 + QP      20 questions in   3.2s
+[INFO] FAISS + BM25 + Neo4j   20 questions in   1.8s
+
+================================================================================================
+TUNING SET (development, optimistic)  -  n = 20  (11 single numeric, 1 table specific, 3 cross company, 2 year comparison, 2 qualitative, 1 graph entity)
+================================================================================================
+A. Retrieval (all questions of this split)
+Configuration             Hit@1  Hit@5  Hit@10  MRR@10  Recall@20    Hit@1 95% CI      MRR 95% CI
+FAISS                       55%    80%     90%   0.656        95%         34%-74%       0.47-0.82
+BM25                        45%    65%     75%   0.523        90%         26%-66%       0.33-0.72
+Neo4j                       95%    95%     95%   0.950        95%         76%-99%       0.85-1.00
+FAISS + BM25                80%    85%     95%   0.826        95%         58%-92%       0.65-0.96
+FAISS + BM25 + QP           80%    95%    100%   0.857       100%         58%-92%       0.71-0.97
+FAISS + BM25 + Neo4j        95%   100%    100%   0.975       100%         76%-99%       0.93-1.00
+
+   MRR@10 by question category
+   Configuration            single_numer (11)  table_specif (1)  cross_compan (3)  year_compari (2)   qualitative (2)  graph_entity (1)
+   FAISS                                0.848             0.000             0.144             0.181             1.000             1.000
+   BM25                                 0.697             0.000             0.381             0.156             0.667             0.000
+   Neo4j                                1.000             1.000             1.000             1.000             0.500             1.000
+   FAISS + BM25                         1.000             0.000             0.423             0.625             1.000             1.000
+   FAISS + BM25 + QP                    1.000             0.100             0.511             0.750             1.000             1.000
+   FAISS + BM25 + Neo4j                 1.000             1.000             1.000             0.750             1.000             1.000
+
+   FAISS + BM25 + Neo4j by company
+   apple        n=7   Hit@1  100%   MRR@10 1.000
+   microsoft    n=9   Hit@1   89%   MRR@10 0.944
+   amazon       n=7   Hit@1  100%   MRR@10 1.000
+
+   Paired: FAISS + BM25 + Neo4j vs each configuration (20 questions)
+   vs FAISS                  better  9   same 11   worse  0
+   vs BM25                   better 11   same  9   worse  0
+   vs Neo4j                  better  1   same 18   worse  1
+   vs FAISS + BM25           better  4   same 16   worse  0
+   vs FAISS + BM25 + QP      better  3   same 17   worse  0
+
+B. Graph numeric-fact evaluation - 17 numeric questions only (3 qualitative/entity questions not scored)
+   numeric fact accuracy : 17/17  (100%, 95% CI 82%-100%)
+   wrong-number rate     : 0/17  (0%)
+   no-fact rate          : 0/17  (0%)
+
+Per-question evidence rank (- = not in top 20); graph fact: + correct, x wrong, 0 no fact
+  ID  Category        Question                                              FAISS   BM25  Graph    F+B F+B+QP   Full  fact
+  T01 single_numeric  What was Apple's net income in fiscal 2025?               2      1      1      1      1      1     +
+  T02 single_numeric  What was Microsoft's total revenue in fiscal year         1      1      1      1      1      1     +
+  T03 table_specific  How much did Amazon spend on property and equipmen        -      -      1      -     10      1     +
+  T04 single_numeric  What were Apple's total net sales in 2025?                1      1      1      1      1      1     +
+  T05 single_numeric  What was Apple's diluted earnings per share for fi        1      1      1      1      1      1     +
+  T06 single_numeric  What was Microsoft's net income for fiscal year 20        3      1      1      1      1      1     +
+  T07 single_numeric  What were Microsoft's total assets at the end of f        1      3      1      1      1      1     +
+  T08 single_numeric  What was Amazon's operating income in 2025?               1      1      1      1      1      1     +
+  T09 single_numeric  What were Amazon's total net sales in 2025?               1     18      1      1      1      1     +
+  T10 single_numeric  How much did Apple spend on research and developme        1     13      1      1      1      1     +
+  T11 single_numeric  What was Microsoft's revenue in fiscal 2024?              1      3      1      1      1      1     +
+  T12 single_numeric  What was Amazon's net income in 2024?                     2      1      1      1      1      1     +
+  T13 qualitative     What cybersecurity risks does Microsoft describe?         1      1      1      1      1      1      
+  T14 qualitative     How does Amazon describe its competition?                 1      3      -      1      1      1      
+  T15 cross_company   Compare Apple and Microsoft net income in 2025.          10      1      1      1      3      1     +
+  T16 cross_company   Compare Amazon and Microsoft revenue in 2025.             3      7      1      7      1      1     +
+  T17 cross_company   Which had higher operating income in 2025, Apple o       15     11      1      8      5      1     +
+  T18 year_comparison How did Apple's net income change from 2024 to 202        9      9      1      1      1      1     +
+  T19 year_comparison How did Microsoft's revenue change from 2024 to 20        4      5      1      4      2      2     +
+  T20 graph_entity    Which companies did Amazon acquire?                       1      -      1      1      1      1      
+
+[INFO] Running heldout split (25 questions x 6 configurations)
+[INFO] FAISS                  25 questions in   0.9s
+[INFO] BM25                   25 questions in   0.9s
+[INFO] Neo4j                  25 questions in   9.6s
+[INFO] FAISS + BM25           25 questions in   1.2s
+[INFO] FAISS + BM25 + QP      25 questions in   3.9s
+[INFO] FAISS + BM25 + Neo4j   25 questions in   6.2s
+
+================================================================================================
+HELD-OUT SET (report this)  -  n = 25  (10 single numeric, 3 table specific, 4 cross company, 3 year comparison, 3 qualitative, 2 graph entity)
+================================================================================================
+A. Retrieval (all questions of this split)
+Configuration             Hit@1  Hit@5  Hit@10  MRR@10  Recall@20    Hit@1 95% CI      MRR 95% CI
+FAISS                       44%    88%    100%   0.626       100%         27%-63%       0.49-0.76
+BM25                        40%    72%     84%   0.538        92%         23%-59%       0.38-0.70
+Neo4j                      100%   100%    100%   1.000       100%        87%-100%       1.00-1.00
+FAISS + BM25                52%    92%     92%   0.680       100%         33%-70%       0.53-0.81
+FAISS + BM25 + QP           64%    96%    100%   0.774       100%         45%-80%       0.65-0.89
+FAISS + BM25 + Neo4j        88%   100%    100%   0.923       100%         70%-96%       0.83-1.00
+
+   MRR@10 by question category
+   Configuration            single_numer (10)  table_specif (3)  cross_compan (4)  year_compari (3)   qualitative (3)  graph_entity (2)
+   FAISS                                0.620             0.537             0.307             0.833             1.000             0.556
+   BM25                                 0.620             0.556             0.458             0.548             0.667             0.050
+   Neo4j                                1.000             1.000             1.000             1.000             1.000             1.000
+   FAISS + BM25                         0.750             0.583             0.646             0.833             0.778             0.167
+   FAISS + BM25 + QP                    0.833             0.750             0.833             0.833             0.833             0.217
+   FAISS + BM25 + Neo4j                 1.000             0.750             1.000             0.833             1.000             0.667
+
+   FAISS + BM25 + Neo4j by company
+   apple        n=9   Hit@1  100%   MRR@10 1.000
+   microsoft    n=11  Hit@1   82%   MRR@10 0.894
+   amazon       n=9   Hit@1   89%   MRR@10 0.917
+
+   Paired: FAISS + BM25 + Neo4j vs each configuration (25 questions)
+   vs FAISS                  better 13   same 12   worse  0
+   vs BM25                   better 14   same 10   worse  1
+   vs Neo4j                  better  0   same 22   worse  3
+   vs FAISS + BM25           better 10   same 15   worse  0
+   vs FAISS + BM25 + QP      better  7   same 18   worse  0
+
+B. Graph numeric-fact evaluation - 20 numeric questions only (5 qualitative/entity questions not scored)
+   numeric fact accuracy : 19/20  (95%, 95% CI 76%-99%)
+   wrong-number rate     : 1/20  (5%)
+   no-fact rate          : 0/20  (0%)
+
+Per-question evidence rank (- = not in top 20); graph fact: + correct, x wrong, 0 no fact
+  ID  Category        Question                                              FAISS   BM25  Graph    F+B F+B+QP   Full  fact
+  H01 single_numeric  What diluted EPS did Microsoft report for fiscal 2        1      1      1      1      1      1     +
+  H02 single_numeric  How large were Apple's total assets at the end of         4      3      1      1      1      1     +
+  H03 single_numeric  What was Amazon's operating cash flow in 2025?            2      1      1      1      1      1     +
+  H04 single_numeric  What operating income did Microsoft earn in fiscal        2      1      1      1      1      1     +
+  H05 table_specific  How much revenue did Apple's services business gen        2      6      1      2      1      1     x
+  H06 single_numeric  How much cash and cash equivalents did Microsoft h        4      3      1      2      2      1     +
+  H07 single_numeric  What was Apple's gross margin in fiscal 2025?             1      1      1      1      1      1     +
+  H08 single_numeric  What were Amazon's total assets at December 31, 20        1      5      1      2      2      1     +
+  H09 single_numeric  What did Microsoft spend on R&D in fiscal 2025?           5      -      1     17      3      1     +
+  H10 single_numeric  What were Amazon's net sales in 2024?                     1      3      1      2      1      1     +
+  H11 single_numeric  What was Apple's net income for fiscal 2024?              2      1      1      1      1      1     +
+  H12 table_specific  How much did Amazon spend on technology and infras        9      2      1      4      4      4     +
+  H13 graph_entity    Which companies did Microsoft acquire?                    9     15      1     15     10      3      
+  H14 qualitative     What supply chain risks does Apple describe?              1      1      1      1      1      1      
+  H15 qualitative     What does Microsoft say about risks from artificia        1      -      1      3      2      1      
+  N01 cross_company   Compare Apple's and Amazon's total assets in 2025.        7      3      1      1      1      1     +
+  N02 cross_company   Which company reported higher diluted EPS in fisca        3      1      1      3      1      1     +
+  N03 cross_company   Compare research and development spending of Apple        4      2      1      1      1      1     +
+  N04 cross_company   How did Amazon's and Microsoft's operating cash fl        2     19      1      4      3      1     +
+  N05 year_comparison How did Amazon's operating income change from 2024        1      2      1      1      1      1     +
+  N06 year_comparison How did Apple's total net sales change between fis        1      1      1      1      1      1     +
+  N07 year_comparison How did Microsoft's net income change from fiscal         2      7      1      2      2      2     +
+  N08 table_specific  What was Amazon's AWS segment operating income in         1      1      1      1      1      1     +
+  N09 qualitative     What competition risks does Amazon describe?              1      1      1      1      1      1      
+  N10 graph_entity    Which companies does Microsoft identify as competi        1     10      1      3      3      1      
+
+================================================================================================
+HELD-OUT v2 SUBSET (first blind run)  -  n = 10  (1 table specific, 4 cross company, 3 year comparison, 1 qualitative, 1 graph entity)
+================================================================================================
+A. Retrieval (all questions of this split)
+Configuration             Hit@1  Hit@5  Hit@10  MRR@10  Recall@20    Hit@1 95% CI      MRR 95% CI
+FAISS                       50%    90%    100%   0.673       100%         24%-76%       0.46-0.88
+BM25                        40%    70%     90%   0.558       100%         17%-69%       0.31-0.81
+Neo4j                      100%   100%    100%   1.000       100%        72%-100%       1.00-1.00
+FAISS + BM25                60%   100%    100%   0.742       100%         31%-83%       0.54-0.93
+FAISS + BM25 + QP           70%   100%    100%   0.817       100%         40%-89%       0.62-1.00
+FAISS + BM25 + Neo4j        90%   100%    100%   0.950       100%         60%-98%       0.85-1.00
+
+   MRR@10 by question category
+   Configuration             table_specif (1)  cross_compan (4)  year_compari (3)   qualitative (1)  graph_entity (1)
+   FAISS                                1.000             0.307             0.833             1.000             1.000
+   BM25                                 1.000             0.458             0.548             1.000             0.100
+   Neo4j                                1.000             1.000             1.000             1.000             1.000
+   FAISS + BM25                         1.000             0.646             0.833             1.000             0.333
+   FAISS + BM25 + QP                    1.000             0.833             0.833             1.000             0.333
+   FAISS + BM25 + Neo4j                 1.000             1.000             0.833             1.000             1.000
+
+   FAISS + BM25 + Neo4j by company
+   apple        n=4   Hit@1  100%   MRR@10 1.000
+   microsoft    n=5   Hit@1   80%   MRR@10 0.900
+   amazon       n=5   Hit@1  100%   MRR@10 1.000
+
+   Paired: FAISS + BM25 + Neo4j vs each configuration (10 questions)
+   vs FAISS                  better  4   same  6   worse  0
+   vs BM25                   better  6   same  4   worse  0
+   vs Neo4j                  better  0   same  9   worse  1
+   vs FAISS + BM25           better  3   same  7   worse  0
+   vs FAISS + BM25 + QP      better  2   same  8   worse  0
+
+B. Graph numeric-fact evaluation - 8 numeric questions only (2 qualitative/entity questions not scored)
+   numeric fact accuracy : 8/8  (100%, 95% CI 68%-100%)
+   wrong-number rate     : 0/8  (0%)
+   no-fact rate          : 0/8  (0%)
+
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\evaluation\retrieval_results.json
+[SUCCESS] C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\evaluation\retrieval_report.md
+[INFO] Total evaluation time: 60s

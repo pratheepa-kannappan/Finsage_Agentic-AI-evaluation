@@ -1,0 +1,38 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+==============================================================================
+FinSage - HYBRID GRAPH RETRIEVER (FAISS + BM25 + Neo4j)
+==============================================================================
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   4%|▎         | 7/199 [00:00<00:02, 64.28it/s]Loading weights:   7%|▋         | 14/199 [00:00<00:03, 47.01it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 651.94it/s]
+[INFO] Dimension: 384   Max tokens: 512
+
+Q: Compare Apple and Microsoft net income in 2025
+   filters: {'company': ['apple', 'microsoft'], 'year': [2025]}   lists: faiss, bm25, faiss_hint, bm25_hint, graph
+   20 chunks + 2 graph passages (20481 ms)
+   1. 0.0716  chunk_table     apple-2025-table-0015                    faiss#38 bm25#20 faiss_hint#2 bm25_hint#1 graph#1
+        CONSOLIDATED STATEMENTS OF OPERATIONS
+   2. 0.0689  chunk_table     microsoft-2025-table-0024                faiss#30 bm25#14 faiss_hint#10 bm25_hint#11 graph#3
+        INCOME STATEMENTS
+   3. 0.0677  chunk_table     apple-2025-table-0025                    faiss#50 bm25#2 faiss_hint#17 bm25_hint#15 graph#2
+        CONSOLIDATED STATEMENTS OF CASH FLOWS
+   4. 0.0671  chunk_table     apple-2025-table-0030                    faiss#27 bm25#6 faiss_hint#6 bm25_hint#36 graph#7
+        Note 3 – Earnings Per Share
+   5. 0.0656  chunk_table     apple-2025-table-0017                    faiss#36 bm25#7 faiss_hint#19 bm25_hint#22 graph#5
+        CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+   6. 0.0620  chunk_text      apple-2025-text-0081                     faiss#11 bm25#5 faiss_hint#1 bm25_hint#2
+        Financial Statements and Supplementary Data
+   7. 0.0570  chunk_table     microsoft-2025-table-0029                bm25#1 faiss_hint#29 bm25_hint#13 graph#4
+        CASH FLOWS STATEMENTS
+   8. 0.0555  chunk_text      apple-2025-text-0082                     faiss#23 bm25#3 faiss_hint#13 bm25_hint#12
+        Financial Statements and Supplementary Data
+   9. 0.0550  chunk_table     microsoft-2025-table-0023                faiss#12 bm25#19 faiss_hint#4 bm25_hint#18
+        INCOME STATEMENTS
+  10. 0.0548  chunk_text      apple-2025-text-0092                     faiss#6 bm25#12 faiss_hint#3 bm25_hint#41
+        Financial Statements and Supplementary Data
+  11. 0.0545  chunk_table     microsoft-2025-table-0012                faiss#8 bm25#13 faiss_hint#5 bm25_hint#33
+        SUMMARY RESULTS OF OPERATIONS
+  12. 0.0536  chunk_table     microsoft-2025-table-0025                bm25#4 faiss_hint#43 bm25_hint#16 graph#6
+        COMPREHENSIVE INCOME STATEMENTS
+   Aligned for comparison: {'Net income': {'apple': {2025: '112,010 USD millions'}, 'microsoft': {2025: '101,832 USD millions'}}}

@@ -1,0 +1,109 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 4637.47it/s]
+[INFO] LLM provider: groq (openai/gpt-oss-120b)
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   4%|▎         | 7/199 [00:00<00:03, 55.60it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1328.47it/s]
+[INFO] Dimension: 384   Max tokens: 512
+
+==========================================================================================
+Q: What was Apple's revenue in fiscal 2025?
+==========================================================================================
+Apple Inc. reported revenue of $416.161 billion in fiscal 2025 [F1].
+------------------------------------------------------------------------------------------
+Decision: ACCEPT   verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+  [F1] Apple Inc. Revenue FY2025 = 416,161 USD millions - apple-2025-10k, cell T23:R2C0, chunk apple-2025-table-0014
+Checked : Apple Inc. reported revenue of $416.161 billion [✓] in fiscal 2025 [F1].
+Timing  : {'retrieval_rerank': 7571, 'reasoning_evidence': 316, 'generation': 1362, 'verification': 289}
+[INFO] groq HTTP 429; retrying in 10s
+
+==========================================================================================
+Q: What was Apple's revenue growth from 2024 to 2025?
+==========================================================================================
+Apple Inc.'s revenue increased by 6.43% from $391.035 billion in fiscal 2024 to $416.161 billion in fiscal 2025 [F1][F2][C1].
+------------------------------------------------------------------------------------------
+Decision: ACCEPT   verification: VERIFIED {'VERIFIED': 3, 'MISMATCH': 0, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+  [F1] Apple Inc. Revenue FY2024 = 391,035 USD millions - apple-2024-10k, cell T23:R2C0, chunk apple-2024-table-0014
+  [F2] Apple Inc. Revenue FY2025 = 416,161 USD millions - apple-2025-10k, cell T23:R2C0, chunk apple-2025-table-0014
+  [C1] apple Revenue FY2024 -> FY2025: % change: (416,161 - 391,035) / 391,035 x 100 = 6.43% (inputs F1, F2)
+Checked : Apple Inc.'s revenue increased by 6.43% [✓] from $391.035 billion [✓] in fiscal 2024 to $416.161 billion [✓] in fiscal 2025 [F1][F2][C1].
+Timing  : {'retrieval_rerank': 3235, 'reasoning_evidence': 424, 'generation': 11946, 'verification': 314}
+[INFO] groq HTTP 429; retrying in 1s
+
+==========================================================================================
+Q: Compare Apple and Microsoft net income in 2025
+==========================================================================================
+Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1], while Microsoft Corporation reported net income of $101.832 billion in fiscal 2025 [F2]; Apple’s net income was 10,178 USD millions higher, which is 9.99% higher than Microsoft’s [C1].
+
+⚠ Verification failed for: 10,178 (filings: 112,010 USD millions). Use the figures from the cited filing cells.
+------------------------------------------------------------------------------------------
+Decision: FLAG   verification: MISMATCH {'VERIFIED': 3, 'MISMATCH': 1, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+  [F1] Apple Inc. Net income FY2025 = 112,010 USD millions - apple-2025-10k, cell T23:R16C0, chunk apple-2025-table-0015
+  [F2] Microsoft Corporation Net income FY2025 = 101,832 USD millions - microsoft-2025-10k, cell T24:R16C0, chunk microsoft-2025-table-0024
+  [C1] Net income FY2025: apple vs microsoft: apple 2025 112,010 > microsoft 2025 101,832; gap = 112,010 - 101,832 = 10,178 (inputs F1, F2)
+Checked : Apple Inc. reported net income of $112.010 billion [✓] in fiscal 2025 [F1], while Microsoft Corporation reported net income of $101.832 billion [✓] in fiscal 2025 [F2]; Apple’s net income was 10,178 [✗ 112,010 USD millions] USD millions higher, which is 9.99% [✓] higher than Microsoft’s [C1].
+Timing  : {'retrieval_rerank': 2879, 'reasoning_evidence': 317, 'generation': 3477, 'verification': 452}
+[INFO] groq HTTP 429; retrying in 39s
+
+==========================================================================================
+Q: What was Amazon's gross margin percentage in 2025?
+==========================================================================================
+Amazon's gross margin percentage was 50.29% in fiscal 2025 [C2].
+------------------------------------------------------------------------------------------
+Decision: ACCEPT   verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+  [C2] amazon gross_margin_percent FY2025: 360,510 / 716,924 x 100 = 50.29% (inputs F1)
+Checked : Amazon's gross margin percentage was 50.29% [✓] in fiscal 2025 [C2].
+Timing  : {'retrieval_rerank': 3061, 'reasoning_evidence': 367, 'generation': 41740, 'verification': 262}
+[INFO] groq HTTP 429; retrying in 28s
+[INFO] groq HTTP 429; retrying in 1s
+
+==========================================================================================
+Q: Which companies did Microsoft acquire?
+==========================================================================================
+Microsoft acquired Nuance Communications, Inc. [E1][E5] and Activision Blizzard, Inc. [E2].
+------------------------------------------------------------------------------------------
+Decision: ACCEPT   verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+  [E1] graph_relation microsoft-2024-text-0046, microsoft-2024-text-0146 (- FY-) 
+  [E5] text microsoft-2024-text-0146 (microsoft FY2024) Financial Statements and Supplementary Data
+  [E2] graph_relation microsoft-2024-text-0046, microsoft-2024-text-0091 (- FY-) 
+Timing  : {'retrieval_rerank': 3372, 'reasoning_evidence': 301, 'generation': 30955, 'verification': 1}
+[INFO] groq HTTP 429; retrying in 20s
+[INFO] groq HTTP 429; retrying in 2s
+[INFO] groq HTTP 429; retrying in 2s
+
+==========================================================================================
+Q: What cybersecurity risks does Microsoft describe?
+==========================================================================================
+Microsoft describes cybersecurity risks as the threat of cyberattacks and security vulnerabilities that could reduce revenue, increase costs, generate liability claims, or damage its reputation and competitive position. It notes that the cybersecurity threat environment is increasingly challenging and that the company, its Board of Directors, and senior management continuously monitor these threats, mobilize engineering and development resources to resolve incidents, conduct post‑incident reviews, and invest in cybersecurity infrastructure and collaboration with peers, customers, regulators, and governments [E1][E3][E4].
+------------------------------------------------------------------------------------------
+Decision: ACCEPT   verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+  [E1] text microsoft-2024-text-0085 (microsoft FY2024) Cybersecurity
+  [E3] graph_risk microsoft-2025-text-0034, microsoft-2024-text-0048 (microsoft FY-) 
+  [E4] text microsoft-2024-text-0048 (microsoft FY2024) Risk Factors
+Timing  : {'retrieval_rerank': 3648, 'reasoning_evidence': 335, 'generation': 26221, 'verification': 1}
+[INFO] groq HTTP 429; retrying in 37s
+
+==========================================================================================
+Q: What was Tesla's revenue in 2025?
+==========================================================================================
+The verified evidence does not include Tesla's revenue for fiscal 2025, so it cannot be provided.
+------------------------------------------------------------------------------------------
+Decision: INSUFFICIENT   verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   model: openai/gpt-oss-120b
+Sources :
+Timing  : {'retrieval_rerank': 3003, 'reasoning_evidence': 296, 'generation': 38641, 'verification': 0}
+
+Summary:
+  ACCEPT       VERIFIED           What was Apple's revenue in fiscal 2025?
+  ACCEPT       VERIFIED           What was Apple's revenue growth from 2024 to 2025?
+  FLAG         MISMATCH           Compare Apple and Microsoft net income in 2025
+  ACCEPT       VERIFIED           What was Amazon's gross margin percentage in 2025?
+  ACCEPT       NO_NUMERIC_CLAIMS  Which companies did Microsoft acquire?
+  ACCEPT       NO_NUMERIC_CLAIMS  What cybersecurity risks does Microsoft describe?
+  INSUFFICIENT NO_NUMERIC_CLAIMS  What was Tesla's revenue in 2025?

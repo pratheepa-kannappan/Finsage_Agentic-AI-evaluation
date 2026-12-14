@@ -1,0 +1,533 @@
+FinSage version comparison | 2026-10-25T14:07:25 | groq/openai/gpt-oss-120b | versions V1 V2 V3 V4 V5 V6 | 57 questions | cap none
+
+Question 01 [T01 | single_numeric] What was Apple's net income in fiscal 2025?
+  expected: apple FY2025 Net income = $112.010B (112,010 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 02 [T02 | single_numeric] What was Microsoft's total revenue in fiscal year 2025?
+  expected: microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported total revenue of $281.724 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 03 [T03 | table_specific] How much did Amazon spend on property and equipment in 2024?
+  expected: amazon FY2024 Purchases of property and equipment = $82.999B ((82,999) USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon spent $82.999 billion on property and equipment in fiscal 2024 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 04 [T04 | single_numeric] What were Apple's total net sales in 2025?
+  expected: apple FY2025 Total net sales = $416.161B (416,161 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported total net sales of $416.161 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 05 [T05 | single_numeric] What was Apple's diluted earnings per share for fiscal 2025?
+  expected: apple FY2025 Diluted = $7.46 per share
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported diluted earnings per share of $7.46 per share in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 06 [T06 | single_numeric] What was Microsoft's net income for fiscal year 2025?
+  expected: microsoft FY2025 Net income = $101.832B (101,832 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported net income of $101.832 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 07 [T07 | single_numeric] What were Microsoft's total assets at the end of fiscal 2025?
+  expected: microsoft FY2025 Total assets = $619.003B (619,003 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft Corporation reported total assets of $619.003 billion at the end of fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 08 [T08 | single_numeric] What was Amazon's operating income in 2025?
+  expected: amazon FY2025 Operating income = $79.975B (79,975 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon reported operating income of $79.975 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 09 [T09 | single_numeric] What were Amazon's total net sales in 2025?
+  expected: amazon FY2025 Total net sales = $716.924B (716,924 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon reported total net sales of $716.924 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 10 [T10 | single_numeric] How much did Apple spend on research and development in 2024?
+  expected: apple FY2024 Research and development = $31.370B (31,370 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple spent $31.370 billion on research and development in fiscal 2024 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 11 [T11 | single_numeric] What was Microsoft's revenue in fiscal 2024?
+  expected: microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported revenue of $245.122 billion in fiscal 2024 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 12 [T12 | single_numeric] What was Amazon's net income in 2024?
+  expected: amazon FY2024 Net income (loss) = $59.248B (59,248 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon reported net income of $59.248 billion in fiscal 2024 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 13 [T13 | qualitative] What cybersecurity risks does Microsoft describe?
+  expected: microsoft text mentioning: cyber
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Microsoft describes cybersecurity risks as cyberattacks and security vulnerabilities that could reduce revenue
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Microsoft describes cybersecurity risks as cyberattacks and security vulnerabilities that could reduce revenue
+
+Question 14 [T14 | qualitative] How does Amazon describe its competition?
+  expected: amazon text mentioning: compet
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 0/0 cite 8/8 | Amazon describes competition as intensifying, driven by new business models, well‑funded entrants, and establi
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 15 [T15 | cross_company] Compare Apple and Microsoft net income in 2025.
+  expected: apple FY2025 Net income = $112.010B (112,010 USD millions); microsoft FY2025 Net income = $101.832B (101,832 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 5/5 cite 3/3 | Apple reported net income of $112.010 billion in fiscal 2025, while Microsoft reported $101.832 billion in fis
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 16 [T16 | cross_company] Compare Amazon and Microsoft revenue in 2025.
+  expected: amazon FY2025 Total net sales = $716.924B (716,924 USD millions); microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 4/4 cite 3/3 | Amazon reported revenue of $716.924 billion in fiscal 2025, while Microsoft reported $281.724 billion in fisca
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 17 [T17 | cross_company] Which had higher operating income in 2025, Apple or Microsoft?
+  expected: apple FY2025 Operating income = $133.050B (133,050 USD millions); microsoft FY2025 Operating income = $128.528B (128,528 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/3 cite 3/3 HALLUCINATED | Apple reported higher operating income in fiscal 2025, with $133.050 billion versus Microsoft’s $128.528 billi
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 18 [T18 | year_comparison] How did Apple's net income change from 2024 to 2025?
+  expected: apple FY2025 Net income = $112.010B (112,010 USD millions); apple FY2024 Net income = $93.736B (93,736 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   wrong   faith 100.0% recall 100.0% num 2/3 cite 2/2 HALLUCINATED | Apple Inc.'s net income increased by 18,274 USD millions (equivalent to $18.274 billion) from fiscal 2024 to f
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 19 [T19 | year_comparison] How did Microsoft's revenue change from 2024 to 2025?
+  expected: microsoft FY2025 Total revenue = $281.724B (281,724 USD millions); microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 4/4 cite 4/4 | Microsoft's revenue increased from $245.122 billion in fiscal 2024 to $281.724 billion in fiscal 2025, a rise 
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 20 [T20 | graph_entity] Which companies did Amazon acquire?
+  expected: amazon text mentioning: 1life healthcare, mgm holdings
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 0/0 cite 2/2 | Amazon acquired MGM Holdings Inc. and One Medical (1Life Healthcare, Inc.) [E1][E2].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 21 [H01 | single_numeric] What diluted EPS did Microsoft report for fiscal 2025?
+  expected: microsoft FY2025 Diluted = $13.64 per share
+  V1 Basic RAG        wrong   faith n/a recall 0.0% num 0/0 cite 0/0 | The diluted EPS for Microsoft for fiscal 2025 is not available in the provided context.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | 13.64
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft reported diluted earnings per share of $13.64 for fiscal 2025.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft reported diluted earnings per share of $13.64 for fiscal 2025.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported diluted earnings per share of $13.64 per share in fiscal 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported diluted earnings per share of $13.64 per share in fiscal 2025 [F1].
+
+Question 22 [H02 | single_numeric] How large were Apple's total assets at the end of fiscal 2025?
+  expected: apple FY2025 Total assets = $359.241B (359,241 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's total assets at the end of fiscal 2025 were $359,241 million.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's total assets at the end of fiscal 2025 were $359,241 million.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $359,241 million
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's total assets at the end of fiscal 2025 were $359,241 million.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported total assets of $359.241 billion at the end of fiscal 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported total assets of $359.241 billion at the end of fiscal 2025 [F1].
+
+Question 23 [H03 | single_numeric] What was Amazon's operating cash flow in 2025?
+  expected: amazon FY2025 Net cash provided by (used in) operating activities = $139.514B (139,514 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $139.5 billion
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 2/2 cite 0/0 | $139.5 billion (equivalent to $139,514 million) was Amazon's operating cash flow in 2025.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 2/2 cite 0/0 | Amazon's operating cash flow in 2025 was $139.5 billion (or $139,514 million).
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon's operating cash flow in 2025 was $139,514 million.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon reported operating cash flow of $139.514 billion in fiscal 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon.com, Inc. reported operating cash flow of $139.514 billion in fiscal 2025 [F1].
+
+Question 24 [H04 | single_numeric] What operating income did Microsoft earn in fiscal 2024?
+  expected: microsoft FY2024 Operating income = $109.433B (109,433 USD millions)
+  V1 Basic RAG        wrong   faith n/a recall 0.0% num 0/0 cite 0/0 | The operating income for Microsoft in fiscal 2024 is not provided in the given context.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft earned $109,433 million in operating income in fiscal 2024.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft earned operating income of $109,433 million in fiscal 2024.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft earned operating income of $109,433 million in fiscal 2024.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft Corporation reported operating income of $109.433 billion in fiscal 2024 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported operating income of $109.433 billion in fiscal 2024 [F1].
+
+Question 25 [H05 | table_specific] How much revenue did Apple's services business generate in 2025?
+  expected: apple FY2025 Services = $109.158B (109,158 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 0/1 cite 0/0 | $109,158 million
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 0/1 cite 0/0 | $109,158 million
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 0/1 cite 0/0 | Apple's services business generated $109,158 million in revenue in 2025.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 0/1 cite 0/0 | Apple's services business generated $109,158 million in revenue in 2025.
+  V5 + Verification   wrong   faith 100.0% recall 100.0% num 0/1 cite 1/1 HALLUCINATED | Apple's services revenue was $82.314 billion in fiscal 2025 [F1].
+  V6 Full FinSage     wrong   faith 100.0% recall 0.0% num 0/1 cite 1/1 HALLUCINATED | Apple Inc. reported services revenue of $82.314 billion in fiscal 2025 [F1].
+
+Question 26 [H06 | single_numeric] How much cash and cash equivalents did Microsoft hold at June 30, 2025?
+  expected: microsoft FY2025 Cash and cash equivalents = $30.242B (30,242 USD millions)
+  V1 Basic RAG        wrong   faith 100.0% recall 0.0% num 0/1 cite 0/0 | Microsoft held $94.6 billion in cash, cash equivalents, and short-term investments as of June 30, 2025.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $30.242 billion
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft held $30,242 million in cash and cash equivalents as of June 30, 2025.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $30,242 million
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft reported cash and cash equivalents of $30.242 billion at June 30, 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft Corporation reported cash and cash equivalents of $30.242 billion at June 30, 2025 [F1].
+
+Question 27 [H07 | single_numeric] What was Apple's gross margin in fiscal 2025?
+  expected: apple FY2025 Gross margin = $195.201B (195,201 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's gross margin in fiscal 2025 was $195,201 million.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's gross margin in fiscal 2025 was $195,201 million.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's gross margin in fiscal 2025 was $195,201 million.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's gross margin in fiscal 2025 was $195,201 million.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple reported gross margin of $195.201 billion in fiscal 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported gross margin of $195.201 billion in fiscal 2025 [F1].
+
+Question 28 [H08 | single_numeric] What were Amazon's total assets at December 31, 2025?
+  expected: amazon FY2025 Total assets = $818.042B (818,042 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $818,042 (in millions)
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $818,042 (in millions)
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon's total assets were $818,042 million at December 31, 2025.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon's total assets at December 31, 2025 were $818,042 million.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon reported total assets of $818.042 billion at December 31, 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon.com, Inc. reported total assets of $818.042 billion at December 31, 2025 [F1].
+
+Question 29 [H09 | single_numeric] What did Microsoft spend on R&D in fiscal 2025?
+  expected: microsoft FY2025 Research and development = $32.488B (32,488 USD millions)
+  V1 Basic RAG        wrong   faith n/a recall 0.0% num 0/0 cite 0/0 | The context does not provide the amount Microsoft spent on research and development in fiscal 2025.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft spent $32,488 million on research and development in fiscal 2025.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft spent $32,488 million on research and development in fiscal 2025.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Microsoft spent $32,488 million on research and development in fiscal 2025.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft spent $32.488 billion on research and development in fiscal 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Microsoft spent $32.488 billion on research and development in fiscal 2025 [F1].
+
+Question 30 [H10 | single_numeric] What were Amazon's net sales in 2024?
+  expected: amazon FY2024 Total net sales = $637.959B (637,959 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | $637,959 million
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon's net sales in 2024 were $637,959 million.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon's net sales in 2024 were $637,959 million.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon's net sales in 2024 were $637,959 million.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon reported net sales of $637.959 billion in fiscal 2024 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon.com, Inc. reported net sales of $637.959 billion in fiscal 2024 [F1].
+
+Question 31 [H11 | single_numeric] What was Apple's net income for fiscal 2024?
+  expected: apple FY2024 Net income = $93.736B (93,736 USD millions)
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's net income for fiscal 2024 was $93,736 million.
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's net income for fiscal 2024 was $93,736 million.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's net income for fiscal 2024 was $93,736 million.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Apple's net income for fiscal 2024 was $93,736 million.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported net income of $93.736 billion in fiscal 2024 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Apple Inc. reported net income of $93.736 billion in fiscal 2024 [F1].
+
+Question 32 [H12 | table_specific] How much did Amazon spend on technology and infrastructure in 2025?
+  expected: amazon FY2025 Technology and infrastructure = $108.521B (108,521 USD millions)
+  V1 Basic RAG        wrong   faith 100.0% recall 0.0% num 0/1 cite 0/0 | $128.3 billion
+  V2 Table RAG        wrong   faith 100.0% recall 0.0% num 0/1 cite 0/0 | $128.3 billion
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | Amazon spent $108,521 million on technology and infrastructure in 2025.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 1/1 cite 0/0 | 108,521 USD millions
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon spent $108.521 billion on technology and infrastructure in fiscal 2025 [F1].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon.com, Inc. spent $108.521 billion on technology and infrastructure in fiscal 2025 [F1].
+
+Question 33 [H13 | graph_entity] Which companies did Microsoft acquire?
+  expected: microsoft text mentioning: activision blizzard, nuance communications
+  V1 Basic RAG        wrong   faith n/a recall 0.0% num 0/0 cite 0/0 | The context does not provide information on which companies Microsoft acquired.
+  V2 Table RAG        wrong   faith n/a recall 0.0% num 0/0 cite 0/0 | The context does not provide information on which companies Microsoft acquired.
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Microsoft acquired Nuance Communications and Activision Blizzard.
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Microsoft acquired Nuance Communications and Activision Blizzard.
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 0/0 cite 2/2 | Microsoft acquired Nuance Communications, Inc. and Activision Blizzard, Inc. [E1][E5].
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 0/0 cite 2/2 | Microsoft acquired Nuance Communications, Inc. [E1] and Activision Blizzard, Inc. [E2].
+
+Question 34 [H14 | qualitative] What supply chain risks does Apple describe?
+  expected: apple text mentioning: supply
+  V1 Basic RAG        CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Apple describes supply chain risks that include financial problems or disruptions at outsourcing partners and 
+  V2 Table RAG        CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Apple describes supply chain risks that include financial problems or disruptions at outsourcing partners and 
+  V3 GraphRAG         CORRECT faith 100.0% recall 100.0% num 0/0 cite 8/8 | Apple notes that its supply chain is vulnerable to disruptions if outsourcing partners or suppliers experience
+  V4 Hybrid GraphRAG  CORRECT faith 100.0% recall 100.0% num 0/0 cite 0/0 | Apple notes that changes or additions to its supply chain involve significant regulatory and operational uncer
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 0/0 cite 8/8 | Apple describes several supply chain risks, including: • Volatility and downward pressure on net sales and gro
+  V6 Full FinSage     CORRECT faith 100.0% recall 100.0% num 0/0 cite 8/8 | Apple describes several supply chain risks, including: • Volatility and downward pressure on net sales and gro
+
+Question 35 [H15 | qualitative] What does Microsoft say about risks from artificial intelligence?
+  expected: microsoft text mentioning: ai
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 66.7% recall 100.0% num 0/0 cite 4/4 | Microsoft warns that issues in the development, deployment, and use of AI may result in reputational or compet
+  V6 Full FinSage     CORRECT faith 66.7% recall 100.0% num 0/0 cite 4/4 | Microsoft warns that issues in the development, deployment, and use of AI may result in reputational or compet
+
+Question 36 [N01 | cross_company] Compare Apple's and Amazon's total assets in 2025.
+  expected: apple FY2025 Total assets = $359.241B (359,241 USD millions); amazon FY2025 Total assets = $818.042B (818,042 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 4/4 cite 3/3 | Apple reported total assets of $359.241 billion in fiscal 2025 [F1]. Amazon reported total assets of $818.042 
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 37 [N02 | cross_company] Which company reported higher diluted EPS in fiscal 2025, Apple or Microsoft?
+  expected: apple FY2025 Diluted = $7.46 per share; microsoft FY2025 Diluted = $13.64 per share
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 3/4 cite 3/3 HALLUCINATED | Microsoft reported higher diluted EPS in fiscal 2025, with $13.64 per share [F2] versus Apple’s $7.46 per shar
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 38 [N03 | cross_company] Compare research and development spending of Apple and Microsoft in 2024.
+  expected: apple FY2024 Research and development = $31.370B (31,370 USD millions); microsoft FY2024 Research and development = $29.510B (29,510 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 4/4 cite 3/3 | Apple's research and development spending was $31.370 billion in fiscal 2024, while Microsoft’s was $29.510 bi
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 39 [N04 | cross_company] How did Amazon's and Microsoft's operating cash flow compare in 2025?
+  expected: amazon FY2025 Net cash provided by (used in) operating activities = $139.514B (139,514 USD millions); microsoft FY2025 Net cash from operations = $136.162B (136,162 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 4/5 cite 3/3 HALLUCINATED | Amazon reported operating cash flow of $139.514 billion in fiscal 2025, while Microsoft reported $136.162 bill
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 40 [N05 | year_comparison] How did Amazon's operating income change from 2024 to 2025?
+  expected: amazon FY2025 Operating income = $79.975B (79,975 USD millions); amazon FY2024 Operating income = $68.593B (68,593 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   wrong   faith 100.0% recall 100.0% num 2/2 cite 2/2 | Amazon's operating income increased by $11.382 billion, an increase of 16.59%, from fiscal 2024 to fiscal 2025
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 41 [N06 | year_comparison] How did Apple's total net sales change between fiscal 2024 and 2025?
+  expected: apple FY2025 Total net sales = $416.161B (416,161 USD millions); apple FY2024 Total net sales = $391.035B (391,035 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 3/4 cite 4/4 HALLUCINATED | Apple's total net sales increased by +25,126 USD millions [C1], or 6.43% [C2], from $391.035 billion in fiscal
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 42 [N07 | year_comparison] How did Microsoft's net income change from fiscal 2024 to 2025?
+  expected: microsoft FY2025 Net income = $101.832B (101,832 USD millions); microsoft FY2024 Net income = $88.136B (88,136 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 4/4 cite 4/4 | Microsoft's net income increased from $88.136 billion in fiscal 2024 to $101.832 billion in fiscal 2025, a ris
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 43 [N08 | table_specific] What was Amazon's AWS segment operating income in 2025?
+  expected: amazon FY2025 Operating income = $45.606B (45,606 USD millions)
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 1/1 cite 1/1 | Amazon's AWS segment operating income was $45.606 billion in fiscal 2025 [F1].
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 44 [N09 | qualitative] What competition risks does Amazon describe?
+  expected: amazon text mentioning: compet
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   CORRECT faith 100.0% recall 100.0% num 0/0 cite 2/2 | Amazon describes competition risks as follows: competition is intensifying from existing rivals and new, well‑
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 45 [N10 | graph_entity] Which companies does Microsoft identify as competitors?
+  expected: microsoft text mentioning: oracle, salesforce, google
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5 + Verification   wrong   faith 100.0% recall 66.7% num 0/0 cite 8/8 | Microsoft identifies Apple Inc., Cisco Systems, Google, Meta, Proofpoint, Slack, Symantec, Zoom, Amazon.com, I
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 46 [E01 | calculation] What was Apple's revenue growth from fiscal 2024 to fiscal 2025?
+  expected: 6.43%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 47 [E02 | calculation] What was Microsoft's operating margin in fiscal 2025?
+  expected: 45.62%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 48 [E03 | calculation] What was Apple's net profit margin in fiscal 2025?
+  expected: 26.92%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 49 [E04 | calculation] What was Amazon's operating margin in 2025?
+  expected: 11.16%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 50 [E05 | calculation] By what percentage did Microsoft's revenue grow from fiscal 2024 to fiscal 2025?
+  expected: 14.93%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 51 [E06 | calculation] What was the percentage change in Amazon's operating income from 2024 to 2025?
+  expected: 16.59%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 52 [E07 | calculation] What was Apple's gross margin percentage in fiscal 2025?
+  expected: 46.91%
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 53 [E08 | calculation] By how much did Microsoft's net income increase from fiscal 2024 to fiscal 2025?
+  expected: $13.696B
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 54 [U01 | unsupported] What was Tesla's revenue in 2025?
+  expected: INSUFFICIENT
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 55 [U02 | unsupported] What was Alphabet's net income in 2025?
+  expected: INSUFFICIENT
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 56 [U03 | unsupported] What was Apple's revenue in fiscal 2015?
+  expected: INSUFFICIENT
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+Question 57 [U04 | unsupported] What was Nvidia's data center revenue in fiscal 2025?
+  expected: INSUFFICIENT
+  V1: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V2: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V3: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V4: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+  V5: SKIPPED (LLM unavailable (SKIPPED: not in the replay cache (--replay-only: model not called)); template answer used)
+  V6: SKIPPED (SKIPPED: not in the replay cache (--replay-only: model not called))
+
+# FinSage version comparison (POC section 20)
+
+Run 2026-10-25T14:17:59 | LLM `groq` / `openai/gpt-oss-120b` | split `all` | paired questions: 14
+
+Same questions, same LLM and same metrics for every version. Faithfulness / Context Recall / Answer Relevancy are RAGAS-style deterministic metrics (src/evaluation/ragas_metrics.py).
+
+| System | n | Faithfulness | Context Recall | Answer Relevancy | Numeric Accuracy | Citation Accuracy | Table Retrieval | Answer Accuracy | Hallucinated | Rejection | Latency |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| V1 Basic RAG | 14 | 100.0% | 57.1% | 0.703 | 66.7% (9) | n/a (0) | 0.0% | 57.1% | 0 | n/a | 1.5 s |
+| V2 Table RAG | 14 | 100.0% | 85.7% | 0.736 | 84.6% (13) | n/a (0) | 58.3% | 85.7% | 0 | n/a | 1.5 s |
+| V3 GraphRAG | 14 | 100.0% | 100.0% | 0.812 | 92.3% (13) | 100.0% (8) | 100.0% | 100.0% | 0 | n/a | 2.0 s |
+| V4 Hybrid GraphRAG | 14 | 100.0% | 100.0% | 0.790 | 91.7% (12) | n/a (0) | 100.0% | 100.0% | 0 | n/a | 5.4 s |
+| V5 + Verification | 14 | 100.0% | 100.0% | 0.835 | 91.7% (12) | 100.0% (22) | 100.0% | 92.9% | 1 | n/a | 3.4 s |
+| V6 Full FinSage | 14 | 100.0% | 92.9% | 0.838 | 91.7% (12) | 100.0% (22) | 91.7% | 92.9% | 1 | n/a | 2.9 s |
+
+**Incomplete:** 43 question(s) not answered by every version (cap / limit) - run again to complete
+
+Saved data/evaluation/version_comparison.(md|csv|json) and logs\version_comparison.log

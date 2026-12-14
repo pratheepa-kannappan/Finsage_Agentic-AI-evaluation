@@ -1,0 +1,120 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+==============================================================================
+FinSage - HYBRID GRAPH RETRIEVER (FAISS + BM25 + Neo4j)
+==============================================================================
+[INFO] Graph retriever connected (Neo4j)
+
+======================================================================================
+ABLATION - TUNING SET  (n = 14: 12 numeric + 2 qualitative)
+======================================================================================
+A. Retrieval evaluation - all 14 questions (answer-bearing chunk rank)
+Configuration             Hit@1  Hit@5  Hit@10  MRR@10  Recall@20  MRR num  MRR qual
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 27/199 [00:00<00:00, 261.41it/s]Loading weights:  74%|███████▍  | 148/199 [00:00<00:00, 810.03it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 962.63it/s]
+[INFO] Dimension: 384   Max tokens: 512
+FAISS                       71%    93%     93%   0.810        93%    0.778     1.000
+BM25                        57%    79%     79%   0.643        93%    0.639     0.667
+Neo4j                       93%    93%     93%   0.929        93%    1.000     0.500
+FAISS + BM25                93%    93%     93%   0.929        93%    0.917     1.000
+FAISS + BM25 (+QP)          93%    93%    100%   0.936       100%    0.925     1.000
+FAISS + BM25 + Neo4j       100%   100%    100%   1.000       100%    1.000     1.000
+
+   MRR num = 12 numeric questions, MRR qual = 2 qualitative questions
+
+   95% confidence intervals (n = 14; small sample, read as indicative):
+   Configuration               Hit@1 (Wilson)    MRR@10 (bootstrap)
+   FAISS                         45% - 88%          0.619 - 0.964
+   BM25                          33% - 79%          0.429 - 0.857
+   Neo4j                         69% - 99%          0.786 - 1.000
+   FAISS + BM25                  69% - 99%          0.786 - 1.000
+   FAISS + BM25 (+QP)            69% - 99%          0.807 - 1.000
+   FAISS + BM25 + Neo4j          78% - 100%         1.000 - 1.000
+
+   Paired comparison: FAISS + BM25 + Neo4j vs each configuration (per question, 14 questions)
+   vs FAISS                  better  4   same 10   worse  0
+   vs BM25                   better  6   same  8   worse  0
+   vs Neo4j                  better  1   same 13   worse  0
+   vs FAISS + BM25           better  1   same 13   worse  0
+   vs FAISS + BM25 (+QP)     better  1   same 13   worse  0
+
+B. Graph numeric-fact evaluation - 12 numeric questions only (2 qualitative questions not scored by this metric)
+   fact returned (coverage) : 12/12
+   top fact correct         : 12/12  (accuracy 100%, 95% CI 76%-100%)
+   wrong figure             : 0/12
+   no fact                  : 0/12
+   precision (correct / returned): 12/12
+
+Rank of the first answer-bearing chunk (- = not in top 20; N = numeric, Q = qualitative):
+  Question                                                          FAISS   BM25  Graph    F+B F+B+QP   Full
+  N What was Apple's net income in fiscal 2025?                         2      1      1      1      1      1
+  N What was Microsoft's total revenue in fiscal year 2025?             1      1      1      1      1      1
+  N How much did Amazon spend on property and equipment in 2024?        -      -      1      -     10      1
+  N What were Apple's total net sales in 2025?                          1      1      1      1      1      1
+  N What was Apple's diluted earnings per share for fiscal 2025?        1      1      1      1      1      1
+  N What was Microsoft's net income for fiscal year 2025?               3      1      1      1      1      1
+  N What were Microsoft's total assets at the end of fiscal 2025        1      3      1      1      1      1
+  N What was Amazon's operating income in 2025?                         1      1      1      1      1      1
+  N What were Amazon's total net sales in 2025?                         1     18      1      1      1      1
+  N How much did Apple spend on research and development in 2024        1     13      1      1      1      1
+  N What was Microsoft's revenue in fiscal 2024?                        1      3      1      1      1      1
+  N What was Amazon's net income in 2024?                               2      1      1      1      1      1
+  Q What cybersecurity risks does Microsoft describe?                   1      1      1      1      1      1
+  Q How does Amazon describe its competition?                           1      3      -      1      1      1
+
+======================================================================================
+ABLATION - HELDOUT SET  (n = 15: 12 numeric + 3 qualitative)
+======================================================================================
+A. Retrieval evaluation - all 15 questions (answer-bearing chunk rank)
+Configuration             Hit@1  Hit@5  Hit@10  MRR@10  Recall@20  MRR num  MRR qual
+FAISS                       40%    87%    100%   0.595       100%    0.568     0.704
+BM25                        40%    73%     80%   0.524        87%    0.572     0.333
+Neo4j                      100%   100%    100%   1.000       100%    1.000     1.000
+FAISS + BM25                47%    87%     87%   0.639       100%    0.688     0.444
+FAISS + BM25 (+QP)          60%    93%    100%   0.746       100%    0.799     0.533
+FAISS + BM25 + Neo4j        87%   100%    100%   0.906       100%    0.938     0.778
+
+   MRR num = 12 numeric questions, MRR qual = 3 qualitative questions
+
+   95% confidence intervals (n = 15; small sample, read as indicative):
+   Configuration               Hit@1 (Wilson)    MRR@10 (bootstrap)
+   FAISS                         20% - 64%          0.408 - 0.774
+   BM25                          20% - 64%          0.322 - 0.733
+   Neo4j                         80% - 100%         1.000 - 1.000
+   FAISS + BM25                  25% - 70%          0.450 - 0.822
+   FAISS + BM25 (+QP)            36% - 80%          0.580 - 0.900
+   FAISS + BM25 + Neo4j          62% - 96%          0.761 - 1.000
+
+   Paired comparison: FAISS + BM25 + Neo4j vs each configuration (per question, 15 questions)
+   vs FAISS                  better  9   same  6   worse  0
+   vs BM25                   better  8   same  6   worse  1
+   vs Neo4j                  better  0   same 13   worse  2
+   vs FAISS + BM25           better  7   same  8   worse  0
+   vs FAISS + BM25 (+QP)     better  5   same 10   worse  0
+
+B. Graph numeric-fact evaluation - 12 numeric questions only (3 qualitative questions not scored by this metric)
+   fact returned (coverage) : 12/12
+   top fact correct         : 11/12  (accuracy 92%, 95% CI 65%-99%)
+   wrong figure             : 1/12
+   no fact                  : 0/12
+   precision (correct / returned): 11/12
+
+Rank of the first answer-bearing chunk (- = not in top 20; N = numeric, Q = qualitative):
+  Question                                                          FAISS   BM25  Graph    F+B F+B+QP   Full
+  N What diluted EPS did Microsoft report for fiscal 2025?              1      1      1      1      1      1
+  N How large were Apple's total assets at the end of fiscal 202        4      3      1      1      1      1
+  N What was Amazon's operating cash flow in 2025?                      2      1      1      1      1      1
+  N What operating income did Microsoft earn in fiscal 2024?            2      1      1      1      1      1
+  N How much revenue did Apple's services business generate in 2        2      6      1      2      1      1
+  N How much cash and cash equivalents did Microsoft hold at Jun        4      3      1      2      2      1
+  N What was Apple's gross margin in fiscal 2025?                       1      1      1      1      1      1
+  N What were Amazon's total assets at December 31, 2025?               1      5      1      2      2      1
+  N What did Microsoft spend on R&D in fiscal 2025?                     5      -      1     17      3      1
+  N What were Amazon's net sales in 2024?                               1      3      1      2      1      1
+  N What was Apple's net income for fiscal 2024?                        2      1      1      1      1      1
+  N How much did Amazon spend on technology and infrastructure i        9      2      1      4      4      4
+  Q Which companies did Microsoft acquire?                              9     15      1     15     10      3
+  Q What supply chain risks does Apple describe?                        1      1      1      1      1      1
+  Q What does Microsoft say about risks from artificial intellig        1      -      1      3      2      1
+
+[SUCCESS] Results saved: C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\evaluation\retrieval_ablation.json

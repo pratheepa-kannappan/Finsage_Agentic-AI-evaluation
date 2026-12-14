@@ -1,0 +1,262 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO] Graph retriever connected (Neo4j)
+[INFO] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2 (cpu)
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 24420.65it/s]
+FinSage end-to-end evaluation | 2026-10-04T20:06:38 | provider groq | model openai/gpt-oss-120b | 57 questions | split all
+Cache: data\evaluation\end_to_end_cache\groq__openai_gpt-oss-120b.jsonl (0 cached)
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5770.53it/s]
+[INFO] Dimension: 384   Max tokens: 512
+
+Question 01  [T01 | tuning | single_numeric]
+Q           : What was Apple's net income in fiscal 2025?
+Expected    : apple FY2025 Net income = $112.010B (112,010 USD millions)
+Generated   : $112.010 billion
+Answer text : Apple Inc. reported net income of $112.010 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 9.8 s
+[INFO] groq HTTP 429; retrying in 15s
+
+Question 02  [T02 | tuning | single_numeric]
+Q           : What was Microsoft's total revenue in fiscal year 2025?
+Expected    : microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)
+Generated   : $281.724 billion
+Answer text : Microsoft reported total revenue of $281.724 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 20.1 s
+[INFO] groq HTTP 429; retrying in 34s
+
+Question 03  [T03 | tuning | table_specific]
+Q           : How much did Amazon spend on property and equipment in 2024?
+Expected    : amazon FY2024 Purchases of property and equipment = $82.999B ((82,999) USD millions)
+Generated   : $82.999 billion
+Answer text : Amazon spent $82.999 billion on property and equipment in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: MISMATCH {'VERIFIED': 0, 'MISMATCH': 1, 'UNVERIFIED': 0}   Decision: FLAG
+Citations   : F1  (correct)   evidence recall: True
+Verifier    : false alarm on ['$82.999 billion'] (number equals the gold value)
+Latency     : 39.5 s
+[INFO] groq HTTP 429; retrying in 39s
+
+Question 04  [T04 | tuning | single_numeric]
+Q           : What were Apple's total net sales in 2025?
+Expected    : apple FY2025 Total net sales = $416.161B (416,161 USD millions)
+Generated   : $416.161 billion
+Answer text : Apple Inc. reported total net sales of $416.161 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 44.7 s
+[INFO] groq HTTP 429; retrying in 38s
+
+Question 05  [T05 | tuning | single_numeric]
+Q           : What was Apple's diluted earnings per share for fiscal 2025?
+Expected    : apple FY2025 Diluted = $7.46 per share
+Generated   : $7.46 per share
+Answer text : Apple Inc. reported diluted earnings per share of $7.46 per share in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 43.8 s
+[INFO] groq HTTP 429; retrying in 32s
+
+Question 06  [T06 | tuning | single_numeric]
+Q           : What was Microsoft's net income for fiscal year 2025?
+Expected    : microsoft FY2025 Net income = $101.832B (101,832 USD millions)
+Generated   : $101.832 billion
+Answer text : Microsoft reported net income of $101.832 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 37.5 s
+[INFO] groq HTTP 429; retrying in 18s
+
+Question 07  [T07 | tuning | single_numeric]
+Q           : What were Microsoft's total assets at the end of fiscal 2025?
+Expected    : microsoft FY2025 Total assets = $619.003B (619,003 USD millions)
+Generated   : $619.003 billion
+Answer text : Microsoft Corporation reported total assets of $619.003 billion at the end of fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 23.7 s
+[INFO] groq HTTP 429; retrying in 35s
+
+Question 08  [T08 | tuning | single_numeric]
+Q           : What was Amazon's operating income in 2025?
+Expected    : amazon FY2025 Operating income = $79.975B (79,975 USD millions)
+Generated   : $79.975 billion
+Answer text : Amazon reported operating income of $79.975 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 40.9 s
+[INFO] groq HTTP 429; retrying in 38s
+[INFO] groq HTTP 429; retrying in 1s
+
+Question 09  [T09 | tuning | single_numeric]
+Q           : What were Amazon's total net sales in 2025?
+Expected    : amazon FY2025 Total net sales = $716.924B (716,924 USD millions)
+Generated   : $716.924 billion
+Answer text : Amazon reported total net sales of $716.924 billion in fiscal 2025 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 44.6 s
+[INFO] groq HTTP 429; retrying in 37s
+
+Question 10  [T10 | tuning | single_numeric]
+Q           : How much did Apple spend on research and development in 2024?
+Expected    : apple FY2024 Research and development = $31.370B (31,370 USD millions)
+Generated   : $31.370 billion
+Answer text : Apple spent $31.370 billion on research and development in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 43.4 s
+[INFO] groq HTTP 429; retrying in 33s
+
+Question 11  [T11 | tuning | single_numeric]
+Q           : What was Microsoft's revenue in fiscal 2024?
+Expected    : microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)
+Generated   : $245.122 billion
+Answer text : Microsoft reported revenue of $245.122 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 38.2 s
+[INFO] groq HTTP 429; retrying in 25s
+
+Question 12  [T12 | tuning | single_numeric]
+Q           : What was Amazon's net income in 2024?
+Expected    : amazon FY2024 Net income (loss) = $59.248B (59,248 USD millions)
+Generated   : $59.248 billion
+Answer text : Amazon reported net income of $59.248 billion in fiscal 2024 [F1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 1, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F1  (correct)   evidence recall: True
+Latency     : 30.7 s
+[INFO] groq HTTP 429; retrying in 22s
+
+Question 13  [T13 | tuning | qualitative]
+Q           : What cybersecurity risks does Microsoft describe?
+Expected    : microsoft text mentioning: cyber
+Generated   : cyber
+Answer text : Microsoft describes cybersecurity risks as cyberattacks and security vulnerabilities that could reduce revenue, increase costs, generate liability claims, or damage its reputation and competitive position. The company notes that the cybersecurity threat environment is increasingly challenging and th...
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E3, E4  (correct)   evidence recall: True
+Latency     : 28.4 s
+[INFO] groq HTTP 429; retrying in 14s
+
+Question 14  [T14 | tuning | qualitative]
+Q           : How does Amazon describe its competition?
+Expected    : amazon text mentioning: compet
+Generated   : compet
+Answer text : Amazon describes competition as intensifying, driven by new business models, well‑funded entrants, and established companies expanding into its markets; competitors may secure better vendor terms, adopt aggressive pricing, and devote more resources to technology, infrastructure, fulfillment and mark...
+Answer      : CORRECT
+Verification: NO_NUMERIC_CLAIMS {'VERIFIED': 0, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : E1, E2, E3, E4, E5, E6  (correct)   evidence recall: True
+Latency     : 20.4 s
+[INFO] groq HTTP 429; retrying in 42s
+
+Question 15  [T15 | tuning | cross_company]
+Q           : Compare Apple and Microsoft net income in 2025.
+Expected    : apple FY2025 Net income = $112.010B (112,010 USD millions); microsoft FY2025 Net income = $101.832B (101,832 USD millions)
+Generated   : $112.010 billion, $101.832 billion
+Answer text : Apple reported net income of $112.010 billion in fiscal 2025, while Microsoft reported $101.832 billion in fiscal 2025 [F1][F2]. Apple’s net income was 10,178 USD millions ($10.178 billion) higher, which is 9.99% higher than Microsoft’s [C1].
+Answer      : CORRECT
+Verification: MISMATCH {'VERIFIED': 3, 'MISMATCH': 2, 'UNVERIFIED': 0}   Decision: FLAG
+Citations   : F1, F2, C1  (correct)   evidence recall: True
+HALLUCINATED: ['10,178', '$10.178 billion']
+Latency     : 49.5 s
+[INFO] groq HTTP 429; retrying in 36s
+
+Question 16  [T16 | tuning | cross_company]
+Q           : Compare Amazon and Microsoft revenue in 2025.
+Expected    : amazon FY2025 Total net sales = $716.924B (716,924 USD millions); microsoft FY2025 Total revenue = $281.724B (281,724 USD millions)
+Generated   : $716.924 billion, $281.724 billion
+Answer text : Amazon reported revenue of $716.924 billion in fiscal 2025, while Microsoft reported $281.724 billion in fiscal 2025 [F2][F1]. Amazon's revenue was 435,200 USD millions higher than Microsoft's, which is 154.48% higher [C1].
+Answer      : CORRECT
+Verification: VERIFIED {'VERIFIED': 4, 'MISMATCH': 0, 'UNVERIFIED': 0}   Decision: ACCEPT
+Citations   : F2, F1, C1  (correct)   evidence recall: True
+Latency     : 42.3 s
+[INFO] groq HTTP 429; retrying in 2189s
+[INFO] groq HTTP 429; retrying in 2241s
+[INFO] groq HTTP 429; retrying in 2181s
+
+Question 17  [T17 | tuning | cross_company]
+Q           : Which had higher operating income in 2025, Apple or Microsoft?
+Expected    : apple FY2025 Operating income = $133.050B (133,050 USD millions); microsoft FY2025 Operating income = $128.528B (128,528 USD millions)
+Status      : LLM_ERROR - LLM unavailable (groq API error 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kt0c3tjke5nrrjzwsz6ayfp9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198151, Requested 6497. Please try again in 33m27.936s. Need more tokens? Upgrade to Dev Tier today at https:/); template answer used
+[INFO] groq HTTP 429; retrying in 2154s
+[INFO] groq HTTP 429; retrying in 2094s
+[INFO] groq HTTP 429; retrying in 1922s
+
+Question 18  [T18 | tuning | year_comparison]
+Q           : How did Apple's net income change from 2024 to 2025?
+Expected    : apple FY2025 Net income = $112.010B (112,010 USD millions); apple FY2024 Net income = $93.736B (93,736 USD millions)
+Status      : LLM_ERROR - LLM unavailable (groq API error 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kt0c3tjke5nrrjzwsz6ayfp9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197721, Requested 6144. Please try again in 27m49.679999999s. Need more tokens? Upgrade to Dev Tier today at h); template answer used
+[INFO] groq HTTP 429; retrying in 1490s
+[INFO] groq HTTP 429; retrying in 1427s
+[INFO] groq HTTP 429; retrying in 1374s
+
+Question 19  [T19 | tuning | year_comparison]
+Q           : How did Microsoft's revenue change from 2024 to 2025?
+Expected    : microsoft FY2025 Total revenue = $281.724B (281,724 USD millions); microsoft FY2024 Total revenue = $245.122B (245,122 USD millions)
+Status      : LLM_ERROR - LLM unavailable (groq API error 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kt0c3tjke5nrrjzwsz6ayfp9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197291, Requested 5749. Please try again in 21m53.28s. Need more tokens? Upgrade to Dev Tier today at https://); template answer used
+
+[STOP] 3 LLM errors in a row (LLM unavailable (groq API error 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kt0c3tjke5nrrjzwsz6ayfp9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197291, Requested 5749. Please try again in 21m53.28s. Need more tokens? Upgrade to Dev Tier today at https://); template answer used). Probably a rate/daily limit: run the same command later - finished questions are cached.
+
+========================================================================
+FinSage End-to-End Evaluation
+========================================================================
+Provider / model       : groq / openai/gpt-oss-120b
+Total questions        : 57  (scored 16, LLM errors 41, pipeline errors 0)
+Correct answers        : 16
+Answer accuracy        : 100.00%  (16/16, 95% CI 81-100%)
+Numeric accuracy       : 100.00%  (14/14, 95% CI 78-100%)
+Calculation accuracy   : n/a
+Text / graph accuracy  : 100.00%  (2/2, 95% CI 34-100%)
+Evidence recall        : 100.00%  (16/16, 95% CI 81-100%)
+Citation validity      : 100.00%  (16/16, 95% CI 81-100%)
+Citation correctness   : 100.00%  (16/16, 95% CI 81-100%)
+Exact gold cell cited  : 92.86%  (13/14, 95% CI 68-99%)
+Hallucinated answers   : 1 of 16
+Unverified numbers     : 0 answers
+Verifier false alarms  : 1 answers (MISMATCH on a gold-correct number)
+Accepted but wrong     : 0 answers (decision ACCEPT, answer incorrect)
+Numeric claims         : {'VERIFIED': 18, 'MISMATCH': 3, 'UNVERIFIED': 0}  verified rate 85.7%
+Insufficient questions : 0
+Correctly rejected     : 0
+Rejection accuracy     : n/a
+False rejections       : 0 answerable questions answered INSUFFICIENT
+Decision ACCEPT        : 14 answers, 14 correct (100%)
+Decision FLAG          : 2 answers, 2 correct (100%)
+Average latency        : 34.85 s   (p50 38.85 s, p95 49.55 s)
+Latency by stage (mean): {'retrieval_rerank': 3.5, 'reasoning_evidence': 0.37, 'generation': 30.62, 'verification': 0.35}
+
+By split:
+  group              n   accuracy   evidence   citation  halluc.
+  e2e_calculation    0        n/a        n/a        n/a        0
+  e2e_unsupported    0        n/a        n/a        n/a        0
+  heldout_v1         0        n/a        n/a        n/a        0
+  heldout_v2         0        n/a        n/a        n/a        0
+  tuning            16     100.0%     100.0%     100.0%        1
+
+By category:
+  group              n   accuracy   evidence   citation  halluc.
+  calculation        0        n/a        n/a        n/a        0
+  cross_company      2     100.0%     100.0%     100.0%        1
+  graph_entity       0        n/a        n/a        n/a        0
+  qualitative        2     100.0%     100.0%     100.0%        0
+  single_numeric    11     100.0%     100.0%     100.0%        0
+  table_specific     1     100.0%     100.0%     100.0%        0
+  unsupported        0        n/a        n/a        n/a        0
+  year_comparison    0        n/a        n/a        n/a        0
+
+Saved: data/evaluation/end_to_end_results.json | end_to_end_report.csv | end_to_end_report.md | logs\end_to_end_evaluation.log

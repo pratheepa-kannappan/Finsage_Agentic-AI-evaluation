@@ -1,0 +1,97 @@
+
+======================================================================
+FinSage - CHUNK EMBEDDINGS
+======================================================================
+[INFO] Chunk files found: 6
+[INFO] Model: BAAI/bge-small-en-v1.5
+
+======================================================================
+EMBEDDING: AMAZON 2024  (chunks.json)
+======================================================================
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+[INFO] Dimension: 384   Max tokens: 512
+[INFO] Chunks: 279   Max tokens: 472
+[SUCCESS] 279 vectors x 384 dims in 119s
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\amazon\2024\embeddings.npy
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\amazon\2024\metadata.json
+
+======================================================================
+EMBEDDING: AMAZON 2025  (chunks.json)
+======================================================================
+[INFO] Chunks: 290   Max tokens: 469
+[SUCCESS] 290 vectors x 384 dims in 114s
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\amazon\2025\embeddings.npy
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\amazon\2025\metadata.json
+
+======================================================================
+EMBEDDING: APPLE 2024  (chunks.json)
+======================================================================
+[INFO] Chunks: 224   Max tokens: 472
+[SUCCESS] 224 vectors x 384 dims in 83s
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\apple\2024\embeddings.npy
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\apple\2024\metadata.json
+
+======================================================================
+EMBEDDING: APPLE 2025  (chunks.json)
+======================================================================
+[INFO] Chunks: 223   Max tokens: 472
+[SUCCESS] 223 vectors x 384 dims in 85s
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\apple\2025\embeddings.npy
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\apple\2025\metadata.json
+
+======================================================================
+EMBEDDING: MICROSOFT 2024  (chunks.json)
+======================================================================
+[INFO] Chunks: 310   Max tokens: 474
+[SUCCESS] 310 vectors x 384 dims in 94s
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\microsoft\2024\embeddings.npy
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\microsoft\2024\metadata.json
+
+======================================================================
+EMBEDDING: MICROSOFT 2025  (chunks.json)
+======================================================================
+[INFO] Chunks: 278   Max tokens: 472
+[SUCCESS] 278 vectors x 384 dims in 67s
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\microsoft\2025\embeddings.npy
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\microsoft\2025\metadata.json
+
+======================================================================
+EMBEDDING COMPLETE
+======================================================================
+Filing                  Vectors  Dims  Truncated  Seconds  Status
+amazon/2024                 279   384          0    119.4  embedded
+amazon/2025                 290   384          0    114.3  embedded
+apple/2024                  224   384          0     83.3  embedded
+apple/2025                  223   384          0     85.4  embedded
+microsoft/2024              310   384          0     94.3  embedded
+microsoft/2025              278   384          0     67.3  embedded
+
+Total vectors : 1,604
+Failed        : 0
+Manifest      : C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\embeddings\manifest.json
+
+======================================================================
+RETRIEVAL SANITY TEST (top 3, all filings)
+======================================================================
+
+Q: What was Apple's net income in fiscal 2025?
+  1. 0.819  apple-2025-text-0070         Item 7   OK Operating expenses for 2025, 2024 and 2023 were as follows (dollars in millions):  2025 Ch
+  2. 0.801  apple-2025-text-0092         Item 8   OK (1)Services net sales include amortization of the deferred value of services bundled in th
+  3. 0.800  apple-2025-text-0118         Item 8   OK 2023 Americas Europe Greater China Japan Rest of Asia Pacific Corporate Total Net sales $ 
+
+Q: What was Microsoft's total revenue in fiscal year 2025?
+  1. 0.828  microsoft-2025-table-0095    Item 8   OK Table: Revenue, classified by significant product and service offerings, was as follows: U
+  2. 0.812  microsoft-2024-table-0100    Item 8      Table: Revenue, classified by significant product and service offerings, was as follows: U
+  3. 0.809  microsoft-2025-text-0143     Item 8   OK Each allocation is measured differently based on the specific facts and circumstances of t
+
+Q: How much did Amazon spend on property and equipment in 2024?
+  1. 0.780  amazon-2024-table-0049       Item 8   OK Table: Note 3 — PROPERTY AND EQUIPMENT Units: Property and equipment, at cost, consisted o
+  2. 0.776  amazon-2024-text-0167        Item 8   OK Total net additions to property and equipment include the effect of non-cash activity such
+  3. 0.773  amazon-2024-text-0168        Item 8   OK Except for the U.S., property and equipment, net and operating leases in any single countr
+
+Q: What cybersecurity risks does Microsoft describe?
+  1. 0.795  microsoft-2024-text-0085     Item 1C     Engineering and development resources are mobilized to resolve or remediate the incident. 
+  2. 0.794  microsoft-2025-text-0065     Item 1C  OK Engineering and development resources are mobilized to resolve or remediate the incident. 
+  3. 0.792  microsoft-2024-text-0048     Item 1A     CYBERSECURITY, DATA PRIVACY, AND PLATFORM ABUSE RISKS  Cyberattacks and security vulnerabi
+
+Questions with the right company/year in top 3: 4/4

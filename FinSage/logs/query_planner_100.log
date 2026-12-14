@@ -1,0 +1,213 @@
+[PASS] L01 (full question) What was Apple's revenue in fiscal 2025?
+        -> lookup/ready, 4 tasks
+[PASS] L02 (fragment) Apple revenue FY2025
+        -> lookup/ready, 4 tasks
+[PASS] L03 (ticker + short year) AAPL net income FY25
+        -> lookup/ready, 4 tasks
+[PASS] L04 (lowercase, no punctuation) how much net income did microsoft make in fiscal year 2024
+        -> lookup/ready, 4 tasks
+[PASS] L05 (command) Tell me Amazon's total net sales for 2025.
+        -> lookup/ready, 4 tasks
+[PASS] L06 (polite command) Give me Microsoft's operating income for FY2025, please.
+        -> lookup/ready, 4 tasks
+[PASS] L07 (balance sheet) What were Amazon's total assets at the end of 2025?
+        -> lookup/ready, 4 tasks
+[PASS] L08 (ticker question) MSFT total revenue fiscal 2024?
+        -> lookup/ready, 4 tasks
+[PASS] L09 (expense wording) What did Apple spend on research and development in 2024?
+        -> lookup/ready, 4 tasks
+[PASS] L10 (per-share metric) What is Apple's diluted earnings per share for fiscal 2025?
+        -> lookup/ready, 4 tasks
+[PASS] L11 (fragment, cash flow) Amazon operating cash flow 2025
+        -> lookup/ready, 4 tasks
+[PASS] L12 (no year (assumed latest)) What was Microsoft's net income?
+        -> lookup/ready, 4 tasks
+[PASS] L13 (imperative) Report Apple's cost of sales in fiscal 2025.
+        -> lookup/ready, 4 tasks
+[PASS] L14 (ticker + FY'24) What was AMZN's net income in FY'24?
+        -> lookup/ready, 4 tasks
+[PASS] L15 (indirect question) Could you tell me Microsoft's research and development expense in fiscal 2025?
+        -> lookup/ready, 4 tasks
+[PASS] L16 (comma fragment) Apple's total assets, fiscal 2024
+        -> lookup/ready, 4 tasks
+[PASS] L17 (contraction) What's Amazon's operating income for 2024?
+        -> lookup/ready, 4 tasks
+[PASS] L18 (uppercase) NET INCOME OF APPLE IN 2025
+        -> lookup/ready, 4 tasks
+[PASS] L19 (cash balance) How much cash and cash equivalents did Microsoft have in fiscal 2025?
+        -> lookup/ready, 4 tasks
+[PASS] L20 (relative year (assumed)) What was Amazon's revenue last year?
+        -> lookup/ready, 4 tasks
+[PASS] C01 (full question) How did Apple's net income change from 2024 to 2025?
+        -> change/ready, 7 tasks
+[PASS] C02 (growth wording) What was Microsoft's revenue growth from fiscal 2024 to fiscal 2025?
+        -> change/ready, 6 tasks
+[PASS] C03 (by how much) By how much did Amazon's operating income increase between 2024 and 2025?
+        -> change/ready, 6 tasks
+[PASS] C04 (fragment, FY24 to FY25) Apple revenue growth FY24 to FY25
+        -> change/ready, 6 tasks
+[PASS] C05 (percentage change) What was the percentage change in Microsoft's net income from 2024 to 2025?
+        -> change/ready, 6 tasks
+[PASS] C06 (yes/no, one year (YoY assumed)) Did Amazon's net sales grow in 2025?
+        -> change/ready, 6 tasks
+[PASS] C07 (year-over-year) Year-over-year change in Apple's operating income for fiscal 2025
+        -> change/ready, 6 tasks
+[PASS] C08 (FY prefixed years) How much did Microsoft's operating income rise from FY2024 to FY2025?
+        -> change/ready, 7 tasks
+[PASS] C09 (lowercase yoy) amazon revenue yoy growth 2025
+        -> change/ready, 6 tasks
+[PASS] C10 (command) Show the change in Apple's research and development spending between 2024 and 2025.
+        -> change/ready, 7 tasks
+[PASS] C11 (how much more) How much more net income did Amazon earn in 2025 than in 2024?
+        -> change/ready, 6 tasks
+[PASS] C12 (growth rate, one year) What was Apple's revenue growth rate in fiscal 2025?
+        -> change/ready, 6 tasks
+[PASS] P01 (compare) Compare Apple and Microsoft net income in 2025.
+        -> comparison/ready, 6 tasks
+[PASS] P02 (which had higher) Which had higher operating income in 2025, Apple or Microsoft?
+        -> comparison/ready, 6 tasks
+[PASS] P03 (vs fragment) Apple vs Amazon total assets FY2025
+        -> comparison/ready, 6 tasks
+[PASS] P04 (who ... more) Who reported more revenue in fiscal 2024: Microsoft or Amazon?
+        -> comparison/ready, 6 tasks
+[PASS] P05 (no company named (all three)) Which company had the highest net income in 2025?
+        -> comparison/ready, 7 tasks
+[PASS] P06 (compare expenses) Compare the research and development expenses of Apple and Microsoft in fiscal 2024.
+        -> comparison/ready, 6 tasks
+[PASS] P07 (rank three) Rank Apple, Microsoft and Amazon by operating income for 2025.
+        -> comparison/ready, 7 tasks
+[PASS] P08 (yes/no comparison) Is Microsoft's net income higher than Apple's in fiscal 2025?
+        -> comparison/ready, 6 tasks
+[PASS] P09 (tickers vs) AAPL vs MSFT diluted EPS FY25
+        -> comparison/ready, 6 tasks
+[PASS] P10 (possessive pair) Compare Amazon's and Microsoft's operating cash flow in 2025
+        -> comparison/ready, 6 tasks
+[PASS] P11 (which of the three) Which of the three companies had the largest total assets in 2025?
+        -> comparison/ready, 7 tasks
+[PASS] P12 (how many times) How many times larger was Amazon's revenue than Microsoft's in 2025?
+        -> comparison/ready, 6 tasks
+[PASS] P13 (all three companies) Compare net income across all three companies for fiscal 2024.
+        -> comparison/ready, 7 tasks
+[PASS] P14 (whose ... lower) Between Apple and Amazon, whose operating income was lower in 2024?
+        -> comparison/ready, 6 tasks
+[PASS] G01 (user example (explain)) Compare Apple's and Microsoft's revenue growth between fiscal 2024 and 2025 and explain which company grew faster
+        -> comparison_of_change/ready, 12 tasks
+[PASS] G02 (which grew faster) Which grew faster from 2024 to 2025, Apple's revenue or Microsoft's revenue?
+        -> comparison_of_change/ready, 10 tasks
+[PASS] G03 (compare growth) Compare the revenue growth of Amazon and Microsoft between fiscal 2024 and 2025.
+        -> comparison_of_change/ready, 10 tasks
+[PASS] G04 (vs fragment, FY24-FY25) Apple vs Amazon net income growth FY24-FY25
+        -> comparison_of_change/ready, 10 tasks
+[PASS] G05 (change wording) How did the operating income of Apple and Microsoft change from 2024 to 2025?
+        -> comparison_of_change/ready, 12 tasks
+[PASS] G06 (three companies, YoY) Compare year-over-year net income growth for all three companies in 2025.
+        -> comparison_of_change/ready, 13 tasks
+[PASS] G07 (whose increased more) Whose revenue increased more between 2024 and 2025, Apple or Amazon?
+        -> comparison_of_change/ready, 12 tasks
+[PASS] G08 (percentage change pair) Compare Microsoft's and Amazon's percentage change in operating income from 2024 to 2025.
+        -> comparison_of_change/ready, 10 tasks
+[PASS] G09 (explain why) Explain why Microsoft's revenue grew faster than Apple's from 2024 to 2025.
+        -> comparison_of_change/ready, 12 tasks
+[PASS] G10 (list fragment) Revenue growth Apple, Microsoft, Amazon 2024 to 2025
+        -> comparison_of_change/ready, 13 tasks
+[PASS] D01 (operating margin) What was Amazon's operating margin in 2025?
+        -> derived_metric/ready, 6 tasks
+[PASS] D02 (fragment, gross margin %) Apple gross margin percentage FY2025
+        -> derived_metric/ready, 6 tasks
+[PASS] D03 (net profit margin) What is Microsoft's net profit margin for fiscal 2025?
+        -> derived_metric/ready, 6 tasks
+[PASS] D04 (command, ROE) Calculate Apple's return on equity for 2025.
+        -> derived_metric/ready, 6 tasks
+[PASS] D05 (free cash flow) What was Amazon's free cash flow in 2025?
+        -> derived_metric/ready, 6 tasks
+[PASS] D06 (fragment, current ratio) Microsoft current ratio fiscal 2025
+        -> derived_metric/ready, 6 tasks
+[PASS] D07 (margin change (pp)) How did Amazon's gross margin percentage change from 2024 to 2025?
+        -> derived_metric/ready, 12 tasks
+[PASS] D08 (compare margins) Compare the operating margin of Apple and Microsoft in fiscal 2025.
+        -> derived_metric/ready, 10 tasks
+[PASS] D09 (tax rate) What was Apple's effective tax rate in 2025?
+        -> derived_metric/ready, 6 tasks
+[PASS] D10 (highest margin, all three) Which company had the highest net margin in 2025?
+        -> derived_metric/ready, 13 tasks
+[PASS] D11 (fragment, debt-to-equity) Microsoft debt-to-equity ratio 2025
+        -> derived_metric/ready, 6 tasks
+[PASS] D12 (ROA) What was Amazon's return on assets in fiscal 2024?
+        -> derived_metric/ready, 6 tasks
+[PASS] D13 (R&D intensity) R&D as a percentage of revenue for Microsoft in 2025
+        -> derived_metric/ready, 6 tasks
+[PASS] D14 (margin change wording) How did Apple's operating margin change between fiscal 2024 and 2025?
+        -> derived_metric/ready, 10 tasks
+[PASS] Q01 (risk question) What cybersecurity risks does Microsoft describe?
+        -> qualitative/ready, 4 tasks
+[PASS] Q02 (competition (graph relation)) How does Amazon describe its competition?
+        -> relationship/ready, 5 tasks
+[PASS] Q03 (mention) What supply chain risks does Apple mention in its 10-K?
+        -> qualitative/ready, 4 tasks
+[PASS] Q04 (command, summarize) Summarize Microsoft's risks related to artificial intelligence.
+        -> qualitative/ready, 4 tasks
+[PASS] Q05 (regulation) What does Amazon say about regulatory risks?
+        -> qualitative/ready, 4 tasks
+[PASS] Q06 (describe) Describe Apple's human capital disclosures.
+        -> qualitative/ready, 4 tasks
+[PASS] Q07 (lowercase) what are the main risk factors for amazon
+        -> qualitative/ready, 4 tasks
+[PASS] Q08 (governance) How does Microsoft describe its approach to cybersecurity governance?
+        -> qualitative/ready, 4 tasks
+[PASS] R01 (acquisitions) Which companies did Microsoft acquire?
+        -> relationship/ready, 5 tasks
+[PASS] R02 (acquisitions noun) What acquisitions has Amazon made?
+        -> relationship/ready, 5 tasks
+[PASS] R03 (competitors) Who are Microsoft's competitors?
+        -> relationship/ready, 5 tasks
+[PASS] R04 (subsidiaries) Which subsidiaries does Apple own?
+        -> relationship/ready, 5 tasks
+[PASS] R05 (yes/no, competitor outside corpus) Does Microsoft compete with Google?
+        -> relationship/ready, 5 tasks
+[PASS] R06 (segments) List Amazon's business segments.
+        -> relationship/ready, 5 tasks
+[PASS] R07 (identify competitors) Which companies does Amazon identify as competitors?
+        -> relationship/ready, 5 tasks
+[PASS] R08 (bought) What companies has Microsoft bought?
+        -> relationship/ready, 5 tasks
+[PASS] U01 (company outside corpus) What was Tesla's revenue in 2025?
+        -> unanswerable/unanswerable, 2 tasks; gaps: 1
+[PASS] U02 (company outside corpus, verb) How much did Nvidia earn in fiscal 2025?
+        -> unanswerable/unanswerable, 2 tasks; gaps: 1
+[PASS] U03 (two companies outside corpus) Compare Meta and Alphabet net income in 2025
+        -> unanswerable/unanswerable, 2 tasks; gaps: 2
+[PASS] U04 (year not in filings (old)) What was Apple's revenue in fiscal 2015?
+        -> lookup/unanswerable, 2 tasks; gaps: 1
+[PASS] U05 (year not in filings (future)) Microsoft net income FY2030
+        -> lookup/unanswerable, 2 tasks; gaps: 1
+[PASS] U06 (no company named) What was the revenue in 2025?
+        -> unanswerable/unanswerable, 2 tasks; gaps: 1
+[PASS] U07 (outside corpus, growth) Netflix revenue growth 2024 to 2025
+        -> unanswerable/unanswerable, 2 tasks; gaps: 1
+[PASS] U08 (year not in filings) What was Amazon's operating income in 2010?
+        -> lookup/unanswerable, 2 tasks; gaps: 1
+[PASS] S01 (prior-year columns (2023-2024)) Compare Apple's and Microsoft's revenue growth between 2023 and 2024 and explain the difference.
+        -> comparison_of_change/partial, 7 tasks; gaps: 5
+[PASS] S02 (prior-year only) What was Apple's net income in fiscal 2023?
+        -> lookup/unanswerable, 2 tasks; gaps: 1
+[PASS] S03 (one year out of scope) How did Microsoft's revenue change from 2023 to 2025?
+        -> change/partial, 4 tasks; gaps: 2
+[PASS] S04 (one company outside corpus) Compare Apple and Tesla net income in 2025
+        -> comparison/partial, 4 tasks; gaps: 1
+[PASS] S05 (YoY needs FY2023) What was Amazon's revenue growth in 2024?
+        -> change/partial, 4 tasks; gaps: 2
+[PASS] S06 (one company outside corpus) Compare Microsoft and Nvidia operating income in fiscal 2025
+        -> comparison/partial, 4 tasks; gaps: 1
+
+By group:
+  lookup                   20/20
+  change                   12/12
+  comparison               14/14
+  comparison of change     10/10
+  derived metric           14/14
+  qualitative              8/8
+  relationship             8/8
+  unanswerable             8/8
+  partial / out of scope   6/6
+
+100/100 planner tests passed

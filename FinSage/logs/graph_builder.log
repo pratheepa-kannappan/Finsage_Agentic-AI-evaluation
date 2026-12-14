@@ -1,0 +1,125 @@
+
+======================================================================
+FinSage - NEO4J GRAPH BUILDER
+======================================================================
+[INFO] Connected to Neo4j (neo4j)
+[INFO] Loaded data\graph\amazon\2024\graph_entities.json
+[INFO] Loaded data\graph\amazon\2025\graph_entities.json
+[INFO] Loaded data\graph\apple\2024\graph_entities.json
+[INFO] Loaded data\graph\apple\2025\graph_entities.json
+[INFO] Loaded data\graph\microsoft\2024\graph_entities.json
+[INFO] Loaded data\graph\microsoft\2025\graph_entities.json
+[INFO] Reset: removed 9,966 FinSage nodes
+[INFO] Schema: 16 key constraints, lookup + full-text indexes ready
+[INFO] Chunk            1,604 nodes
+[INFO] Company              3 nodes
+[INFO] Fact             6,742 nodes
+[INFO] Filing               6 nodes
+[INFO] FiscalYear          12 nodes
+[INFO] Geography           11 nodes
+[INFO] Metric             881 nodes
+[INFO] Organization        27 nodes
+[INFO] Product             30 nodes
+[INFO] Risk                89 nodes
+[INFO] RiskCategory        15 nodes
+[INFO] RiskTopic           15 nodes
+[INFO] Section            108 nodes
+[INFO] Segment             11 nodes
+[INFO] Subsidiary           9 nodes
+[INFO] Table              403 nodes
+[INFO] ABOUT_TOPIC          219 relationships
+[INFO] ACQUIRED               4 relationships
+[INFO] COMPETES_WITH         42 relationships
+[INFO] DESCRIBED_IN         173 relationships
+[INFO] DISCLOSED_IN         149 relationships
+[INFO] EVIDENCED_BY       7,254 relationships
+[INFO] FILED                  6 relationships
+[INFO] FOR_FISCAL_YEAR        6 relationships
+[INFO] FOR_GEOGRAPHY         84 relationships
+[INFO] FOR_PERIOD         6,742 relationships
+[INFO] FOR_PRODUCT          186 relationships
+[INFO] FOR_SEGMENT          366 relationships
+[INFO] FROM_CELL          7,376 relationships
+[INFO] HAS_CHUNK          1,604 relationships
+[INFO] HAS_FISCAL_YEAR        6 relationships
+[INFO] HAS_PRODUCT           30 relationships
+[INFO] HAS_RISK              89 relationships
+[INFO] HAS_SECTION          108 relationships
+[INFO] HAS_SEGMENT           11 relationships
+[INFO] HAS_TABLE            403 relationships
+[INFO] INVESTS_IN             2 relationships
+[INFO] IN_CATEGORY           89 relationships
+[INFO] IN_SECTION           381 relationships
+[INFO] MENTIONS             721 relationships
+[INFO] OF_METRIC          6,742 relationships
+[INFO] OPERATES_IN           11 relationships
+[INFO] PART_OF_TABLE        561 relationships
+[INFO] PEER_OF                6 relationships
+[INFO] REPORTED           6,742 relationships
+[INFO] REPORTED_IN        6,742 relationships
+[INFO] REPORTED_METRIC      959 relationships
+[INFO] SUBSIDIARY_OF          9 relationships
+[SUCCESS] Graph loaded in 21s
+
+======================================================================
+GRAPH VERIFICATION
+======================================================================
+[CHECK] 9,966 nodes, 47,823 relationships
+[CHECK] Facts without an evidence chunk: 0
+
+Apple net income by fiscal year (with provenance):
+    {'year': 2025, 'value': '112,010', 'unit': 'USD millions', 'cell': 'T23:R16C0', 'chunk': 'apple-2025-table-0015'}
+    {'year': 2024, 'value': '93,736', 'unit': 'USD millions', 'cell': 'T23:R16C1', 'chunk': 'apple-2025-table-0015'}
+    {'year': 2023, 'value': '96,995', 'unit': 'USD millions', 'cell': 'T23:R16C2', 'chunk': 'apple-2025-table-0015'}
+    {'year': 2022, 'value': '99,803', 'unit': 'USD millions', 'cell': 'T23:R16C2', 'chunk': 'apple-2024-table-0015'}
+
+Microsoft competitors (named in filings):
+    {'competitor': 'Amazon.com, Inc.', 'contexts': ['Our AI offerings']}
+    {'competitor': 'Apache', 'contexts': ['Our web application platform software']}
+    {'competitor': 'Apple Inc.', 'contexts': ['Office']}
+    {'competitor': 'BMC', 'contexts': ['Our system management solutions']}
+    {'competitor': 'Broadcom', 'contexts': ['Our system management solutions']}
+    {'competitor': 'Cisco', 'contexts': ['Office']}
+    {'competitor': 'Google', 'contexts': ['Office', 'Our AI offerings']}
+    {'competitor': 'Hewlett-Packard', 'contexts': ['Our system management solutions']}
+    {'competitor': 'IBM', 'contexts': ['Our system management solutions']}
+    {'competitor': 'Linux', 'contexts': ['Our web application platform software']}
+    {'competitor': 'Meta', 'contexts': ['Our AI offerings', 'Office', 'Our Search and news advertising business']}
+    {'competitor': 'MySQL', 'contexts': ['Our web application platform software']}
+
+Risk topics shared by all three companies:
+    {'topic': 'Regulation & legal', 'risks': 29}
+    {'topic': 'Competition', 'risks': 25}
+    {'topic': 'International & geopolitical', 'risks': 22}
+    {'topic': 'Supply chain & manufacturing', 'risks': 22}
+    {'topic': 'Artificial intelligence', 'risks': 17}
+    {'topic': 'Climate & environment', 'risks': 16}
+    {'topic': 'Acquisitions & investments', 'risks': 16}
+    {'topic': 'Talent & people', 'risks': 15}
+
+Apple iPhone revenue by year:
+    {'year': 2025, 'values': ['209,586']}
+    {'year': 2024, 'values': ['201,183']}
+    {'year': 2023, 'values': ['200,583']}
+    {'year': 2022, 'values': ['205,489']}
+
+Acquisitions (only where the filing states them):
+    {'company': 'amazon', 'acquired': 'One Medical', 'legal_name': '1Life Healthcare, Inc.', 'date': 'February 22, 2023', 'consideration': '$3.5 billion'}
+    {'company': 'amazon', 'acquired': 'MGM', 'legal_name': 'MGM Holdings Inc.', 'date': 'March 17, 2022', 'consideration': '$6.1 billion'}
+    {'company': 'microsoft', 'acquired': 'Nuance', 'legal_name': 'Nuance Communications, Inc.', 'date': 'March 4, 2022', 'consideration': '$18.8 billion'}
+    {'company': 'microsoft', 'acquired': 'Activision Blizzard', 'legal_name': 'Activision Blizzard, Inc.', 'date': 'October 13, 2023', 'consideration': '$75.4 billion'}
+
+Subsidiaries with basis:
+    {'company': 'amazon', 'subsidiary': 'Ring', 'confidence': 'curated'}
+    {'company': 'amazon', 'subsidiary': 'Twitch', 'confidence': 'curated'}
+    {'company': 'amazon', 'subsidiary': 'MGM', 'confidence': 'derived'}
+    {'company': 'amazon', 'subsidiary': 'One Medical', 'confidence': 'derived'}
+    {'company': 'apple', 'subsidiary': 'Beats', 'confidence': 'curated'}
+    {'company': 'microsoft', 'subsidiary': 'GitHub', 'confidence': 'curated'}
+    {'company': 'microsoft', 'subsidiary': 'LinkedIn', 'confidence': 'curated'}
+    {'company': 'microsoft', 'subsidiary': 'Activision Blizzard', 'confidence': 'derived'}
+    {'company': 'microsoft', 'subsidiary': 'Nuance', 'confidence': 'derived'}
+
+Investments:
+    {'company': 'amazon', 'investee': 'Anthropic'}
+    {'company': 'microsoft', 'investee': 'OpenAI'}

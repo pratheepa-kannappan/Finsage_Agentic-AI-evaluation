@@ -1,0 +1,94 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+======================================================================
+FinSage - FAISS VECTOR STORE
+======================================================================
+
+======================================================================
+BUILDING FAISS INDEX
+======================================================================
+[INFO] amazon/2024: 279 vectors -> ids 0-278
+[INFO] amazon/2025: 290 vectors -> ids 279-568
+[INFO] apple/2024: 224 vectors -> ids 569-792
+[INFO] apple/2025: 223 vectors -> ids 793-1015
+[INFO] microsoft/2024: 310 vectors -> ids 1016-1325
+[INFO] microsoft/2025: 278 vectors -> ids 1326-1603
+
+[SUCCESS] 1,604 vectors x 384 dims
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\vectorstore\finsage.faiss
+          C:\Users\My\OneDrive\Documents\D1-VIT\FinSage\data\vectorstore\metadata.json
+
+[INFO] Index: 1,604 vectors x 384 dims (IndexFlatIP)
+[INFO] Model: BAAI/bge-small-en-v1.5
+
+======================================================================
+FAISS VERIFICATION
+======================================================================
+[CHECK] Self-retrieval on 50 stored vectors: 50/50
+[INFO] Loading model: BAAI/bge-small-en-v1.5 (cpu)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  10%|█         | 20/199 [00:00<00:00, 199.95it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1710.46it/s]
+[INFO] Dimension: 384   Max tokens: 512
+
+Q: What was Apple's net income in fiscal 2025?
+  1. 0.819  OK Apple 2025      Item 7   text  apple-2025-text-0070
+        Management's Discussion and Analysis
+  2. 0.801  OK Apple 2025      Item 8   text  apple-2025-text-0092
+        Financial Statements and Supplementary Data
+  3. 0.800  OK Apple 2025      Item 8   text  apple-2025-text-0118
+        Financial Statements and Supplementary Data
+
+Q: What was Microsoft's total revenue in fiscal year 2025?
+  1. 0.828  OK Microsoft 2025  Item 8   table microsoft-2025-table-0095
+        Revenue, classified by significant product and service offerings, was as follows:
+  2. 0.812     Microsoft 2024  Item 8   table microsoft-2024-table-0100
+        Revenue, classified by significant product and service offerings, was as follows:
+  3. 0.809  OK Microsoft 2025  Item 8   text  microsoft-2025-text-0143
+        Financial Statements and Supplementary Data
+
+Q: How much did Amazon spend on property and equipment in 2024?
+  1. 0.780  OK Amazon.com, 2024Item 8   table amazon-2024-table-0049
+        Note 3 — PROPERTY AND EQUIPMENT
+  2. 0.776  OK Amazon.com, 2024Item 8   text  amazon-2024-text-0167
+        Financial Statements and Supplementary Data
+  3. 0.773  OK Amazon.com, 2024Item 8   text  amazon-2024-text-0168
+        Financial Statements and Supplementary Data
+
+Q: What cybersecurity risks does Microsoft describe?
+  1. 0.795     Microsoft 2024  Item 1C  text  microsoft-2024-text-0085
+        Cybersecurity
+  2. 0.794  OK Microsoft 2025  Item 1C  text  microsoft-2025-text-0065
+        Cybersecurity
+  3. 0.792     Microsoft 2024  Item 1A  text  microsoft-2024-text-0048
+        Risk Factors
+
+[CHECK] FAISS top-3 identical to brute-force NumPy: 4/4
+[CHECK] Right company/year in top 3: 4/4
+
+Q: What was Apple's net income in fiscal 2025?   [filters: company=apple, year=2025]
+  1. 0.819  OK Apple 2025      Item 7   text  apple-2025-text-0070
+        Management's Discussion and Analysis
+  2. 0.801  OK Apple 2025      Item 8   text  apple-2025-text-0092
+        Financial Statements and Supplementary Data
+  3. 0.800  OK Apple 2025      Item 8   text  apple-2025-text-0118
+        Financial Statements and Supplementary Data
+  4. 0.800  OK Apple 2025      Item 8   text  apple-2025-text-0103
+        Financial Statements and Supplementary Data
+  5. 0.796  OK Apple 2025      Item 8   text  apple-2025-text-0081
+        Financial Statements and Supplementary Data
+
+Q: What was Apple's net income in fiscal 2025?   [filters: + chunk_type=table]
+  1. 0.788  OK Apple 2025      Item 8   table apple-2025-table-0042
+        amount computed by applying the statutory federal income tax rate (21% in 2025, 2024 and 2
+  2. 0.768  OK Apple 2025      Item 8   table apple-2025-table-0041
+        Provision for Income Taxes and Effective Tax Rate
+  3. 0.767  OK Apple 2025      Item 8   table apple-2025-table-0049
+        The following table provides a summary of the Company’s term debt as of September 27, 2025
+  4. 0.766  OK Apple 2025      Item 7   table apple-2025-table-0008
+        Gross Margin
+  5. 0.764  OK Apple 2025      Item 7   table apple-2025-table-0011
+        Provision for Income Taxes
+
+[CHECK] Filters respected: yes
+[INFO]  FAISS search time: 0.24 ms per query (excluding embedding)
+
+ALL CHECKS PASSED
